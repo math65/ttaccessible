@@ -1307,6 +1307,7 @@ extension TeamTalkConnectionController {
         lastVoiceRight = nil
         voiceRightLossAnnouncedChannelID = nil
         pushToTalkPressBlocked = false
+        channelInputGainDB = nil
         // The instance is going away with its input session; the next turn on a
         // fresh connection must not reuse an ID the old server may have retired.
         voiceInputSessionActive = false
