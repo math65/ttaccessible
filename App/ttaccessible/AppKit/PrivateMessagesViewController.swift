@@ -133,7 +133,7 @@ final class PrivateMessagesViewController: NSViewController {
     }
 
     func focusMessageInput() {
-        guard messageField.isEnabled else {
+        guard messageField.isHidden == false else {
             return
         }
         view.window?.makeFirstResponder(messageField)
@@ -208,6 +208,12 @@ final class PrivateMessagesViewController: NSViewController {
         messageField.target = self
         messageField.action = #selector(sendCurrentMessage)
         messageField.setAccessibilityLabel(L10n.text("privateMessages.input.accessibilityLabel"))
+        // An NSTextField wraps by default: past the field's width the text went on to a second
+        // line below the visible one, out of VoiceOver's visible range, and the arrow keys read
+        // nothing. Scrolling keeps it on one line. Not usesSingleLineMode: it would flatten the
+        // line breaks of a pasted message.
+        messageField.cell?.wraps = false
+        messageField.cell?.isScrollable = true
 
         sendButton.title = L10n.text("privateMessages.send")
         sendButton.target = self
@@ -388,7 +394,15 @@ final class PrivateMessagesViewController: NSViewController {
 
     private func updateInputState() {
         let enabled = selectedConversation != nil
-        messageField.isEnabled = enabled
+        // Hidden, never disabled: on macOS 27.2, VoiceOver takes the label of a field that was
+        // disabled and then enabled for its text — it read only as many characters as the
+        // label has, and went silent past them. Measured against VoiceOver itself: disabled
+        // then enabled breaks, hidden then shown reads everything. Set on a real change only,
+        // this runs on every keystroke.
+        if messageField.isHidden == enabled {
+            messageField.isHidden = enabled == false
+            sendButton.isHidden = enabled == false
+        }
         sendButton.isEnabled = enabled && messageField.stringValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
         if enabled == false {
             messageField.stringValue = ""

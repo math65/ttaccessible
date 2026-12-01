@@ -277,7 +277,7 @@ final class ConnectedServerViewController: NSViewController {
     }
 
     func focusMessageInput() {
-        guard messageField.isEnabled else {
+        guard messageField.isHidden == false else {
             return
         }
         view.window?.makeFirstResponder(messageField)
@@ -520,6 +520,12 @@ final class ConnectedServerViewController: NSViewController {
         messageField.target = self
         messageField.action = #selector(sendCurrentMessage)
         messageField.setAccessibilityLabel(L10n.text("connectedServer.chat.input.accessibilityLabel"))
+        // An NSTextField wraps by default: past the field's width the text went on to a second
+        // line below the visible one, out of VoiceOver's visible range, and the arrow keys read
+        // nothing. Scrolling keeps it on one line. Not usesSingleLineMode: it would flatten the
+        // line breaks of a pasted message.
+        messageField.cell?.wraps = false
+        messageField.cell?.isScrollable = true
 
         sendButton.title = L10n.text("connectedServer.chat.send")
         sendButton.target = self
@@ -870,7 +876,15 @@ final class ConnectedServerViewController: NSViewController {
 
     func updateChatInputState() {
         let isInChannel = session.currentChannelID > 0
-        messageField.isEnabled = isInChannel
+        // Hidden, never disabled: on macOS 27.2, VoiceOver takes the label of a field that was
+        // disabled and then enabled for its text — it read only as many characters as the
+        // label has, and went silent past them. Measured against VoiceOver itself: disabled
+        // then enabled breaks, hidden then shown reads everything. Set on a real change only,
+        // this runs on every keystroke.
+        if messageField.isHidden == isInChannel {
+            messageField.isHidden = isInChannel == false
+            sendButton.isHidden = isInChannel == false
+        }
         sendButton.isEnabled = isInChannel && messageField.stringValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
         if isInChannel == false {
             messageField.stringValue = ""
@@ -1634,7 +1648,7 @@ final class ConnectedServerViewController: NSViewController {
             case .success:
                 self.messageField.stringValue = ""
                 self.updateChatInputState()
-                if self.messageField.isEnabled {
+                if self.messageField.isHidden == false {
                     self.view.window?.makeFirstResponder(self.messageField)
                 }
                 self.announce(L10n.text("connectedServer.chat.sent"))
