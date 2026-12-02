@@ -82,6 +82,13 @@ débranché, n'y apparaît pas.
 Si l'app choisie ne produit aucun son, tt-Accessible répond *La source sélectionnée n'a aucun audio
 à capturer pour le moment.*
 
+Un périphérique de plus de deux canaux s'affiche comme un groupe : sur sa ligne, appuyez sur Flèche
+droite pour faire apparaître ses canaux. Cochez une paire de canaux, ou un canal seul, qui sera
+entendu au centre : seuls les canaux cochés sont diffusés, et cocher un canal coche aussi son
+périphérique. Vous pouvez cocher plusieurs canaux, d'un ou de plusieurs périphériques : ils sont
+diffusés ensemble. Si vous cochez un périphérique sans cocher aucun de ses canaux, ce sont ses
+canaux 1 et 2 qui sont diffusés.
+
 ## Contrôler une diffusion en cours
 
 Pendant une diffusion, la fenêtre principale affiche un bloc de commandes sous les curseurs de son :

@@ -1,7 +1,7 @@
 ---
 title: Configurer vos périphériques audio
 description: Choisir vos périphériques d'entrée et de sortie, supprimer l'écho et le bruit de fond, et tester votre micro.
-keywords: périphérique audio, entrée, sortie, annulation d'écho, AEC, réduction de bruit, aperçu, canaux, casque
+keywords: périphérique audio, entrée, sortie, annulation d'écho, AEC, réduction de bruit, aperçu, canaux, canaux de sortie, interface, casque
 anchor: audio-setup
 ---
 
@@ -29,6 +29,27 @@ Si votre micro était activé, il se réactive lui aussi, avec le son habituel, 
 vous êtes toujours connecté au même serveur, vous ne l'avez ni activé ni coupé entre-temps, et vous
 n'avez pas choisi un autre micro.
 
+## Choisir les sorties utilisées
+
+Sur une interface audio ou une console qui possède plusieurs paires de sorties, vous pouvez faire
+jouer tt-Accessible sur une autre paire que les sorties 1 et 2.
+
+1. Ouvrez les Préférences, puis cliquez sur Audio.
+2. Cliquez sur le menu local **Canaux de sortie**, puis choisissez une option :
+   - **Auto (sorties 1 et 2)** : la première paire du périphérique, comme dans les versions
+     précédentes.
+   - **Sorties 3 et 4**, **Sorties 5 et 6**, etc. : le son est joué en stéréo sur cette paire.
+   - **Sortie 7 mono**, etc. : le son est ramené en mono et joué sur cette seule sortie.
+
+Les paires stéréo sont en haut du menu et les sorties seules en dessous : même sur une grande
+interface, la paire voulue se trouve vite.
+
+Le menu n'apparaît que si le périphérique a plus de deux sorties ; un casque ou les haut-parleurs
+intégrés n'en ont pas besoin. tt-Accessible retient votre choix pour chaque périphérique et
+l'applique aussitôt, sans couper le son. Si le périphérique passe dans un mode qui offre moins de
+sorties, ou si vous le remplacez par un périphérique stéréo, le menu revient sur Auto ; votre choix
+réapparaît quand vous rebranchez le périphérique d'origine.
+
 ## Supprimer l'écho et le bruit de fond
 
 1. Ouvrez les Préférences, puis cliquez sur Audio.
@@ -45,8 +66,8 @@ que les voix du canal. Sur les versions antérieures, seul l'audio de TeamTalk p
 
 ## Choisir les entrées utilisées
 
-Cliquez sur le menu local **Canaux d'entrée**, puis choisissez **Auto**, une entrée mono, une paire
-stéréo, ou une somme mono de deux entrées. Ce réglage compte avec une interface audio, où le micro
+Cliquez sur le menu local **Canaux d'entrée**, juste sous le menu Périphérique d'entrée, puis
+choisissez **Auto**, une entrée mono, une paire stéréo, ou une somme mono de deux entrées. Ce réglage compte avec une interface audio, où le micro
 est rarement sur l'entrée 1.
 
 Si vous changez de périphérique et que la configuration ne convient plus, tt-Accessible revient sur
