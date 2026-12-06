@@ -1284,3 +1284,45 @@
 
 // A chat line: who said it, then what they said
 "chat.line.senderMessage" = "%1$@: %2$@";
+
+// Server errors (ServerErrorText)
+"server.error.syntax" = "Sunucu komutu anlayamadı.";
+"server.error.unknownCommand" = "Sunucu bu komutu tanımıyor. Daha eski bir sürüm kullanıyor olabilir.";
+"server.error.missingParameter" = "Sunucuya gönderilen komut eksik.";
+"server.error.incompatibleProtocols" = "Bu sunucunun sürümü tt-Accessible ile uyumlu değil.";
+"server.error.unknownAudioCodec" = "Sunucu bu ses kodeğini desteklemiyor.";
+"server.error.invalidUsername" = "Bu kullanıcı adı bir hesap için geçerli değil.";
+"server.error.invalidAccount" = "Kullanıcı adı veya parola yanlış.";
+"server.error.serverFull" = "Sunucu dolu.";
+"server.error.channelFull" = "Kanal dolu.";
+"server.error.serverBanned" = "Bu sunucudan yasaklandınız.";
+"server.error.notAuthorized" = "Bunu yapma izniniz yok.";
+"server.error.incorrectOperatorPassword" = "Kanal operatörü parolası yanlış.";
+"server.error.bitrateLimit" = "Bit hızı sunucunun izin verdiğinden yüksek.";
+"server.error.maxLoginsPerAddress" = "IP adresinizden çok fazla bağlantı var.";
+"server.error.maxChannels" = "Sunucuda daha fazla kanal oluşturulamaz.";
+"server.error.commandFlood" = "Kısa sürede çok fazla komut gönderildi. Biraz bekleyip yeniden deneyin.";
+"server.error.channelBanned" = "Bu kanaldan yasaklandınız.";
+"server.error.maxFileTransfers" = "Aynı anda çok fazla dosya aktarımı var.";
+"server.error.notLoggedIn" = "Sunucuda oturum açmadınız.";
+"server.error.alreadyLoggedIn" = "Sunucuda zaten oturum açtınız.";
+"server.error.notInChannel" = "Bir kanalda değilsiniz.";
+"server.error.alreadyInChannel" = "Zaten bu kanaldasınız.";
+"server.error.channelAlreadyExists" = "Bu adda bir kanal zaten var.";
+"server.error.channelNotFound" = "Kanal bulunamadı.";
+"server.error.userNotFound" = "Kullanıcı bulunamadı.";
+"server.error.banNotFound" = "Yasak bulunamadı.";
+"server.error.fileTransferNotFound" = "Dosya aktarımı bulunamadı.";
+"server.error.openFileFailed" = "Sunucu dosyayı açamadı.";
+"server.error.accountNotFound" = "Kullanıcı hesabı bulunamadı.";
+"server.error.fileNotFound" = "Dosya bulunamadı.";
+"server.error.fileAlreadyExists" = "Kanalda bu adda bir dosya zaten var.";
+"server.error.fileSharingDisabled" = "Bu sunucuda dosya paylaşımı kapalı.";
+"server.error.channelHasUsers" = "Kanalda kullanıcı varken bu işlem yapılamaz.";
+"server.error.channelCannotBeHidden" = "Gizli bir kanalda alt kanal bulunamaz ve var olan bir kanal sonradan gizlenemez ya da görünür yapılamaz.";
+"server.error.soundInputFailure" = "Ses giriş aygıtı çalışmıyor.";
+"server.error.soundOutputFailure" = "Ses çıkış aygıtı çalışmıyor.";
+"server.error.audioCodecInitFailed" = "Kanalın ses kodeği başlatılamadı.";
+"server.error.audioPreprocessorInitFailed" = "Ses işleme başlatılamadı.";
+"server.error.messageQueueOverflow" = "Aynı anda çok fazla olay oldu. Bazıları kaybolmuş olabilir.";
+"server.error.soundEffectFailure" = "Ses aygıtına bir ses efekti uygulanamadı.";

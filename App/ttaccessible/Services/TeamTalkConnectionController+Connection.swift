@@ -1391,11 +1391,14 @@ extension TeamTalkConnectionController {
             return nil
         }
 
+        let errorNo = message.clienterrormsg.nErrorNo
+        if let localized = ServerErrorText.text(forErrorNumber: Int(errorNo)) { return localized }
+
+        // A code we don't know: what the server says, in English.
         let value = ttString(from: message.clienterrormsg.szErrorMsg)
         if !value.isEmpty { return value }
 
         // Fall back to SDK error description.
-        let errorNo = message.clienterrormsg.nErrorNo
         guard errorNo != 0 else { return nil }
         var buf = [TTCHAR](repeating: 0, count: Int(TT_STRLEN))
         TT_GetErrorMessage(errorNo, &buf)

@@ -1284,3 +1284,45 @@
 
 // A chat line: who said it, then what they said
 "chat.line.senderMessage" = "%1$@: %2$@";
+
+// Server errors (ServerErrorText)
+"server.error.syntax" = "Сервер не понял команду.";
+"server.error.unknownCommand" = "Сервер не знает эту команду. Возможно, на нём установлена более старая версия.";
+"server.error.missingParameter" = "Сервер получил неполную команду.";
+"server.error.incompatibleProtocols" = "Версия этого сервера несовместима с tt-Accessible.";
+"server.error.unknownAudioCodec" = "Сервер не поддерживает этот аудиокодек.";
+"server.error.invalidUsername" = "Недопустимое имя пользователя.";
+"server.error.invalidAccount" = "Неверное имя пользователя или пароль.";
+"server.error.serverFull" = "Сервер заполнен.";
+"server.error.channelFull" = "Канал заполнен.";
+"server.error.serverBanned" = "Вы заблокированы на этом сервере.";
+"server.error.notAuthorized" = "У вас нет прав на это действие.";
+"server.error.incorrectOperatorPassword" = "Неверный пароль оператора канала.";
+"server.error.bitrateLimit" = "Битрейт выше, чем разрешает сервер.";
+"server.error.maxLoginsPerAddress" = "Слишком много подключений с вашего IP-адреса.";
+"server.error.maxChannels" = "На сервере больше нет места для каналов.";
+"server.error.commandFlood" = "Слишком много команд за короткое время. Подождите немного и попробуйте снова.";
+"server.error.channelBanned" = "Вы заблокированы в этом канале.";
+"server.error.maxFileTransfers" = "Слишком много одновременных передач файлов.";
+"server.error.notLoggedIn" = "Вы не вошли на сервер.";
+"server.error.alreadyLoggedIn" = "Вы уже вошли на сервер.";
+"server.error.notInChannel" = "Вы не находитесь в канале.";
+"server.error.alreadyInChannel" = "Вы уже в этом канале.";
+"server.error.channelAlreadyExists" = "Канал с таким названием уже существует.";
+"server.error.channelNotFound" = "Канал не найден.";
+"server.error.userNotFound" = "Пользователь не найден.";
+"server.error.banNotFound" = "Блокировка не найдена.";
+"server.error.fileTransferNotFound" = "Передача файла не найдена.";
+"server.error.openFileFailed" = "Серверу не удалось открыть файл.";
+"server.error.accountNotFound" = "Учётная запись не найдена.";
+"server.error.fileNotFound" = "Файл не найден.";
+"server.error.fileAlreadyExists" = "В канале уже есть файл с таким именем.";
+"server.error.fileSharingDisabled" = "Обмен файлами на этом сервере отключён.";
+"server.error.channelHasUsers" = "Это невозможно, пока в канале есть пользователи.";
+"server.error.channelCannotBeHidden" = "Скрытый канал не может содержать подканалы, а существующий канал нельзя скрыть или показать.";
+"server.error.soundInputFailure" = "Сбой устройства ввода звука.";
+"server.error.soundOutputFailure" = "Сбой устройства вывода звука.";
+"server.error.audioCodecInitFailed" = "Не удалось запустить аудиокодек канала.";
+"server.error.audioPreprocessorInitFailed" = "Не удалось запустить обработку звука.";
+"server.error.messageQueueOverflow" = "Слишком много событий сразу. Некоторые могли не отобразиться.";
+"server.error.soundEffectFailure" = "Не удалось применить звуковой эффект к звуковому устройству.";

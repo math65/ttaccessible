@@ -1284,3 +1284,45 @@
 
 // A chat line: who said it, then what they said
 "chat.line.senderMessage" = "%1$@: %2$@";
+
+// Server errors (ServerErrorText)
+"server.error.syntax" = "The server couldn't understand the command.";
+"server.error.unknownCommand" = "The server doesn't recognize this command. It may be running an older version.";
+"server.error.missingParameter" = "The command sent to the server is incomplete.";
+"server.error.incompatibleProtocols" = "This server's version isn't compatible with tt-Accessible.";
+"server.error.unknownAudioCodec" = "The server doesn't support this audio codec.";
+"server.error.invalidUsername" = "This username isn't valid for an account.";
+"server.error.invalidAccount" = "Incorrect username or password.";
+"server.error.serverFull" = "The server is full.";
+"server.error.channelFull" = "The channel is full.";
+"server.error.serverBanned" = "You are banned from this server.";
+"server.error.notAuthorized" = "You aren't allowed to do this.";
+"server.error.incorrectOperatorPassword" = "Incorrect channel operator password.";
+"server.error.bitrateLimit" = "The bitrate is higher than the server allows.";
+"server.error.maxLoginsPerAddress" = "Too many connections from your IP address.";
+"server.error.maxChannels" = "The server can't hold any more channels.";
+"server.error.commandFlood" = "Too many commands in a short time. Wait a moment, then try again.";
+"server.error.channelBanned" = "You are banned from this channel.";
+"server.error.maxFileTransfers" = "Too many file transfers at once.";
+"server.error.notLoggedIn" = "You aren't logged in to the server.";
+"server.error.alreadyLoggedIn" = "You are already logged in to the server.";
+"server.error.notInChannel" = "You aren't in a channel.";
+"server.error.alreadyInChannel" = "You are already in this channel.";
+"server.error.channelAlreadyExists" = "A channel with this name already exists.";
+"server.error.channelNotFound" = "Channel not found.";
+"server.error.userNotFound" = "User not found.";
+"server.error.banNotFound" = "Ban not found.";
+"server.error.fileTransferNotFound" = "File transfer not found.";
+"server.error.openFileFailed" = "The server couldn't open the file.";
+"server.error.accountNotFound" = "User account not found.";
+"server.error.fileNotFound" = "File not found.";
+"server.error.fileAlreadyExists" = "A file with this name already exists in the channel.";
+"server.error.fileSharingDisabled" = "File sharing is disabled on this server.";
+"server.error.channelHasUsers" = "This can't be done while there are users in the channel.";
+"server.error.channelCannotBeHidden" = "A hidden channel can't contain subchannels, and an existing channel can't be made hidden or visible.";
+"server.error.soundInputFailure" = "The sound input device failed.";
+"server.error.soundOutputFailure" = "The sound output device failed.";
+"server.error.audioCodecInitFailed" = "The channel's audio codec couldn't start.";
+"server.error.audioPreprocessorInitFailed" = "The audio processing couldn't start.";
+"server.error.messageQueueOverflow" = "Too many events at once. Some may have been lost.";
+"server.error.soundEffectFailure" = "An audio effect couldn't be applied to the sound device.";

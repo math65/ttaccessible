@@ -1,0 +1,5 @@
+// What macOS shows when it asks for a permission.
+"NSMicrophoneUsageDescription" = "tt-Accessible, TeamTalk kanallarında konuşmak için mikrofonu kullanır.";
+"NSAppleEventsUsageDescription" = "tt-Accessible, siz isterseniz, uygulama arka plandayken gelen mesajları okumak için VoiceOver'ı denetleyebilir.";
+"NSAudioCaptureUsageDescription" = "tt-Accessible, TeamTalk kanallarına aktarmak için diğer uygulamaların sesini yakalayabilir.";
+"NSScreenCaptureUsageDescription" = "tt-Accessible, TeamTalk kanallarına aktarmak için belirli uygulamaların sesini yakalayabilir.";

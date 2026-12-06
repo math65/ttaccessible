@@ -1282,3 +1282,45 @@
 
 // A chat line: who said it, then what they said
 "chat.line.senderMessage" = "%1$@ : %2$@";
+
+// Server errors (ServerErrorText)
+"server.error.syntax" = "Le serveur n'a pas compris la commande.";
+"server.error.unknownCommand" = "Le serveur ne connaît pas cette commande. Il utilise peut-être une version plus ancienne.";
+"server.error.missingParameter" = "La commande envoyée au serveur est incomplète.";
+"server.error.incompatibleProtocols" = "La version de ce serveur n'est pas compatible avec tt-Accessible.";
+"server.error.unknownAudioCodec" = "Le serveur ne prend pas en charge ce codec audio.";
+"server.error.invalidUsername" = "Ce nom d'utilisateur n'est pas valable pour un compte.";
+"server.error.invalidAccount" = "Nom d'utilisateur ou mot de passe incorrect.";
+"server.error.serverFull" = "Le serveur est complet.";
+"server.error.channelFull" = "Le canal est complet.";
+"server.error.serverBanned" = "Vous êtes banni de ce serveur.";
+"server.error.notAuthorized" = "Vous n'avez pas le droit de faire cela.";
+"server.error.incorrectOperatorPassword" = "Mot de passe d'opérateur du canal incorrect.";
+"server.error.bitrateLimit" = "Le débit dépasse celui que le serveur autorise.";
+"server.error.maxLoginsPerAddress" = "Trop de connexions depuis votre adresse IP.";
+"server.error.maxChannels" = "Le serveur ne peut plus accueillir de nouveau canal.";
+"server.error.commandFlood" = "Trop de commandes en peu de temps. Patientez un instant, puis réessayez.";
+"server.error.channelBanned" = "Vous êtes banni de ce canal.";
+"server.error.maxFileTransfers" = "Trop de transferts de fichiers en même temps.";
+"server.error.notLoggedIn" = "Vous n'êtes pas identifié sur le serveur.";
+"server.error.alreadyLoggedIn" = "Vous êtes déjà identifié sur le serveur.";
+"server.error.notInChannel" = "Vous n'êtes dans aucun canal.";
+"server.error.alreadyInChannel" = "Vous êtes déjà dans ce canal.";
+"server.error.channelAlreadyExists" = "Un canal porte déjà ce nom.";
+"server.error.channelNotFound" = "Canal introuvable.";
+"server.error.userNotFound" = "Utilisateur introuvable.";
+"server.error.banNotFound" = "Bannissement introuvable.";
+"server.error.fileTransferNotFound" = "Transfert de fichier introuvable.";
+"server.error.openFileFailed" = "Le serveur n'a pas pu ouvrir le fichier.";
+"server.error.accountNotFound" = "Compte introuvable.";
+"server.error.fileNotFound" = "Fichier introuvable.";
+"server.error.fileAlreadyExists" = "Un fichier porte déjà ce nom dans le canal.";
+"server.error.fileSharingDisabled" = "Le partage de fichiers est désactivé sur ce serveur.";
+"server.error.channelHasUsers" = "Cette action est impossible tant qu'il y a des utilisateurs dans le canal.";
+"server.error.channelCannotBeHidden" = "Un canal caché ne peut pas contenir de sous-canaux, et un canal existant ne peut être ni caché ni rendu visible.";
+"server.error.soundInputFailure" = "Le périphérique d'entrée audio a cessé de fonctionner.";
+"server.error.soundOutputFailure" = "Le périphérique de sortie audio a cessé de fonctionner.";
+"server.error.audioCodecInitFailed" = "Le codec audio du canal n'a pas pu démarrer.";
+"server.error.audioPreprocessorInitFailed" = "Le traitement audio n'a pas pu démarrer.";
+"server.error.messageQueueOverflow" = "Trop d'événements à la fois. Certains ont pu être perdus.";
+"server.error.soundEffectFailure" = "Un effet audio n'a pas pu être appliqué au périphérique audio.";
