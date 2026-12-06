@@ -86,13 +86,13 @@ enum BearWareWebLogin {
         return components?.url
     }
 
-    private static let unreservedCharacters: CharacterSet = {
+    private nonisolated static let unreservedCharacters: CharacterSet = {
         var set = CharacterSet.alphanumerics
         set.insert(charactersIn: "-._~")
         return set
     }()
 
-    private static func percentEncode(_ value: String) -> String {
+    private nonisolated static func percentEncode(_ value: String) -> String {
         value.addingPercentEncoding(withAllowedCharacters: unreservedCharacters) ?? value
     }
 

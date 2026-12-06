@@ -223,12 +223,12 @@ final class AppBackendClient {
 
     // MARK: - Plumbing
 
-    private struct AnnounceCheckResponse: Decodable {
+    private nonisolated struct AnnounceCheckResponse: Decodable {
         let ok: Bool
         let announcement: Announcement?
     }
 
-    private struct APIResponse: Decodable {
+    private nonisolated struct APIResponse: Decodable {
         let ok: Bool
         let errorCode: String?
 

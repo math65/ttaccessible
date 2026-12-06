@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct AudioDevicePreference: Codable, Equatable {
+nonisolated struct AudioDevicePreference: Codable, Equatable {
     /// Sentinel `persistentID` that means "do not initialize an output device
     /// at all" (rather than picking a real device or the system default).
     /// Used by the Audio preferences pane's output picker so streaming

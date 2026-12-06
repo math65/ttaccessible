@@ -14,7 +14,7 @@ import Security
 /// The "default" profile maps to `UserDefaults.standard` and the existing
 /// Application Support paths so pre-profile installs keep working with no
 /// migration.
-final class ProfileContext {
+nonisolated final class ProfileContext {
     static let defaultSlug = "default"
     static let defaultDisplayName = "Default"
     /// Dedicated suite for the default profile. The default profile no longer

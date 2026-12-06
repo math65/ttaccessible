@@ -5,7 +5,7 @@
 
 import Foundation
 
-enum AudioLogger {
+nonisolated enum AudioLogger {
     private static let logURL: URL = {
         let dir = FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent("Library/Logs/TTAccessible", isDirectory: true)
@@ -26,7 +26,7 @@ enum AudioLogger {
     /// this, it's truncated (recent entries are the useful ones for bug reports).
     private static let maxLogBytes = 5 * 1024 * 1024
     /// Bytes written since the last clear/truncate. Touched only on `queue`.
-    private static var bytesWritten = 0
+    private nonisolated(unsafe) static var bytesWritten = 0
 
     /// Location of the diagnostics log (attached to feedback bug reports).
     static var fileURL: URL {

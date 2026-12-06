@@ -10,6 +10,7 @@
 import XCTest
 @testable import ttaccessible
 
+@MainActor
 final class StreamSourceCatalogTests: XCTestCase {
 
     private let music = DeviceStreamCaptureSpec.application(bundleID: "com.apple.Music", displayName: "Music")

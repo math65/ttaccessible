@@ -69,6 +69,7 @@ final class PressActionTextFieldCell: NSTextFieldCell {
 
     // NSTextFieldCell answers VoiceOver through the attribute API, not the NSAccessibility
     // methods (overriding those changed nothing, measured), so the text is served here.
+    @available(macOS, deprecated: 10.10)
     override func accessibilityAttributeValue(_ attribute: NSAccessibility.Attribute) -> Any? {
         guard let label = rowLabel as NSString? else { return super.accessibilityAttributeValue(attribute) }
         switch attribute {
@@ -81,6 +82,7 @@ final class PressActionTextFieldCell: NSTextFieldCell {
         }
     }
 
+    @available(macOS, deprecated: 10.10)
     override func accessibilityAttributeValue(_ attribute: NSAccessibility.ParameterizedAttribute, forParameter parameter: Any?) -> Any? {
         guard let label = rowLabel as NSString?,
               attribute == .stringForRange || attribute == .attributedStringForRange,

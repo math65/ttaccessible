@@ -145,7 +145,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             queue: .main
         ) { [weak self] notification in
             let selector = notification.userInfo?[AudioDeviceChangeMonitor.selectorUserInfoKey] as? UInt32 ?? 0
-            self?.connectionController.handleDebouncedAudioHardwareChange(selector: selector)
+            // Delivered on the main queue (`queue: .main`).
+            MainActor.assumeIsolated {
+                self?.connectionController.handleDebouncedAudioHardwareChange(selector: selector)
+            }
         }
         requestNotificationPermission()
         promptInitialLanguageIfNeeded()
@@ -3000,7 +3003,10 @@ extension AppDelegate: SPUUpdaterDelegate {
     /// one-shot token so the relaunched process can rebind to this profile
     /// instead of falling back to Default. No-op for the default profile.
     nonisolated func updaterWillRelaunchApplication(_ updater: SPUUpdater) {
-        ProfileContext.recordPendingHandoff(slug: ProfileContext.current.slug, suppressAutoConnect: false)
+        // Sparkle calls its delegate on the main thread.
+        MainActor.assumeIsolated {
+            ProfileContext.recordPendingHandoff(slug: ProfileContext.current.slug, suppressAutoConnect: false)
+        }
     }
 }
 

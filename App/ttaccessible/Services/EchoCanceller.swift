@@ -190,7 +190,7 @@ final class EchoCanceller {
 
         // Process complete 10ms frames.
         while renderAccumulator.count >= frameSamples {
-            renderAccumulator.withUnsafeBufferPointer { buffer in
+            _ = renderAccumulator.withUnsafeBufferPointer { buffer in
                 webrtc_aec_feed_render(aecRef, buffer.baseAddress!, Int32(config.frameSamplesPerChannel))
             }
             referenceFramesFed += 1
@@ -251,7 +251,7 @@ final class EchoCanceller {
             }
 
             // Process the frame in-place via WebRTC AEC3.
-            frameBuffer.withUnsafeMutableBufferPointer { buffer in
+            _ = frameBuffer.withUnsafeMutableBufferPointer { buffer in
                 webrtc_aec_process_capture(aecRef, buffer.baseAddress!, Int32(config.frameSamplesPerChannel))
             }
 

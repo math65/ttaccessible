@@ -236,6 +236,7 @@ final class VirtualControlView: NSView {
         }
     }
 
+    @available(macOS, deprecated: 10.10)
     override func accessibilityPerformAction(_ action: NSAccessibility.Action) {
         switch action {
         case .press: _ = accessibilityPerformPress()

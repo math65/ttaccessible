@@ -387,7 +387,7 @@ extension ConnectedServerViewController {
                      mediaTimeOutLabel, mediaTimeOutField] {
             item.translatesAutoresizingMaskIntoConstraints = false
             stack.addArrangedSubview(item)
-            if item is NSTextField, (item as? NSTextField)?.isEditable == true {
+            if item.isEditable {
                 NSLayoutConstraint.activate([item.widthAnchor.constraint(equalToConstant: 320)])
             }
         }

@@ -285,7 +285,7 @@ extension ConnectedServerViewController {
         let doKick: () -> Void = { [weak self] in
             self?.connectionController.kickUser(userID: user.id, channelID: channelID) { [weak self] result in
                 if case .failure(let error) = result {
-                    self?.presentError(error)
+                    _ = self?.presentError(error)
                 }
             }
         }
@@ -341,7 +341,7 @@ extension ConnectedServerViewController {
             }
             self.connectionController.kickAndBanUser(userID: user.id, banTypes: banTypes) { [weak self] result in
                 if case .failure(let error) = result {
-                    self?.presentError(error)
+                    _ = self?.presentError(error)
                 }
             }
         }

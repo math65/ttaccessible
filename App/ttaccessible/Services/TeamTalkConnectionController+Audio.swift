@@ -1611,7 +1611,7 @@ extension TeamTalkConnectionController {
         }
     }
 
-    private static func describe(targetFormat: AdvancedMicrophoneAudioTargetFormat) -> String {
+    private nonisolated static func describe(targetFormat: AdvancedMicrophoneAudioTargetFormat) -> String {
         "\(Int(targetFormat.sampleRate))Hz/\(targetFormat.channels)ch/\(targetFormat.txIntervalMSec)ms"
     }
 

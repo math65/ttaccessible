@@ -122,6 +122,7 @@ final class UserDisplayNameTests: XCTestCase {
 
 // MARK: - AppPreferences userNameDisplayStyle migration
 
+@MainActor
 final class UserNameDisplayStylePreferenceTests: XCTestCase {
 
     private func decode(_ json: String) throws -> AppPreferences {

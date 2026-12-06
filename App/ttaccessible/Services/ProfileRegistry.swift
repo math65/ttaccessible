@@ -14,7 +14,7 @@ import Foundation
 /// instances each reading the suite, modifying, and writing back) — that's
 /// inherent to UserDefaults and tolerable here because registrations are
 /// user-initiated and rare.
-final class ProfileRegistry {
+nonisolated final class ProfileRegistry {
     struct Entry: Codable, Equatable {
         var slug: String
         var displayName: String

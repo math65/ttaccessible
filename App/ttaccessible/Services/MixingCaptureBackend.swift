@@ -42,7 +42,7 @@ final class StreamMixer {
         let primed: Bool
     }
 
-    static let channels = AudioDeviceStreamSource.outputChannels
+    nonisolated static let channels = AudioDeviceStreamSource.outputChannels
     static let sampleRate = Double(AudioDeviceStreamSource.outputSampleRate)
 
     /// Audio held per source between its capture and the mix: enough to ride out a backend
@@ -65,7 +65,7 @@ final class StreamMixer {
     /// Most frames pulled from a source's ring in one go.
     private static let maxPullFrames = AudioDeviceStreamSource.outputSampleRate * 2
 
-    private final class Source {
+    private nonisolated final class Source {
         let input: StreamMixerInput
         var cursor: UInt64 = 0
         /// Samples pulled but not yet played, interleaved, as Float. `position` is the play

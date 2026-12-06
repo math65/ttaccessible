@@ -60,7 +60,10 @@ final class MediaPlaybackPositionControl: NSView {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            self?.handleAccessibilityFocusChanged()
+            // Delivered on the main queue (`queue: .main`).
+            MainActor.assumeIsolated {
+                self?.handleAccessibilityFocusChanged()
+            }
         }
     }
 

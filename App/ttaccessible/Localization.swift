@@ -29,7 +29,7 @@ enum AppLanguagePreference: String, Codable, CaseIterable {
         }
     }
 
-    var languageCode: String? {
+    nonisolated var languageCode: String? {
         switch self {
         case .system:
             return nil
@@ -49,7 +49,7 @@ enum L10n {
     // `text`/`format` run on whichever thread is producing a status string or
     // announcement — including the real-time audio render thread — so reads
     // and the (rare) write from `configure` need a lock, not just `unsafe`.
-    private static let lock = NSLock()
+    private nonisolated static let lock = NSLock()
     private nonisolated(unsafe) static var overrideBundle: Bundle?
 
     nonisolated static func configure(languagePreference: AppLanguagePreference) {

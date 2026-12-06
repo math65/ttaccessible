@@ -39,7 +39,7 @@ final class AudioBlockPump {
     /// sync needs the blocks drained for latency measurement even when the
     /// user opted out of hearing their stream back — only `.monitor` also
     /// feeds the output engine.
-    enum LocalMediaMode: Equatable {
+    nonisolated enum LocalMediaMode: Equatable {
         case off
         case measureOnly
         case monitor

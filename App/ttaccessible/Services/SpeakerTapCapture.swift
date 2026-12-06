@@ -109,7 +109,7 @@ final class SpeakerTapCapture {
         )
         var tapUIDSize = UInt32(MemoryLayout<CFString>.size)
         var tapUID: CFString = "" as CFString
-        withUnsafeMutablePointer(to: &tapUID) { ptr in
+        _ = withUnsafeMutablePointer(to: &tapUID) { ptr in
             AudioObjectGetPropertyData(tapID, &tapUIDAddress, 0, nil, &tapUIDSize, ptr)
         }
 
@@ -119,7 +119,7 @@ final class SpeakerTapCapture {
             mElement: kAudioObjectPropertyElementMain
         )
         let tapArray = [tapUID] as CFArray
-        var tapArraySize = UInt32(MemoryLayout<CFArray>.size)
+        let tapArraySize = UInt32(MemoryLayout<CFArray>.size)
         status = withUnsafePointer(to: tapArray) { ptr in
             AudioObjectSetPropertyData(aggregateDeviceID, &tapListAddress, 0, nil, tapArraySize, ptr)
         }

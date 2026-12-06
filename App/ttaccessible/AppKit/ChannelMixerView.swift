@@ -93,7 +93,7 @@ private struct MixerStripRow: View {
         }
     }
 
-    static func percent(_ value: Double) -> String {
+    nonisolated static func percent(_ value: Double) -> String {
         L10n.format("mixer.value.percent", Int(value.rounded()))
     }
 
