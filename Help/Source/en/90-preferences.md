@@ -43,7 +43,7 @@ versions**, which is off.
 | **Always connect with the microphone off** | off |
 | **Skip confirmation when kicking users** | off |
 | **Adaptive jitter buffer**, which improves audio on unstable connections | off |
-| **Sort channels by** — Name, or User count | Name |
+| **Sort channels by** — Name, User count, or Creation order | Name |
 | **Show people as** — Nickname and username, Nickname only, or Username only | Nickname and username |
 
 **Default subscriptions** decides what everyone may send you as soon as you connect: private

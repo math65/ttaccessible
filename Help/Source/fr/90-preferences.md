@@ -44,7 +44,7 @@ La section Mises à jour contient **Vérifier les mises à jour automatiquement*
 | **Se connecter toujours avec le micro coupé** | désactivé |
 | **Ne pas demander de confirmation lors de l'expulsion** | désactivé |
 | **Buffer de gigue adaptatif**, qui améliore l'audio sur les connexions instables | désactivé |
-| **Trier les canaux par** — Nom, ou Nombre d'utilisateurs | Nom |
+| **Trier les canaux par** — Nom, Nombre d'utilisateurs, ou Ordre de création | Nom |
 | **Afficher les personnes par** — Pseudo et nom d'utilisateur, Pseudo seulement, ou Nom d'utilisateur seulement | Pseudo et nom d'utilisateur |
 
 **Abonnements par défaut** détermine ce que tout le monde peut vous envoyer dès la connexion :

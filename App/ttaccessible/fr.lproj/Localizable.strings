@@ -1120,6 +1120,7 @@
 "preferences.connection.channelSortMode" = "Trier les canaux par";
 "preferences.connection.channelSortMode.name" = "Nom";
 "preferences.connection.channelSortMode.userCount" = "Nombre d'utilisateurs (les plus peuplés d'abord)";
+"preferences.connection.channelSortMode.creationOrder" = "Ordre de création";
 "user.menu.kick" = "Expulser du canal";
 "user.menu.kickServer" = "Expulser du serveur";
 "user.menu.kickBan" = "Expulser et bannir";

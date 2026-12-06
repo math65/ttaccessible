@@ -1122,6 +1122,7 @@
 "preferences.connection.channelSortMode" = "Kanalları sıralama ölçütü";
 "preferences.connection.channelSortMode.name" = "Ad";
 "preferences.connection.channelSortMode.userCount" = "Kullanıcı sayısı (en kalabalık olanlar önce)";
+"preferences.connection.channelSortMode.creationOrder" = "Oluşturulma sırası";
 "user.menu.kick" = "Kanaldan At";
 "user.menu.kickServer" = "Sunucudan At";
 "user.menu.kickBan" = "At ve Sunucudan Yasakla";

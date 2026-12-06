@@ -118,6 +118,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var userMenuVisibilityCancellable: AnyCancellable?
     private var hotkeyPrefsCancellable: AnyCancellable?
     private var userNameDisplayStyleCancellable: AnyCancellable?
+    private var channelSortModeCancellable: AnyCancellable?
     private let pushToTalkMonitor = HotkeyMonitor()
     private let muteHotkeyMonitor = HotkeyMonitor()
 
@@ -541,6 +542,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .removeDuplicates()
             .sink { [weak self] style in
                 self?.connectionController.updateUserNameDisplayStyle(style)
+            }
+        channelSortModeCancellable = preferencesStore.$preferences
+            .map(\.channelSortMode)
+            .removeDuplicates()
+            .sink { [weak self] mode in
+                self?.connectionController.updateChannelSortMode(mode)
             }
     }
 

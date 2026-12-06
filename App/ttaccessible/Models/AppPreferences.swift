@@ -17,6 +17,33 @@ struct AppPreferences: Codable, Equatable {
     enum ChannelSortMode: String, Codable, CaseIterable {
         case name
         case userCount
+        /// By channel ID: the SDK gives no creation date. The server saves the IDs of its
+        /// permanent channels, so the order holds across restarts, but it gives a new
+        /// channel the lowest free ID, so one made after a deletion can come out too early.
+        case creationOrder
+
+        func sorted(_ channels: [ConnectedServerChannel]) -> [ConnectedServerChannel] {
+            switch self {
+            case .name:
+                return channels.sorted(by: Self.nameOrder)
+            case .userCount:
+                return channels.sorted { lhs, rhs in
+                    let leftCount = lhs.totalUserCount
+                    let rightCount = rhs.totalUserCount
+                    return leftCount == rightCount ? Self.nameOrder(lhs, rhs) : leftCount > rightCount
+                }
+            case .creationOrder:
+                return channels.sorted { $0.id < $1.id }
+            }
+        }
+
+        private static func nameOrder(_ lhs: ConnectedServerChannel, _ rhs: ConnectedServerChannel) -> Bool {
+            switch lhs.name.localizedCaseInsensitiveCompare(rhs.name) {
+            case .orderedSame: return lhs.id < rhs.id
+            case .orderedAscending: return true
+            case .orderedDescending: return false
+            }
+        }
     }
 
     /// Which of a person's two names the app shows — in the channel tree, the

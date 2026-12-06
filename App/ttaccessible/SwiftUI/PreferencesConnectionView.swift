@@ -98,6 +98,8 @@ struct PreferencesConnectionView: View {
                         .tag(AppPreferences.ChannelSortMode.name)
                     Text(L10n.text("preferences.connection.channelSortMode.userCount"))
                         .tag(AppPreferences.ChannelSortMode.userCount)
+                    Text(L10n.text("preferences.connection.channelSortMode.creationOrder"))
+                        .tag(AppPreferences.ChannelSortMode.creationOrder)
                 }
                 .pickerStyle(.menu)
 

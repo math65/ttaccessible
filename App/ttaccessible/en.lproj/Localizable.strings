@@ -1122,6 +1122,7 @@
 "preferences.connection.channelSortMode" = "Sort channels by";
 "preferences.connection.channelSortMode.name" = "Name";
 "preferences.connection.channelSortMode.userCount" = "User count (most populated first)";
+"preferences.connection.channelSortMode.creationOrder" = "Creation order";
 "user.menu.kick" = "Kick from Channel";
 "user.menu.kickServer" = "Kick from Server";
 "user.menu.kickBan" = "Kick and Ban";

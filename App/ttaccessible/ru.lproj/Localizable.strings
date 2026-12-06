@@ -1122,6 +1122,7 @@
 "preferences.connection.channelSortMode" = "Сортировать каналы по";
 "preferences.connection.channelSortMode.name" = "Названию";
 "preferences.connection.channelSortMode.userCount" = "Числу пользователей (сначала самые населённые)";
+"preferences.connection.channelSortMode.creationOrder" = "Порядку создания";
 "user.menu.kick" = "Выгнать из канала";
 "user.menu.kickServer" = "Выгнать с сервера";
 "user.menu.kickBan" = "Выгнать и заблокировать";

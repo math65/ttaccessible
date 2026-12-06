@@ -157,6 +157,9 @@ final class TeamTalkConnectionController {
     /// so it must not read the @Published preferences struct. Seeded at init,
     /// updated via updateUserNameDisplayStyle.
     var cachedUserNameDisplayStyle: AppPreferences.UserNameDisplayStyle = .nicknameAndUsername
+    /// Queue-side cache of the channel order, seeded at init and updated via
+    /// updateChannelSortMode — same reason as cachedUserNameDisplayStyle.
+    var cachedChannelSortMode: AppPreferences.ChannelSortMode = .name
     /// "Both" mode only: the always-on gate toggled by ⌘⇧A. The mic engine stays
     /// hot (voiceTransmissionEnabled) the whole time so PTT is instant; this
     /// lightweight flag decides whether captured audio is transmitted when PTT
@@ -425,6 +428,7 @@ final class TeamTalkConnectionController {
         cachedMicrophoneMode = preferencesStore.preferences.microphoneMode
         cachedPushToTalkKeyConfigured = preferencesStore.preferences.pushToTalkKey?.isValid ?? false
         cachedUserNameDisplayStyle = preferencesStore.preferences.userNameDisplayStyle
+        cachedChannelSortMode = preferencesStore.preferences.channelSortMode
         audioBlockPump.mediaSyncEstimator = voiceSyncEstimator
         voiceSyncDelayLine.insertHandler = { [weak self] chunk in
             // Runs on the controller queue (the delay line's timer lives there).
@@ -447,6 +451,17 @@ final class TeamTalkConnectionController {
         queue.async { [weak self] in
             guard let self, self.cachedUserNameDisplayStyle != style else { return }
             self.cachedUserNameDisplayStyle = style
+            guard let instance = self.instance, let connectedRecord = self.connectedRecord else { return }
+            self.publishSessionLocked(instance: instance, record: connectedRecord, invalidation: [.rootTree])
+        }
+    }
+
+    /// Push the "sort channels by" preference to the queue-side cache and, when a
+    /// session is up, rebuild the tree in the new order on the spot.
+    func updateChannelSortMode(_ mode: AppPreferences.ChannelSortMode) {
+        queue.async { [weak self] in
+            guard let self, self.cachedChannelSortMode != mode else { return }
+            self.cachedChannelSortMode = mode
             guard let instance = self.instance, let connectedRecord = self.connectedRecord else { return }
             self.publishSessionLocked(instance: instance, record: connectedRecord, invalidation: [.rootTree])
         }

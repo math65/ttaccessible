@@ -166,30 +166,6 @@ extension TeamTalkConnectionController {
                     : ttString(from: channel.szName)
             }
 
-            func sortChannels(_ channels: [ConnectedServerChannel]) -> [ConnectedServerChannel] {
-                switch preferences.channelSortMode {
-                case .name:
-                    return channels.sorted { lhs, rhs in
-                        if lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedSame {
-                            return lhs.id < rhs.id
-                        }
-                        return lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
-                    }
-                case .userCount:
-                    return channels.sorted { lhs, rhs in
-                        let leftCount = lhs.totalUserCount
-                        let rightCount = rhs.totalUserCount
-                        if leftCount != rightCount {
-                            return leftCount > rightCount
-                        }
-                        if lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedSame {
-                            return lhs.id < rhs.id
-                        }
-                        return lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
-                    }
-                }
-            }
-
             func sortUsersByDisplayName(_ users: [User]) -> [User] {
                 users.sorted { lhs, rhs in
                     let leftName = cachedDisplayNames[lhs.nUserID] ?? ""
@@ -275,7 +251,7 @@ extension TeamTalkConnectionController {
                     )
                 }
 
-                return sortChannels(built)
+                return cachedChannelSortMode.sorted(built)
             }
 
             roots = buildChannelTree(parentID: 0, parentPathComponents: [])
