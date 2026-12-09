@@ -1342,7 +1342,7 @@
 "savedServers.secure.verified" = "Да, проверено";
 "savedServer.form.encryption.title" = "Подлинность сервера";
 "savedServer.form.encryption.verify" = "Проверять сертификат сервера";
-"savedServer.form.encryption.verify.hint" = "Соединение будет отклонено, если сертификат сервера выдан не центром сертификации, указанным ниже.";
+"savedServer.form.encryption.verify.hint" = "Соединение будет отклонено, если сертификат сервера выдал не тот центр сертификации, который указан ниже.";
 "savedServer.form.encryption.verify.needsCA" = "Сначала импортируйте центр сертификации. Без него проверка невозможна.";
 "savedServer.form.encryption.status.verified" = "Подлинность сервера будет проверяться по центру сертификации, указанному ниже. Сервер с любым другим сертификатом будет отклонён.";
 "savedServer.form.encryption.status.available" = "Центр сертификации загружен. Включите проверку, чтобы подлинность сервера проверялась.";
@@ -1371,13 +1371,13 @@
 "savedServer.form.encryption.a11y.itemStatus" = "%1$@, %2$@";
 "savedServer.form.encryption.a11y.verificationTurnedOff" = "Проверка выключена.";
 "savedServer.form.encryption.error.title" = "Этот файл нельзя использовать";
-"savedServer.form.encryption.error.unreadable" = "Не удалось прочитать файл. Сертификат должен быть в формате PEM — это текстовый файл, который начинается со строки из дефисов.";
-"savedServer.form.encryption.error.notACertificate" = "В этом файле нет сертификата. Нужен файл PEM, первая строка которого содержит BEGIN CERTIFICATE между дефисами.";
+"savedServer.form.encryption.error.unreadable" = "Не удалось прочитать файл. Сертификат должен быть в формате PEM: это текстовый файл, который начинается со строки -----BEGIN CERTIFICATE-----.";
+"savedServer.form.encryption.error.notACertificate" = "В этом файле нет сертификата. Нужен файл PEM, первая строка которого — -----BEGIN CERTIFICATE-----.";
 "savedServer.form.encryption.error.notAPrivateKey" = "В этом файле нет закрытого ключа. Нужен файл PEM, первая строка которого содержит BEGIN PRIVATE KEY между дефисами.";
-"savedServer.form.encryption.error.passphraseProtectedKey" = "Этот закрытый ключ защищён парольной фразой, а tt-Accessible не умеет её использовать. Экспортируйте ключ без парольной фразы и импортируйте эту копию.";
+"savedServer.form.encryption.error.passphraseProtectedKey" = "Этот закрытый ключ защищён парольной фразой, а tt-Accessible такие ключи не поддерживает. Экспортируйте ключ без парольной фразы и импортируйте эту копию.";
 "teamtalk.connection.error.encryptionFailed" = "Защищённое соединение отклонено. Если вы включили проверку сертификата, возможно, сертификат сервера выдан не тем центром сертификации, который вы импортировали.";
 "teamtalk.connection.error.encryptionFailedDetail" = "Защищённое соединение отклонено: %@. Если вы включили проверку сертификата, возможно, сертификат сервера выдан не тем центром сертификации, который вы импортировали.";
 "teamtalk.connection.error.encryptionMaterializeFailed" = "Не удалось подготовить сертификаты этого сервера. Соединение остановлено, чтобы не продолжать без проверки.";
 "teamtalk.connection.error.encryptionContextRejected" = "Сертификаты этого сервера отклонены. Убедитесь, что импортированные файлы действительно являются сертификатами PEM.";
 "teamtalk.connection.error.encryptionKeyUnreadable" = "Не удалось прочитать закрытый ключ этого сервера из связки ключей, поэтому соединение остановлено, чтобы не продолжать без него.\n\n%@";
-"teamtalk.connection.error.encryptionKeyPassphrase" = "Закрытый ключ этого сервера защищён парольной фразой, а tt-Accessible не умеет её использовать. Измените сервер и импортируйте копию ключа без парольной фразы.";
+"teamtalk.connection.error.encryptionKeyPassphrase" = "Закрытый ключ этого сервера защищён парольной фразой, а tt-Accessible такие ключи не поддерживает. Измените сервер и импортируйте копию ключа без парольной фразы.";
