@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Add a server and connect to it</title>
 <meta name="description" content="Add, edit and sort your TeamTalk servers, import and export them, and sign in with a BearWare account.">
-<meta name="keywords" content="server, saved servers, import, export, tt file, tt link, BearWare, web login, connect">
+<meta name="keywords" content="server, saved servers, import, export, tt file, tt link, BearWare, web login, connect, certificate, encryption, verify, security">
 <meta name="robots" content="index, anchors">
 <link rel="stylesheet" href="../css/help.css">
 </head>
@@ -33,6 +33,20 @@
 <li>Click Save.</li>
 </ol>
 <p>To change a server later, select it and press Command-E. To remove it, press Delete, then confirm.</p>
+<h2 id="verify-a-servers-identity">Verify a server's identity</h2>
+<p>An encrypted connection scrambles what travels between you and the server, but on its own it does not prove <em>which</em> server answered. Anyone able to intercept the connection could present a certificate of their own, and the connection would still be encrypted — with them.</p>
+<p>tt-Accessible checks that the certificate chain leads to the authority you import. It does not check the server name. Another server with a certificate from the same authority can also pass this check. Prefer an authority dedicated to this server.</p>
+<p>Ask the server's administrator for the authority's certificate, in PEM format. For a server using a self-signed certificate, this is the server's own certificate file.</p>
+<ol type="1">
+<li>Select the server in the list and press Command-E.</li>
+<li>Make sure <strong>Encrypted connection</strong> is selected. The <strong>Server identity</strong> section appears below it.</li>
+<li>Click <strong>Import…</strong> next to <strong>Certificate authority</strong> and choose the PEM file. The certificate's name appears beside the button, so you can check you picked the right one.</li>
+<li>Select <strong>Verify the server certificate</strong>.</li>
+<li>Click Save.</li>
+</ol>
+<p>Until you import an authority, <strong>Verify the server certificate</strong> stays dimmed: without one there is nothing to check the server against. The <strong>Secure</strong> column of the server list reads <strong>Yes, verified</strong> once verification is on.</p>
+<p>If the server later presents a certificate that authority did not issue, the connection is refused and tt-Accessible tells you why, rather than connecting anyway.</p>
+<p>Some servers verify their clients in turn. If yours does, open <strong>Client certificate</strong> in the same section and import the certificate and the private key the administrator gave you. The private key is kept in your login keychain, next to your password.</p>
 <h2 id="sort-the-list-of-servers">Sort the list of servers</h2>
 <p>Use the <strong>Sort</strong> pop-up menus above the list to order your servers by <strong>Custom order</strong>, <strong>Name</strong>, <strong>Host</strong>, <strong>TCP Port</strong> or <strong>UDP Port</strong>, in <strong>Ascending</strong> or <strong>Descending</strong> order. Custom order keeps the servers in the order you added them. Your choice is remembered.</p>
 <h2 id="import-servers">Import servers</h2>
@@ -49,6 +63,7 @@
 <p>tt-Accessible reports how many servers were imported and how many were skipped.</p>
 <p>You can also open a <code>.tt</code> file from the Finder, or click a <code>tt://</code> link. If a session is already open, tt-Accessible warns you that opening the file disconnects it. A server opened this way isn't saved automatically: when you disconnect, tt-Accessible offers to save it under a name of your choice.</p>
 <h2 id="export-servers">Export servers</h2>
+<p>A <code>.tt</code> file can contain your passwords. If you have a client private key, tt-Accessible offers to leave it out of the export. Including it saves the key in plain text. Use that option only for protected backups. A <code>tt://</code> link carries neither the private key nor the certificate verification settings.</p>
 <ul>
 <li>To export the selected server, choose Server &gt; Export Server, then choose <strong>.tt File</strong> or <strong>Copy tt:// Link</strong>. While you're connected, you can also select <strong>Include a direct path</strong> so that whoever opens the file lands in the channel you're in.</li>
 <li>To export all of them, choose Server &gt; Export Server List, then choose <strong>Single file</strong> or <strong>One file per server</strong>.</li>

@@ -51,6 +51,7 @@ extension TeamTalkConnectionController {
     ) throws {
         // A plaintext server takes no material at all: skipping the keychain read
         // here keeps the connect path off it entirely for the common case.
+        try record.encryption.validate(encrypted: record.encrypted)
         let settings = record.encrypted ? record.encryption : ServerEncryptionSettings()
         let privateKey = record.encrypted
             ? try clientPrivateKeyLocked(for: record, options: options)

@@ -106,15 +106,18 @@ final class TTFileService {
             throw TTFileError.missingHostInformation
         }
 
-        let payloads = hostElements.compactMap { payload(from: $0, fileURL: url, version: version) }
+        let payloads = try hostElements.compactMap { try payload(from: $0, fileURL: url, version: version) }
         guard payloads.isEmpty == false else {
             throw TTFileError.missingHostInformation
         }
 
+        for entry in payloads {
+            try entry.encryption.validate(encrypted: entry.encrypted)
+        }
         return payloads
     }
 
-    private func payload(from hostElement: XMLElement, fileURL: URL, version: String) -> TTFilePayload? {
+    private func payload(from hostElement: XMLElement, fileURL: URL, version: String) throws -> TTFilePayload? {
         let name = value(in: hostElement, named: "name")
         let host = value(in: hostElement, named: "address")
         let tcpPort = Int(value(in: hostElement, named: "tcpport")) ?? 10333
@@ -125,7 +128,7 @@ final class TTFileService {
         }
 
         let encrypted = Self.parseBool(value(in: hostElement, named: "encrypted"))
-        let (encryption, clientPrivateKeyPEM) = parseTrustedCertificate(from: hostElement)
+        let (encryption, clientPrivateKeyPEM) = try parseTrustedCertificate(from: hostElement)
         let auth = parseAuth(from: hostElement)
         let join = parseJoin(from: hostElement)
         let clientSetup = parseClientSetup(from: hostElement)
@@ -152,12 +155,22 @@ final class TTFileService {
     /// of its verification settings.
     private func parseTrustedCertificate(
         from hostElement: XMLElement
-    ) -> (ServerEncryptionSettings, String) {
-        guard let trusted = hostElement.elements(forName: "trusted-certificate").first else {
+    ) throws -> (ServerEncryptionSettings, String) {
+        let blocks = hostElement.elements(forName: "trusted-certificate")
+        guard blocks.count <= 1 else { throw TTFileError.invalidFormat }
+        guard let trusted = blocks.first else {
             return (ServerEncryptionSettings(), "")
         }
+        // An unknown value must not silently disable verification.
+        let flag = value(in: trusted, named: "verify-peer").lowercased()
+        if !trusted.elements(forName: "verify-peer").isEmpty {
+            guard trusted.elements(forName: "verify-peer").count == 1,
+                  Self.parseBool(flag) || ["0", "false", "no"].contains(flag) else {
+                throw TTFileError.invalidFormat
+            }
+        }
         let settings = ServerEncryptionSettings(
-            verifyServerCertificate: Self.parseBool(value(in: trusted, named: "verify-peer")),
+            verifyServerCertificate: Self.parseBool(flag),
             caCertificatePEM: value(in: trusted, named: "certificate-authority-pem"),
             clientCertificatePEM: value(in: trusted, named: "client-certificate-pem")
         )

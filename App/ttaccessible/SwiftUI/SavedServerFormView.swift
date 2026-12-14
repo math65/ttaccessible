@@ -100,7 +100,7 @@ struct SavedServerFormView: View {
                     .focused($focusedField, equals: .encrypted)
                     .accessibilityLabel(L10n.text("savedServer.form.encrypted"))
 
-                if draft.encrypted {
+                if draft.encrypted && mode != .copyLink {
                     encryptionSection
                 }
 
@@ -317,10 +317,17 @@ struct SavedServerFormView: View {
     /// label has changed underneath it, and a changed label is never re-read.
     /// Each action therefore says the row's new state out loud.
 
+    private func validateCertificate(_ text: String) -> String? {
+        if ServerEncryptionSettings.includesKeyBlock(text) {
+            return L10n.text("savedServer.form.encryption.error.mixedPEM")
+        }
+        return ServerEncryptionSettings.containsCertificate(text) ? nil : L10n.text("savedServer.form.encryption.error.notACertificate")
+    }
+
     private func importCertificateAuthority() {
         importPEM(
             panelMessage: L10n.text("savedServer.form.encryption.ca.panelMessage"),
-            validate: { ServerEncryptionSettings.containsCertificate($0) ? nil : L10n.text("savedServer.form.encryption.error.notACertificate") },
+            validate: validateCertificate,
         ) { text in
             draft.encryption.caCertificatePEM = text
             announceRow(
@@ -351,7 +358,7 @@ struct SavedServerFormView: View {
     private func importClientCertificate() {
         importPEM(
             panelMessage: L10n.text("savedServer.form.encryption.client.certificate.panelMessage"),
-            validate: { ServerEncryptionSettings.containsCertificate($0) ? nil : L10n.text("savedServer.form.encryption.error.notACertificate") },
+            validate: validateCertificate,
         ) { text in
             draft.encryption.clientCertificatePEM = text
             announceRow(

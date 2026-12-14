@@ -132,6 +132,57 @@ final class ServerCertificateVerificationTests: XCTestCase {
 
     // MARK: - PEM shape checks, which is all the import panel promises
 
+    func testVerificationCannotSilentlyFallBack() throws {
+        var settings = ServerEncryptionSettings(verifyServerCertificate: true, caCertificatePEM: "  \n")
+        XCTAssertThrowsError(try settings.validate(encrypted: true))
+        settings.caCertificatePEM = Self.caPEM
+        XCTAssertThrowsError(try settings.validate(encrypted: false))
+        XCTAssertNoThrow(try settings.validate(encrypted: true))
+        XCTAssertNoThrow(try ServerEncryptionSettings().validate(encrypted: false))
+    }
+
+    func testInvalidTTFileRejectedBeforeOpeningOrSaving() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID()).tt")
+        defer { try? FileManager.default.removeItem(at: url) }
+        for ca in ["", Self.caPEM + "\n" + Self.keyPEM] {
+            let xml = """
+            <teamtalk version="5.0"><host><name>Test</name><address>localhost</address>
+            <encrypted>true</encrypted><trusted-certificate><verify-peer>true</verify-peer>
+            <certificate-authority-pem>\(ca)</certificate-authority-pem>
+            </trusted-certificate></host></teamtalk>
+            """
+            try Data(xml.utf8).write(to: url)
+            XCTAssertThrowsError(try TTFileService().load(from: url)) { error in
+                XCTAssertTrue(error is ServerEncryptionSettings.ValidationError)
+            }
+            XCTAssertThrowsError(try TeamTalkConfigImporter().loadServers(from: url))
+        }
+    }
+
+    func testUnknownVerificationFlagDoesNotMeanOff() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID()).tt")
+        defer { try? FileManager.default.removeItem(at: url) }
+        let xml = """
+        <teamtalk version="5.0"><host><name>Test</name><address>localhost</address>
+        <encrypted>true</encrypted><trusted-certificate><verify-peer>tru</verify-peer>
+        </trusted-certificate></host></teamtalk>
+        """
+        try Data(xml.utf8).write(to: url)
+        XCTAssertThrowsError(try TTFileService().load(from: url))
+    }
+
+    func testExportOmitsClientKeyByDefault() throws {
+        let settings = ServerEncryptionSettings(verifyServerCertificate: true, caCertificatePEM: Self.caPEM,
+                                                clientCertificatePEM: Self.caPEM)
+        let data = try XCTUnwrap(TTFileService().generateFileContents(record: record(encryption: settings), password: ""))
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID()).tt")
+        defer { try? FileManager.default.removeItem(at: url) }
+        try data.write(to: url)
+        let payload = try TTFileService().load(from: url)
+        XCTAssertEqual(payload.encryption, settings)
+        XCTAssertTrue(payload.clientPrivateKeyPEM.isEmpty)
+    }
+
     func testPEMArmourDetection() {
         let certificate = "-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----"
         let key = "-----BEGIN PRIVATE KEY-----\nAAAA\n-----END PRIVATE KEY-----"

@@ -39,9 +39,9 @@ An encrypted connection scrambles what travels between you and the server, but o
 not prove *which* server answered. Anyone able to intercept the connection could present a
 certificate of their own, and the connection would still be encrypted — with them.
 
-Certificate verification closes that gap. You give tt-Accessible the certificate authority that
-issued the server's certificate, and any server that cannot prove it was issued by that authority is
-refused.
+tt-Accessible checks that the certificate chain leads to the authority you import.
+It does not check the server name. Another server with a certificate from the same
+authority can also pass this check. Prefer an authority dedicated to this server.
 
 Ask the server's administrator for the authority's certificate, in PEM format. For a server using a
 self-signed certificate, this is the server's own certificate file.
@@ -89,6 +89,11 @@ saved automatically: when you disconnect, tt-Accessible offers to save it under 
 choice.
 
 ## Export servers
+
+A `.tt` file can contain your passwords. If you have a client private key, tt-Accessible
+offers to leave it out of the export. Including it saves the key in plain text. Use that
+option only for protected backups. A `tt://` link carries neither the private key nor
+the certificate verification settings.
 
 - To export the selected server, choose Server > Export Server, then choose **.tt File** or **Copy
   tt:// Link**. While you're connected, you can also select **Include a direct path** so that

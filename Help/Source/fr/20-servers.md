@@ -42,9 +42,9 @@ Une connexion chiffrée brouille ce qui circule entre vous et le serveur, mais e
 elle seule *quel* serveur vous a répondu. Quelqu'un capable d'intercepter la connexion pourrait
 présenter son propre certificat, et la connexion resterait chiffrée — avec lui.
 
-La vérification du certificat comble ce manque. Vous indiquez à tt-Accessible l'autorité de
-certification qui a délivré le certificat du serveur, et tout serveur incapable de prouver qu'il vient
-de cette autorité est refusé.
+tt-Accessible vérifie que la chaîne de certificats remonte à l’autorité que vous importez.
+Le nom du serveur n’est pas vérifié. Un autre serveur dont le certificat dépend de la même
+autorité peut donc être accepté. Privilégiez une autorité dédiée à ce serveur.
 
 Demandez à l'administrateur du serveur le certificat de l'autorité, au format PEM. Pour un serveur
 qui utilise un certificat auto-signé, il s'agit du fichier de certificat du serveur lui-même.
@@ -97,6 +97,11 @@ ouvert de cette façon n'est pas enregistré automatiquement : au moment de vous
 tt-Accessible vous propose de le sauvegarder sous le nom de votre choix.
 
 ## Exporter des serveurs
+
+Un fichier `.tt` peut contenir vos mots de passe. Si vous avez une clé privée client,
+tt-Accessible vous propose de l’exclure de l’export. Si vous l’incluez, elle sera enregistrée
+en clair. Réservez cette option à vos sauvegardes protégées. Un lien `tt://` ne contient
+ni la clé privée ni les paramètres de vérification du certificat.
 
 - Pour exporter le serveur sélectionné, choisissez Serveur > Exporter le serveur, puis choisissez
   **Fichier .tt** ou **Copier le lien tt://**. Pendant une session, vous pouvez aussi sélectionner

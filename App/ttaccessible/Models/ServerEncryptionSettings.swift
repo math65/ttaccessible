@@ -60,7 +60,7 @@ nonisolated struct ServerEncryptionSettings: Codable, Equatable {
 
     /// Whether verification can be switched on at all.
     var canVerify: Bool {
-        caCertificatePEM.isEmpty == false
+        caCertificatePEM.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
     }
 
     /// Whether the next connection will actually authenticate the server.
@@ -79,6 +79,34 @@ nonisolated struct ServerEncryptionSettings: Codable, Equatable {
         verifyServerCertificate = try container.decodeIfPresent(Bool.self, forKey: .verifyServerCertificate) ?? false
         caCertificatePEM = try container.decodeIfPresent(String.self, forKey: .caCertificatePEM) ?? ""
         clientCertificatePEM = try container.decodeIfPresent(String.self, forKey: .clientCertificatePEM) ?? ""
+    }
+
+    enum ValidationError: LocalizedError {
+        case missingAuthority
+        case privateKeyInCertificate
+
+        var errorDescription: String? {
+            switch self {
+            case .missingAuthority:
+                return L10n.text("savedServer.form.encryption.verify.needsCA")
+            case .privateKeyInCertificate:
+                return L10n.text("savedServer.form.encryption.error.mixedPEM")
+            }
+        }
+    }
+
+    func validate(encrypted: Bool) throws {
+        if verifyServerCertificate && (!encrypted || !canVerify) {
+            throw ValidationError.missingAuthority
+        }
+        // Public certificate fields persist outside the keychain.
+        if Self.includesKeyBlock(caCertificatePEM) || Self.includesKeyBlock(clientCertificatePEM) {
+            throw ValidationError.privateKeyInCertificate
+        }
+    }
+
+    static func includesKeyBlock(_ text: String) -> Bool {
+        text.contains("PRIVATE KEY-----")
     }
 
     // MARK: - PEM validation

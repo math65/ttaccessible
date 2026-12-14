@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ajouter un serveur et s'y connecter</title>
 <meta name="description" content="Ajouter, modifier et trier vos serveurs TeamTalk, les importer et les exporter, et se connecter avec un compte BearWare.">
-<meta name="keywords" content="serveur, serveurs enregistrés, import, export, fichier tt, lien tt, BearWare, connexion web">
+<meta name="keywords" content="serveur, serveurs enregistrés, import, export, fichier tt, lien tt, BearWare, connexion web, certificat, chiffrement, vérification, sécurité">
 <meta name="robots" content="index, anchors">
 <link rel="stylesheet" href="../css/help.css">
 </head>
@@ -33,6 +33,20 @@
 <li>Cliquez sur Enregistrer.</li>
 </ol>
 <p>Pour modifier un serveur, sélectionnez-le et appuyez sur Commande + E. Pour le retirer, appuyez sur Supprimer, puis confirmez.</p>
+<h2 id="vérifier-lidentité-dun-serveur">Vérifier l'identité d'un serveur</h2>
+<p>Une connexion chiffrée brouille ce qui circule entre vous et le serveur, mais elle ne prouve pas à elle seule <em>quel</em> serveur vous a répondu. Quelqu'un capable d'intercepter la connexion pourrait présenter son propre certificat, et la connexion resterait chiffrée — avec lui.</p>
+<p>tt-Accessible vérifie que la chaîne de certificats remonte à l’autorité que vous importez. Le nom du serveur n’est pas vérifié. Un autre serveur dont le certificat dépend de la même autorité peut donc être accepté. Privilégiez une autorité dédiée à ce serveur.</p>
+<p>Demandez à l'administrateur du serveur le certificat de l'autorité, au format PEM. Pour un serveur qui utilise un certificat auto-signé, il s'agit du fichier de certificat du serveur lui-même.</p>
+<ol type="1">
+<li>Sélectionnez le serveur dans la liste et appuyez sur Commande + E.</li>
+<li>Vérifiez que <strong>Connexion chiffrée</strong> est sélectionné. La section <strong>Identité du serveur</strong> apparaît juste en dessous.</li>
+<li>Cliquez sur <strong>Importer…</strong> en face de <strong>Autorité de certification</strong>, puis choisissez le fichier PEM. Le nom du certificat s'affiche à côté du bouton, ce qui vous permet de vérifier que vous avez pris le bon.</li>
+<li>Sélectionnez <strong>Vérifier le certificat du serveur</strong>.</li>
+<li>Cliquez sur Enregistrer.</li>
+</ol>
+<p>Tant que vous n'avez pas importé d'autorité, <strong>Vérifier le certificat du serveur</strong> reste estompé : sans elle, il n'y a rien sur quoi contrôler le serveur. La colonne <strong>Sécurisé</strong> de la liste des serveurs indique <strong>Oui, vérifié</strong> une fois la vérification active.</p>
+<p>Si le serveur présente plus tard un certificat que cette autorité n'a pas délivré, la connexion est refusée et tt-Accessible vous en explique la raison, au lieu de se connecter quand même.</p>
+<p>Certains serveurs vérifient à leur tour leurs clients. Si c'est le cas du vôtre, ouvrez <strong>Certificat client</strong> dans la même section et importez le certificat et la clé privée que l'administrateur vous a remis. La clé privée est conservée dans votre trousseau, à côté de votre mot de passe.</p>
 <h2 id="trier-la-liste-des-serveurs">Trier la liste des serveurs</h2>
 <p>Utilisez les menus locaux <strong>Trier</strong>, au-dessus de la liste, pour classer vos serveurs par <strong>Ordre enregistré</strong>, <strong>Nom</strong>, <strong>Hôte</strong>, <strong>Port TCP</strong> ou <strong>Port UDP</strong>, en ordre <strong>Croissant</strong> ou <strong>Décroissant</strong>. L'ordre enregistré conserve les serveurs dans l'ordre où vous les avez ajoutés. Votre choix est mémorisé.</p>
 <h2 id="importer-des-serveurs">Importer des serveurs</h2>
@@ -49,6 +63,7 @@
 <p>tt-Accessible indique combien de serveurs ont été importés et combien ont été ignorés.</p>
 <p>Vous pouvez aussi ouvrir un fichier <code>.tt</code> depuis le Finder, ou cliquer sur un lien <code>tt://</code>. Si une session est déjà ouverte, tt-Accessible vous prévient que l'ouverture va la fermer. Un serveur ouvert de cette façon n'est pas enregistré automatiquement : au moment de vous déconnecter, tt-Accessible vous propose de le sauvegarder sous le nom de votre choix.</p>
 <h2 id="exporter-des-serveurs">Exporter des serveurs</h2>
+<p>Un fichier <code>.tt</code> peut contenir vos mots de passe. Si vous avez une clé privée client, tt-Accessible vous propose de l’exclure de l’export. Si vous l’incluez, elle sera enregistrée en clair. Réservez cette option à vos sauvegardes protégées. Un lien <code>tt://</code> ne contient ni la clé privée ni les paramètres de vérification du certificat.</p>
 <ul>
 <li>Pour exporter le serveur sélectionné, choisissez Serveur &gt; Exporter le serveur, puis choisissez <strong>Fichier .tt</strong> ou <strong>Copier le lien tt://</strong>. Pendant une session, vous pouvez aussi sélectionner <strong>Inclure un chemin direct</strong> pour que la personne qui ouvre le fichier arrive dans le canal où vous êtes.</li>
 <li>Pour tous les exporter, choisissez Serveur &gt; Exporter la liste de serveurs, puis choisissez <strong>Un seul fichier</strong> ou <strong>Un fichier par serveur</strong>.</li>

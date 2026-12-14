@@ -17,6 +17,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         var record: SavedServerRecord
         var password: String
         var initialChannelPassword: String
+        var clientPrivateKeyPEM = ""
     }
 
     private struct ParsedTTLink {
@@ -1502,9 +1503,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         channelPath: String?,
         channelPassword: String
     ) {
+        let key: String
+        do {
+            if let pending = pendingUnsavedServerConfiguration, pending.record.id == record.id {
+                key = pending.clientPrivateKeyPEM
+            } else {
+                key = try passwordStore.clientPrivateKey(for: record.id) ?? ""
+            }
+        } catch {
+            presentErrorAlert(title: L10n.text("savedServers.alert.error.title"), message: error.localizedDescription)
+            return
+        }
+        guard let includeKey = ClientKeyExport.includeKeys(ifPresent: record.encrypted && !key.isEmpty) else { return }
         guard let data = ttFileService.generateFileContents(
             record: record,
             password: password,
+            clientPrivateKeyPEM: includeKey ? key : "",
             defaultJoinChannelPath: channelPath,
             defaultJoinPassword: channelPassword,
             defaultStatusMessage: preferencesStore.preferences.defaultStatusMessage,
@@ -2814,7 +2828,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self.pendingUnsavedServerConfiguration = PendingUnsavedServerConfiguration(
                     record: record,
                     password: payload.auth.password,
-                    initialChannelPassword: payload.join?.password ?? ""
+                    initialChannelPassword: payload.join?.password ?? "",
+                    clientPrivateKeyPEM: payload.clientPrivateKeyPEM
                 )
             case .failure(let error):
                 self.presentErrorAlert(
@@ -2930,6 +2945,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             record.name = name
             try passwordStore.setPassword(configuration.password, for: record.id)
             try passwordStore.setChannelPassword(configuration.initialChannelPassword, for: record.id)
+            if record.encrypted && !configuration.clientPrivateKeyPEM.isEmpty {
+                try passwordStore.setClientPrivateKey(configuration.clientPrivateKeyPEM, for: record.id)
+            }
             store.add(record)
             store.setSelectedServer(id: record.id)
             store.flushPendingChanges()

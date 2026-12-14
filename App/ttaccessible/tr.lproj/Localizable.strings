@@ -1345,7 +1345,12 @@
 "savedServer.form.encryption.verify" = "Sunucu sertifikasını doğrula";
 "savedServer.form.encryption.verify.hint" = "Sunucu, aşağıdaki yetkilinin verdiği bir sertifika sunmadıkça bağlantıyı reddeder.";
 "savedServer.form.encryption.verify.needsCA" = "Önce bir sertifika yetkilisi içe aktarın. Yetkili olmadan doğrulama yapılamaz.";
-"savedServer.form.encryption.status.verified" = "Sunucunun kimliği aşağıdaki yetkiliye göre denetlenecek. Başka bir sertifika sunan sunucu reddedilir.";
+"savedServer.form.encryption.error.mixedPEM" = "Bu dosya özel anahtar da içeriyor. Burada yalnızca sertifikaları içeren bir PEM dosyası seçin ve anahtarı ayrı olarak içe aktarın.";
+"ttFile.export.keys.title" = "İstemci özel anahtarları dahil edilsin mi?";
+"ttFile.export.keys.message" = "Özel anahtarlar .tt dosyalarına şifrelenmeden kaydedilecek. Kopyası olan herkes bu anahtarlarla sizin adınıza oturum açabilir.";
+"ttFile.export.keys.omit" = "Özel anahtarlar olmadan dışa aktar";
+"ttFile.export.keys.include" = "Özel anahtarları dahil et";
+"savedServer.form.encryption.status.verified" = "Sertifika zinciri aşağıdaki yetkiliye göre doğrulanacak. Sunucu adı doğrulanmayacak.";
 "savedServer.form.encryption.status.available" = "Bir yetkili yüklendi. Sunucunun kimliğinin denetlenmesi için doğrulamayı açın.";
 "savedServer.form.encryption.status.unverified" = "Bağlantı şifreli, ancak sunucunun kimliği denetlenmiyor: her sertifika kabul edilir. Bunu değiştirmek için sunucunun sertifikasını veren yetkiliyi içe aktarın.";
 "savedServer.form.encryption.ca" = "Sertifika yetkilisi";

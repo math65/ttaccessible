@@ -1343,7 +1343,12 @@
 "savedServer.form.encryption.verify" = "Vérifier le certificat du serveur";
 "savedServer.form.encryption.verify.hint" = "Refuse la connexion si le serveur ne présente pas un certificat délivré par l'autorité ci-dessous.";
 "savedServer.form.encryption.verify.needsCA" = "Importez d'abord une autorité de certification. Sans elle, aucune vérification n'est possible.";
-"savedServer.form.encryption.status.verified" = "L'identité du serveur sera contrôlée à partir de l'autorité ci-dessous. Un serveur qui présente un autre certificat est refusé.";
+"savedServer.form.encryption.error.mixedPEM" = "Ce fichier contient aussi une clé privée. Importez ici un fichier PEM contenant uniquement les certificats, puis importez la clé séparément.";
+"ttFile.export.keys.title" = "Inclure les clés privées des clients ?";
+"ttFile.export.keys.message" = "Les clés privées seront enregistrées en clair dans les fichiers .tt. Toute personne disposant d’une copie pourra les utiliser pour se connecter en votre nom.";
+"ttFile.export.keys.omit" = "Exporter sans les clés privées";
+"ttFile.export.keys.include" = "Inclure les clés privées";
+"savedServer.form.encryption.status.verified" = "La chaîne de certificats sera vérifiée à partir de l’autorité ci-dessous. Le nom du serveur ne sera pas vérifié.";
 "savedServer.form.encryption.status.available" = "Une autorité est chargée. Activez la vérification pour que l'identité du serveur soit contrôlée.";
 "savedServer.form.encryption.status.unverified" = "La connexion est chiffrée, mais l'identité du serveur n'est pas contrôlée : n'importe quel certificat est accepté. Importez l'autorité qui a délivré le certificat du serveur pour y remédier.";
 "savedServer.form.encryption.ca" = "Autorité de certification";

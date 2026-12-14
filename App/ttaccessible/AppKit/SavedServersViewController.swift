@@ -419,7 +419,7 @@ final class SavedServersViewController: NSViewController {
         do {
             try passwordStore.setPassword(result.password, for: record.id)
             try passwordStore.setChannelPassword(result.initialChannelPassword, for: record.id)
-            try passwordStore.setClientPrivateKey(result.clientPrivateKeyPEM, for: record.id)
+            try passwordStore.setClientPrivateKey(result.encrypted ? result.clientPrivateKeyPEM : nil, for: record.id)
             // Per-channel passwords belong to a HOST, and an edit keeps the same
             // record ID (which keys the keychain item). Repointing the entry at
             // a different server would otherwise auto-submit the old host's
@@ -584,7 +584,7 @@ final class SavedServersViewController: NSViewController {
         do {
             try passwordStore.setPassword(result.password, for: record.id)
             try passwordStore.setChannelPassword(result.initialChannelPassword, for: record.id)
-            try passwordStore.setClientPrivateKey(result.clientPrivateKeyPEM, for: record.id)
+            try passwordStore.setClientPrivateKey(result.encrypted ? result.clientPrivateKeyPEM : nil, for: record.id)
             store.add(record)
             store.setSelectedServer(id: record.id)
             reloadRecords(selecting: record.id)
@@ -623,7 +623,7 @@ final class SavedServersViewController: NSViewController {
         do {
             try passwordStore.setPassword(result.password, for: record.id)
             try passwordStore.setChannelPassword(result.initialChannelPassword, for: record.id)
-            try passwordStore.setClientPrivateKey(result.clientPrivateKeyPEM, for: record.id)
+            try passwordStore.setClientPrivateKey(result.encrypted ? result.clientPrivateKeyPEM : nil, for: record.id)
             // Per-channel passwords belong to a HOST, and an edit keeps the same
             // record ID (which keys the keychain item). Repointing the entry at
             // a different server would otherwise auto-submit the old host's
@@ -679,7 +679,9 @@ final class SavedServersViewController: NSViewController {
 
         let password: String
         let channelPassword: String
+        let clientKey: String
         do {
+            clientKey = try passwordStore.clientPrivateKey(for: record.id) ?? ""
             password = try passwordStore.password(for: record.id) ?? ""
             channelPassword = try passwordStore.channelPassword(for: record.id) ?? record.initialChannelPassword
         } catch {
@@ -687,10 +689,11 @@ final class SavedServersViewController: NSViewController {
             return
         }
 
+        guard let exportKey = ClientKeyExport.includeKeys(ifPresent: record.encrypted && !clientKey.isEmpty) else { return }
         guard let data = ttFileService.generateFileContents(
             record: record,
             password: password,
-            clientPrivateKeyPEM: (try? passwordStore.clientPrivateKey(for: record.id)) ?? "",
+            clientPrivateKeyPEM: exportKey ? clientKey : "",
             defaultJoinChannelPath: record.initialChannelPath.isEmpty ? nil : record.initialChannelPath,
             defaultJoinPassword: channelPassword,
             defaultStatusMessage: preferencesStore.preferences.defaultStatusMessage,
@@ -724,7 +727,7 @@ final class SavedServersViewController: NSViewController {
             return
         }
 
-        let entries: [(record: SavedServerRecord, password: String, channelPassword: String, clientPrivateKeyPEM: String)]
+        var entries: [(record: SavedServerRecord, password: String, channelPassword: String, clientPrivateKeyPEM: String)]
         do {
             entries = try records.map { record in
                 let password = try passwordStore.password(for: record.id) ?? ""
@@ -737,6 +740,11 @@ final class SavedServersViewController: NSViewController {
             return
         }
 
+        let hasKeys = entries.contains { $0.record.encrypted && !$0.clientPrivateKeyPEM.isEmpty }
+        guard let exportKeys = ClientKeyExport.includeKeys(ifPresent: hasKeys) else { return }
+        if !exportKeys {
+            for index in entries.indices { entries[index].clientPrivateKeyPEM = "" }
+        }
         guard let data = ttFileService.generateAllServersFileContents(
             records: entries,
             defaultStatusMessage: preferencesStore.preferences.defaultStatusMessage,
@@ -782,10 +790,21 @@ final class SavedServersViewController: NSViewController {
             return
         }
 
+        let keys: [UUID: String]
+        do {
+            keys = try records.filter(\.encrypted).reduce(into: [:]) { keys, record in
+                keys[record.id] = try passwordStore.clientPrivateKey(for: record.id)
+            }
+        } catch {
+            presentErrorAlert(message: error.localizedDescription)
+            return
+        }
+        guard let exportKey = ClientKeyExport.includeKeys(ifPresent: keys.values.contains { !$0.isEmpty }) else { return }
         var usedNames = Set<String>()
         var written = 0
         var failed = 0
         for record in records {
+            let clientKey = keys[record.id] ?? ""
             let password: String
             let channelPassword: String
             do {
@@ -799,7 +818,7 @@ final class SavedServersViewController: NSViewController {
             guard let data = ttFileService.generateFileContents(
                 record: record,
                 password: password,
-                clientPrivateKeyPEM: (try? passwordStore.clientPrivateKey(for: record.id)) ?? "",
+                clientPrivateKeyPEM: exportKey ? clientKey : "",
                 defaultJoinChannelPath: record.initialChannelPath.isEmpty ? nil : record.initialChannelPath,
                 defaultJoinPassword: channelPassword,
                 defaultStatusMessage: preferencesStore.preferences.defaultStatusMessage,
@@ -1033,6 +1052,26 @@ extension SavedServersViewController: NSUserInterfaceValidations {
             return true
         default:
             return true
+        }
+    }
+}
+
+@MainActor
+enum ClientKeyExport {
+    /// Ask once per export. Returning nil cancels before any files are written.
+    static func includeKeys(ifPresent hasKeys: Bool) -> Bool? {
+        guard hasKeys else { return false }
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = L10n.text("ttFile.export.keys.title")
+        alert.informativeText = L10n.text("ttFile.export.keys.message")
+        alert.addButton(withTitle: L10n.text("ttFile.export.keys.omit"))
+        alert.addButton(withTitle: L10n.text("ttFile.export.keys.include"))
+        alert.addButton(withTitle: L10n.text("common.cancel"))
+        switch alert.runModal() {
+        case .alertFirstButtonReturn: return false
+        case .alertSecondButtonReturn: return true
+        default: return nil
         }
     }
 }

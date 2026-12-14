@@ -1345,7 +1345,12 @@
 "savedServer.form.encryption.verify" = "Verify the server certificate";
 "savedServer.form.encryption.verify.hint" = "Refuses the connection unless the server presents a certificate issued by the authority below.";
 "savedServer.form.encryption.verify.needsCA" = "Import a certificate authority first. Verification is impossible without one.";
-"savedServer.form.encryption.status.verified" = "The server's identity will be checked against the authority below. A server presenting any other certificate is refused.";
+"savedServer.form.encryption.error.mixedPEM" = "This file also contains a private key. Import a certificate-only PEM file here and import the key separately.";
+"ttFile.export.keys.title" = "Include client private keys?";
+"ttFile.export.keys.message" = "The .tt files will contain unencrypted private keys. Anyone with a copy can use them to sign in as you.";
+"ttFile.export.keys.omit" = "Export without private keys";
+"ttFile.export.keys.include" = "Include private keys";
+"savedServer.form.encryption.status.verified" = "The certificate chain will be checked against the authority below. The server name is not checked.";
 "savedServer.form.encryption.status.available" = "An authority is loaded. Turn verification on to have the server's identity checked.";
 "savedServer.form.encryption.status.unverified" = "The connection is encrypted, but the server's identity is not checked: any certificate is accepted. Import the authority that issued the server's certificate to change that.";
 "savedServer.form.encryption.ca" = "Certificate authority";
