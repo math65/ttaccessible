@@ -52,6 +52,20 @@ pull request #51.
   to be declined. «Вышел из» would ask for the genitive, «из Штаба», «из Новой комнаты», and
   a template cannot produce that ending for a name it does not know. Sentences with no name
   in them keep the verb: «Пользователь вышел из канала», «%@ вышел с сервера».
+- Certificate — сертификат; certificate authority — центр сертификации, not «удостоверяющий
+  центр». The short name is what a listener hears as one word, and it is the one the hint
+  and the two connection errors about a rejected certificate already use.
+- Server authenticity — подлинность сервера — the heading of the import form and of its
+  status line. Certificate verification — проверка сертификата: «Проверять сертификат
+  сервера» is the switch, «проверка сертификата» is what the errors refer back to.
+- Private key — закрытый ключ. Public key — открытый ключ.
+- Keychain — связка ключей, lower case in a sentence; «Связка ключей» with capitals when it
+  is the macOS app, as `keychain.error.accessBlocked` already has it. Not «брелок».
+- Passphrase — парольная фраза, never «пароль». The server password is «пароль»; a listener
+  who hears «пароль» in a message about a key goes looking for the wrong thing.
+- PEM file — файл PEM. Its first line is named in full, `-----BEGIN CERTIFICATE-----` or
+  `-----BEGIN PRIVATE KEY-----`, not described as «строка из дефисов»: a reader comparing
+  the file with the message needs the characters, not a description of them.
 - Accessibility label — not a translated term; the text says «озвучивается как».
 - VoiceOver — VoiceOver — Latin, not declined.
 
