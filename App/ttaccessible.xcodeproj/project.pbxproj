@@ -7,14 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		94PYTH013B941A8E00C0PYTH /* Python.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 94PYTH003B941A8E00C0PYTH /* Python.xcframework */; };
-		94PYTH023B941A8E00C0PYTH /* Python.xcframework in Embed Python */ = {isa = PBXBuildFile; fileRef = 94PYTH003B941A8E00C0PYTH /* Python.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		94PYTH043B941A8E00C0PYTH /* PythonSupport in Resources */ = {isa = PBXBuildFile; fileRef = 94PYTH033B941A8E00C0PYTH /* PythonSupport */; };
 		94A4A5F73B941A8E00C01234 /* libTeamTalk5.dylib in Embed TeamTalk */ = {isa = PBXBuildFile; fileRef = 94A4A5F63B941A8E00C01234 /* libTeamTalk5.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		94A4A5F93B941A8E00C01234 /* libTeamTalk5.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 94A4A5F63B941A8E00C01234 /* libTeamTalk5.dylib */; };
 		94BABE0100000000000000A1 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 94BABE0300000000000000A3 /* Sparkle */; };
-		94WEBRTC013B941A8E00C0AB /* libwebrtc-audio-processing.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 94WEBRTC003B941A8E00C0AB /* libwebrtc-audio-processing.a */; };
 		94HELP013B941A8E00C0HELP /* ttaccessible.help in Resources */ = {isa = PBXBuildFile; fileRef = 94HELP003B941A8E00C0HELP /* ttaccessible.help */; };
+		94PYTH013B941A8E00C0PYTH /* Python.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 94PYTH003B941A8E00C0PYTH /* Python.xcframework */; };
+		94PYTH023B941A8E00C0PYTH /* Python.xcframework in Embed Python */ = {isa = PBXBuildFile; fileRef = 94PYTH003B941A8E00C0PYTH /* Python.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		94PYTH043B941A8E00C0PYTH /* PythonSupport in Resources */ = {isa = PBXBuildFile; fileRef = 94PYTH033B941A8E00C0PYTH /* PythonSupport */; };
+		94WEBRTC013B941A8E00C0AB /* libwebrtc-audio-processing.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 94WEBRTC003B941A8E00C0AB /* libwebrtc-audio-processing.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -52,33 +52,15 @@
 		};
 /* End PBXCopyFilesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-		94A4A5FA3B941A8E00C01234 /* Patch TeamTalk SDK (PortAudio probe) */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			name = "Patch TeamTalk SDK (PortAudio probe)";
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# Ensure the vendored TeamTalk dylib is patched before it is linked and embedded.\n# libTeamTalk5.dylib is a gitignored download, so a build machine with an unpatched\n# cached copy would otherwise ship an un-patched build. All patchers are idempotent\n# and fail loudly, so they are safe to run on every build.\n#   1. PortAudio probe   -> removes the ~13s slow-connect startup device probe.\n#   2. NO_RECORDING gate  -> restores per-user audio-block delivery in channels with\n#      the CHANNEL_NO_RECORDING flag (else the app is silent there; see the script).\n#   3. File transfer buffers -> stops pinning the file-transfer socket buffers to 64 KiB,\n#      which capped uploads and downloads at 64 KiB per round trip (see the script).\nset -e\nDYLIB=\"${SRCROOT}/../Vendor/TeamTalk/libTeamTalk5.dylib\"\nif [ ! -f \"$DYLIB\" ]; then\n  echo \"error: $DYLIB not found - run scripts/download-sdk.sh first\" >&2\n  exit 1\nfi\npython3 \"${SRCROOT}/../scripts/patch-sdk-portaudio.py\" \"$DYLIB\"\npython3 \"${SRCROOT}/../scripts/patch-sdk-norecording.py\" \"$DYLIB\"\npython3 \"${SRCROOT}/../scripts/patch-sdk-filetransfer.py\" \"$DYLIB\"\n";
-		};
-/* End PBXShellScriptBuildPhase section */
-
 /* Begin PBXFileReference section */
-		94PYTH003B941A8E00C0PYTH /* Python.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Python.xcframework; path = ../Vendor/Python/Python.xcframework; sourceTree = SOURCE_ROOT; };
-		94PYTH033B941A8E00C0PYTH /* PythonSupport */ = {isa = PBXFileReference; explicitFileType = folder; name = PythonSupport; path = ../Vendor/Python/PythonSupport; sourceTree = SOURCE_ROOT; };
-		94SIGN003B941A8E00C0SIGN /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		941A588C2FE8718F00C08287 /* ttaccessibleTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ttaccessibleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		943281C62F68C35A00682D6B /* ttaccessible.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ttaccessible.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		94A4A5F63B941A8E00C01234 /* libTeamTalk5.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libTeamTalk5.dylib; path = ../Vendor/TeamTalk/libTeamTalk5.dylib; sourceTree = SOURCE_ROOT; };
+		94HELP003B941A8E00C0HELP /* ttaccessible.help */ = {isa = PBXFileReference; explicitFileType = folder; name = ttaccessible.help; path = ../Help/ttaccessible.help; sourceTree = SOURCE_ROOT; };
+		94PYTH003B941A8E00C0PYTH /* Python.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Python.xcframework; path = ../Vendor/Python/Python.xcframework; sourceTree = SOURCE_ROOT; };
+		94PYTH033B941A8E00C0PYTH /* PythonSupport */ = {isa = PBXFileReference; explicitFileType = folder; name = PythonSupport; path = ../Vendor/Python/PythonSupport; sourceTree = SOURCE_ROOT; };
+		94SIGN003B941A8E00C0SIGN /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		94WEBRTC003B941A8E00C0AB /* libwebrtc-audio-processing.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = "libwebrtc-audio-processing.a"; path = "../Vendor/WebRTC/libwebrtc-audio-processing.a"; sourceTree = SOURCE_ROOT; };
-		94HELP003B941A8E00C0HELP /* ttaccessible.help */ = {isa = PBXFileReference; explicitFileType = folder; name = ttaccessible.help; path = "../Help/ttaccessible.help"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -227,6 +209,7 @@
 				Base,
 				en,
 				ru,
+				tr,
 			);
 			mainGroup = 943281BD2F68C35A00682D6B;
 			minimizedProjectReferenceProxies = 1;
@@ -262,6 +245,24 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		94A4A5FA3B941A8E00C01234 /* Patch TeamTalk SDK (PortAudio probe) */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Patch TeamTalk SDK (PortAudio probe)";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Ensure the vendored TeamTalk dylib is patched before it is linked and embedded.\n# libTeamTalk5.dylib is a gitignored download, so a build machine with an unpatched\n# cached copy would otherwise ship an un-patched build. All patchers are idempotent\n# and fail loudly, so they are safe to run on every build.\n#   1. PortAudio probe   -> removes the ~13s slow-connect startup device probe.\n#   2. NO_RECORDING gate  -> restores per-user audio-block delivery in channels with\n#      the CHANNEL_NO_RECORDING flag (else the app is silent there; see the script).\n#   3. File transfer buffers -> stops pinning the file-transfer socket buffers to 64 KiB,\n#      which capped uploads and downloads at 64 KiB per round trip (see the script).\nset -e\nDYLIB=\"${SRCROOT}/../Vendor/TeamTalk/libTeamTalk5.dylib\"\nif [ ! -f \"$DYLIB\" ]; then\n  echo \"error: $DYLIB not found - run scripts/download-sdk.sh first\" >&2\n  exit 1\nfi\npython3 \"${SRCROOT}/../scripts/patch-sdk-portaudio.py\" \"$DYLIB\"\npython3 \"${SRCROOT}/../scripts/patch-sdk-norecording.py\" \"$DYLIB\"\npython3 \"${SRCROOT}/../scripts/patch-sdk-filetransfer.py\" \"$DYLIB\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		941A58882FE8718F00C08287 /* Sources */ = {
@@ -458,7 +459,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 62;
+				CURRENT_PROJECT_VERSION = 63;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -478,7 +479,7 @@
 					"$(SRCROOT)/../Vendor/TeamTalk",
 					"$(SRCROOT)/../Vendor/WebRTC",
 				);
-				MARKETING_VERSION = "1.13.0-beta.6";
+				MARKETING_VERSION = "1.13.0-beta.7";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lc++",
@@ -505,7 +506,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 62;
+				CURRENT_PROJECT_VERSION = 63;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -525,7 +526,7 @@
 					"$(SRCROOT)/../Vendor/TeamTalk",
 					"$(SRCROOT)/../Vendor/WebRTC",
 				);
-				MARKETING_VERSION = "1.13.0-beta.6";
+				MARKETING_VERSION = "1.13.0-beta.7";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lc++",

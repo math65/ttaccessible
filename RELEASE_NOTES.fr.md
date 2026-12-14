@@ -1,3 +1,37 @@
+## v1.13.0-beta.7 (build 63) — 14/12/2026
+
+### Diffusion et audio
+
+- **Diffusez le son d’une vidéo YouTube à partir de son adresse.** Appuyez sur Option + Commande + U et collez le lien de la page. tt-Accessible recherche le média et le diffuse dans le canal. Cela fonctionne aussi avec d’autres sites pris en charge par yt-dlp, désormais intégré à l’application.
+- **Choisissez les entrées à diffuser.** Dans la liste des sources, dépliez votre carte son avec la flèche droite, puis cochez une entrée ou une paire stéréo.
+- **Choisissez où écouter TeamTalk.** Si votre carte son possède plusieurs sorties, vous pouvez par exemple réserver les sorties 3 et 4 à tt-Accessible.
+- **Le mélangeur s’arrête dès que vous relâchez la flèche.** Auparavant, le volume pouvait continuer à monter ou à descendre après un appui prolongé.
+- **Le volume et la position stéréo des invités sont mémorisés.** Deux invités qui utilisent le même pseudo partagent ces réglages.
+- **L’annulation d’écho fonctionne à nouveau dans les canaux mono** lorsque vous écoutez sur des haut-parleurs stéréo.
+
+### VoiceOver et langues
+
+- **Vous pouvez relire votre message en entier avant de l’envoyer.** VoiceOver pouvait s’arrêter après quelques caractères, aussi bien dans un canal qu’en privé.
+- **Lors de la première diffusion du son d’une application,** une demande d’autorisation de macOS pouvait couper le son du Mac, y compris la voix de VoiceOver. Cette bêta apporte un correctif à essayer.
+- **tt-Accessible est disponible en russe** grâce à Georgy Aliabyev.
+
+### Canaux
+
+- **Les opérateurs peuvent donner ou retirer la parole.** Sélectionnez une personne, puis choisissez Utilisateur > Contrôle de la transmission. Vous pouvez aussi gérer ses droits pour les messages, la vidéo, le partage d’écran et la diffusion de fichiers média.
+- **Vous êtes averti si vous n’avez pas le droit de parler** quand vous appuyez sur la touche de prise de parole.
+- **Vous pouvez trier les canaux par ordre de création** dans Préférences > Connexion. Ce tri utilise les numéros attribués par le serveur. Lorsqu’un numéro est réutilisé après une suppression, un canal récent peut apparaître plus haut dans la liste.
+- **Vous rejoignez à la connexion le canal prévu pour votre compte**, même s’il est masqué.
+
+### Certificats TLS
+
+- **Vous pouvez vérifier le certificat d’un serveur chiffré.** Sélectionnez le serveur, appuyez sur Commande + E, importez le certificat de l’autorité au format PEM et cochez « Vérifier le certificat du serveur ». La vérification porte sur la chaîne de certificats. Le nom du serveur n’est pas vérifié.
+- **Les fichiers .tt conservent les réglages de vérification.** Si votre serveur exige un certificat client, sa clé privée est conservée dans le trousseau. À l’export, vous choisissez de l’inclure ou non. Si vous l’incluez, elle sera écrite en clair dans le fichier.
+
+Merci à Rocco Fiorentino pour ses contributions et à Ron J. pour son signalement sur les certificats.
+
+### Téléchargement
+[ttaccessible-1.13.0-beta.7-63.zip](https://github.com/math65/ttaccessible/releases/download/v1.13.0-beta.7/ttaccessible-1.13.0-beta.7-63.zip)
+
 ## v1.13.0-beta.6 (build 62) — 18/10/2026
 
 Une seule correction, pour les transferts de fichiers.

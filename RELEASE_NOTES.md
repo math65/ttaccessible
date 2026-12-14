@@ -1,3 +1,37 @@
+## v1.13.0-beta.7 (build 63) — 2026-12-14
+
+### Streaming and audio
+
+- **Stream audio from a YouTube link.** Press Option-Command-U and paste the address of the page. tt-Accessible finds the media and streams it to your channel. This also works with other sites supported by yt-dlp, now built into the app.
+- **Pick which inputs to stream.** In the source list, press Right Arrow to expand your audio interface, then select an individual input or a stereo pair.
+- **Choose where you hear TeamTalk.** If your interface has several outputs, you can send tt-Accessible to outputs 3 and 4, for example.
+- **Mixer adjustments stop when you release the arrow key.** Holding the key down could leave the volume rising or falling after you let go.
+- **Guest volume and pan are remembered by nickname.** Guests with the same nickname share these settings.
+- **Echo cancellation works again in mono channels** when you listen through stereo speakers.
+
+### VoiceOver and languages
+
+- **Review your whole message before sending it.** VoiceOver could stop reading after a few characters in both channel and private messages.
+- **The first time you stream audio from an app,** a macOS permission prompt could silence your Mac, including VoiceOver. This beta includes a fix we'd like you to try.
+- **tt-Accessible is now available in Russian** thanks to Georgy Aliabyev.
+
+### Channels
+
+- **Channel operators can give someone the floor or take it away.** Select a user and choose User > Transmit Control. You can also manage permission to send channel messages, transmit video, share a screen and stream media files.
+- **Push-to-talk tells you when you don't have permission to speak** in the current channel.
+- **Sort channels by creation order** in Preferences > Connection. The order follows the channel numbers assigned by the server. If the server reuses a deleted channel's number, a new channel may appear earlier in the list.
+- **You now join the initial channel assigned to your account** when you connect, even if it's hidden.
+
+### TLS certificates
+
+- **You can verify a server's certificate on encrypted connections.** Select the server, press Command-E, import the certificate authority's PEM file and select “Verify the server certificate”. This checks the certificate chain. It does not check the server name.
+- **.tt files preserve certificate verification settings.** If the server requires a client certificate, its private key is stored in your keychain. You choose whether to include it when exporting. If included, the key is written to the file in plain text.
+
+Thanks to Rocco Fiorentino for his contributions and to Ron J. for reporting the certificate issue.
+
+### Download
+[ttaccessible-1.13.0-beta.7-63.zip](https://github.com/math65/ttaccessible/releases/download/v1.13.0-beta.7/ttaccessible-1.13.0-beta.7-63.zip)
+
 ## v1.13.0-beta.6 (build 62) — 2026-10-18
 
 One fix, for file transfers.
