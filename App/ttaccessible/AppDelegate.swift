@@ -1252,11 +1252,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
 
-        let savedRecord = existingRecord.map { record.withID($0.id) } ?? record
+        // A tt:// link carries no TLS material, so whatever the form holds came from
+        // the user; when the form is empty, the server being replaced keeps its own.
+        let savedRecord = existingRecord.map { record.replacing($0) } ?? record
 
         do {
             try passwordStore.setPassword(result.password, for: savedRecord.id)
             try passwordStore.setChannelPassword(result.initialChannelPassword, for: savedRecord.id)
+            if result.clientPrivateKeyPEM.isEmpty == false {
+                try passwordStore.setClientPrivateKey(result.clientPrivateKeyPEM, for: savedRecord.id)
+            }
             if existingRecord == nil {
                 store.add(savedRecord)
             } else {
@@ -2779,7 +2784,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             username: payload.auth.username,
             useWebLogin: BearWareWebLogin.isWebLogin(payload.auth.username),
             initialChannelPath: payload.join?.channelPath ?? "",
-            initialChannelPassword: payload.join?.password ?? ""
+            initialChannelPassword: payload.join?.password ?? "",
+            encryption: payload.encryption
         )
 
         if let clientSetup = payload.clientSetup, clientSetup.hasAnySettings {
@@ -2792,7 +2798,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             genderOverride: payload.clientSetup?.gender,
             initialChannelPath: payload.join?.channelPath,
             initialChannelPassword: payload.join?.password ?? "",
-            preferJoinLastChannelFromServer: payload.join?.joinLastChannel ?? false
+            preferJoinLastChannelFromServer: payload.join?.joinLastChannel ?? false,
+            // This record is never saved, so its key has no keychain entry to
+            // come from — it has to ride along with the connection.
+            clientPrivateKeyOverride: payload.clientPrivateKeyPEM.isEmpty ? nil : payload.clientPrivateKeyPEM
         )
 
         connectionController.connect(to: record, password: payload.auth.password, options: options) { [weak self] result in
