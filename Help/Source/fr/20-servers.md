@@ -108,7 +108,9 @@ ni la clé privée ni les paramètres de vérification du certificat.
   **Inclure un chemin direct** pour que la personne qui ouvre le fichier arrive dans le canal où
   vous êtes.
 - Pour tous les exporter, choisissez Serveur > Exporter la liste de serveurs, puis choisissez **Un
-  seul fichier** ou **Un fichier par serveur**.
+  seul fichier**, **Un fichier par serveur** ou **Page web de liens**. La page web contient un lien
+  `tt://` par serveur, mots de passe compris, qui s’ouvre dans tt-Accessible ou tout autre client
+  TeamTalk.
 - Pour copier un lien vers le serveur auquel vous êtes connecté, choisissez Serveur > Copier le lien
   du serveur, ou appuyez sur Maj + Commande + L.
 

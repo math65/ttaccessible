@@ -197,6 +197,7 @@
 "serverExport.mode.message" = "Выберите способ экспорта сохранённых серверов.";
 "serverExport.mode.singleFile" = "Один файл";
 "serverExport.mode.filePerServer" = "По файлу на сервер";
+"serverExport.mode.htmlLinks" = "Веб-страница со ссылками";
 "serverExport.message" = "Выберите способ экспорта «%@».";
 "serverExport.ttFile" = "Файл .tt…";
 "serverExport.link" = "Скопировать ссылку tt://";
@@ -932,6 +933,9 @@
 "ttFile.exportAll.defaultName" = "ttaccessible-servers";
 "ttFile.exportAll.empty.message" = "Нет сохранённых серверов для экспорта.";
 "ttFile.exportFolder.panel.title" = "Экспорт серверов в папку";
+"ttFile.exportHTML.panel.title" = "Экспорт ссылок на серверы";
+"ttFile.exportHTML.pageTitle" = "Ссылки на серверы TeamTalk";
+"ttFile.exportHTML.languageCode" = "ru";
 "ttFile.exportFolder.prompt" = "Экспортировать сюда";
 "ttFile.exportFolder.done.message" = "Экспортировано серверов: %ld, ошибок: %ld.";
 "userInfo.window.title" = "Сведения о пользователе";

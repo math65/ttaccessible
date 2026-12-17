@@ -197,6 +197,7 @@
 "serverExport.mode.message" = "Choose how to export your saved servers.";
 "serverExport.mode.singleFile" = "Single file";
 "serverExport.mode.filePerServer" = "One file per server";
+"serverExport.mode.htmlLinks" = "Web page of links";
 "serverExport.message" = "Choose how to export \"%@\".";
 "serverExport.ttFile" = ".tt File...";
 "serverExport.link" = "Copy tt:// Link";
@@ -932,6 +933,9 @@
 "ttFile.exportAll.defaultName" = "ttaccessible-servers";
 "ttFile.exportAll.empty.message" = "There are no saved servers to export.";
 "ttFile.exportFolder.panel.title" = "Export Servers to Folder";
+"ttFile.exportHTML.panel.title" = "Export Server Links";
+"ttFile.exportHTML.pageTitle" = "TeamTalk Server Links";
+"ttFile.exportHTML.languageCode" = "en";
 "ttFile.exportFolder.prompt" = "Export Here";
 "ttFile.exportFolder.done.message" = "%ld servers exported, %ld failed.";
 "userInfo.window.title" = "User Information";

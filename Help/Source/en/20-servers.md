@@ -98,8 +98,9 @@ the certificate verification settings.
 - To export the selected server, choose Server > Export Server, then choose **.tt File** or **Copy
   tt:// Link**. While you're connected, you can also select **Include a direct path** so that
   whoever opens the file lands in the channel you're in.
-- To export all of them, choose Server > Export Server List, then choose **Single file** or **One
-  file per server**.
+- To export all of them, choose Server > Export Server List, then choose **Single file**, **One
+  file per server** or **Web page of links**. The web page lists one `tt://` link per server,
+  passwords included, that opens in tt-Accessible or any TeamTalk client.
 - To copy a link to the server you're connected to, choose Server > Copy Server Link, or press
   Shift-Command-L.
 
