@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr-FR" xml:lang="fr-FR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>TTAccessible et TeamTalk 5</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{max-width:48rem;margin:auto;padding:2rem 6%;font:1.13rem/1.6 system-ui;color:#17283b}
+  h1,h2{line-height:1.24;page-break-after:avoid}
+  h1{color:#143651;margin-top:2.2em;border-top:3px solid #007366;padding-top:.6em}
+  h2{font-size:1.25em;margin-top:1.9em}
+  strong{color:#005d54}a{color:#064f97;overflow-wrap:anywhere}
+  nav{padding:.5rem 1rem;background:#edf5fa}nav ul{padding-left:1.4em}
+  .title{font-size:2em;margin-top:0}.subtitle{font-size:1.1em}
+  a:focus{outline:3px solid #ad5200}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">TTAccessible et TeamTalk 5</h1>
+<p class="subtitle">Fonctions manquantes ou incomplètes sur macOS · 18
+décembre 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Sommaire</h2>
+<ul>
+<li><a href="#bilan" id="toc-bilan">Bilan</a></li>
+<li><a href="#parole-écoute-et-relais"
+id="toc-parole-écoute-et-relais">Parole, écoute et relais</a></li>
+<li><a href="#caméra-vidéo-et-partage-décran"
+id="toc-caméra-vidéo-et-partage-décran">Caméra, vidéo et partage
+d’écran</a></li>
+<li><a href="#connexion-et-partage-de-serveurs"
+id="toc-connexion-et-partage-de-serveurs">Connexion et partage de
+serveurs</a></li>
+<li><a href="#canaux-comptes-et-modération"
+id="toc-canaux-comptes-et-modération">Canaux, comptes et
+modération</a></li>
+<li><a href="#diffusion-de-médias-et-enregistrement"
+id="toc-diffusion-de-médias-et-enregistrement">Diffusion de médias et
+enregistrement</a></li>
+<li><a href="#administration-et-diagnostics-complémentaires"
+id="toc-administration-et-diagnostics-complémentaires">Administration et
+diagnostics complémentaires</a></li>
+<li><a href="#messages-et-transferts"
+id="toc-messages-et-transferts">Messages et transferts</a></li>
+<li><a href="#annonces-clavier-et-interface"
+id="toc-annonces-clavier-et-interface">Annonces, clavier et
+interface</a></li>
+<li><a href="#ce-qui-est-déjà-couvert"
+id="toc-ce-qui-est-déjà-couvert">Ce qui est déjà couvert</a></li>
+</ul>
+</nav>
+<h1 id="bilan">Bilan</h1>
+<p><strong>65 écarts fonctionnels</strong> ressortent de la comparaison.
+Pour 15 d’entre eux, aucune fonction correspondante n’a été repérée dans
+TTAccessible. Pour les 50 autres, une fonction proche existe déjà, avec
+des possibilités différentes ou plus limitées. Chaque fiche regroupe les
+réglages qui répondent au même besoin.</p>
+<p><strong>Pour participer à une conversation</strong>, les principaux
+manques sont l’ouverture du micro à la voix, le relais d’une personne,
+la webcam et le partage de fenêtre. La vidéo d’un fichier fonctionne
+déjà. Un abonnement au bureau ne suffit pas à en afficher l’image.</p>
+<p><strong>Pour administrer un serveur</strong>, les écarts concernent
+en particulier le bannissement limité à un canal, les opérateurs
+automatiques, les codecs et la sélection des événements enregistrés par
+le serveur.</p>
+<p><strong>Pour utiliser VoiceOver</strong>, trois commandes Qt méritent
+une attention particulière. Elles permettent de savoir immédiatement qui
+parle ou diffuse, d’écouter les informations de la sélection et de
+connaître la latence sans changer de fenêtre.</p>
+<h2 id="versions-et-portée">Versions et portée</h2>
+<ul>
+<li><a
+href="https://github.com/math65/ttaccessible/commit/16a3c36ac4544bce06df24184a5a4ee8ef7887cc">TTAccessible
+1.13.0-beta.7, build 63</a> · branche main · 16a3c36ac454 · 14 décembre
+2026.</li>
+<li><a
+href="https://github.com/BearWare/TeamTalk5/commit/c14309c27778666d97c4dcbe9b7e49749bcefaa5">TeamTalk
+5.24.0 en développement</a> · branche master · c14309c27778 · 17
+décembre 2026.</li>
+</ul>
+<p>La référence est le client de bureau Qt officiel sur Mac. Les
+versions publiées peuvent différer de ces branches. Le serveur autonome,
+les exemples de programmation, les clients mobiles, Classic Windows et
+les autres plateformes ne font pas partie du décompte.</p>
+<h2 id="comment-lire-les-fiches">Comment lire les fiches</h2>
+<p><strong>Absente</strong> signifie qu’aucune commande ni mise en œuvre
+équivalente n’a été trouvée dans le code examiné.
+<strong>Partielle</strong> indique ce qui reste à faire et ce qui est
+déjà possible. Les liens renvoient à la version étudiée, côté Qt puis
+côté TTAccessible. Le second lien situe la fonction la plus proche ou le
+réglage examiné.</p>
+<p>L’analyse croise les menus, les boîtes de dialogue, les préférences,
+les appels au SDK TeamTalk, les contrôleurs Swift et l’aide française.
+Elle a été réalisée sous Linux sans exécution des deux applications sur
+macOS. Les différences de raccourcis et les comportements liés aux
+droits, au serveur ou à VoiceOver restent à valider en session.</p>
+<h1 id="parole-écoute-et-relais">Parole, écoute et relais</h1>
+<h2 id="activation-vocale">01 · Activation vocale</h2>
+<p><strong>Absente.</strong> Transmettre dès que le micro dépasse un
+seuil réglable, suivre le niveau sur un indicateur et suspendre cette
+détection pendant une absence. Les modes micro ouvert, appui pour parler
+et mixte ne détectent pas la parole.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/preferences.ui">Qt
+· preferences.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/90-preferences.md">TTAccessible
+· 90-preferences.md</a></p>
+<h2 id="verrouillage-de-la-touche-de-parole">02 · Verrouillage de la
+touche de parole</h2>
+<p><strong>Partielle.</strong> Qt transforme la touche de parole en
+interrupteur avec un appui pour ouvrir et un autre pour fermer. Le mode
+mixte de TTAccessible offre une autre façon de laisser le micro ouvert.
+La même option de verrouillage reste à vérifier au clavier.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/preferences.ui">Qt
+· preferences.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/50-talking.md">TTAccessible
+· 50-talking.md</a></p>
+<h2 id="gain-automatique-du-micro">03 · Gain automatique du micro</h2>
+<p><strong>Partielle.</strong> Activer et désactiver la correction
+automatique du niveau indépendamment de la réduction du bruit et de
+l’annulation d’écho. Le gain manuel et ces deux traitements existent
+déjà.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/preferences.ui">Qt
+· preferences.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/65-audio-setup.md">TTAccessible
+· 65-audio-setup.md</a></p>
+<h2 id="relais-de-la-voix">04 · Relais de la voix</h2>
+<p><strong>Absente.</strong> Choisir une personne et réémettre
+directement sa voix vers son propre canal, sous réserve des droits et
+des conditions de transmission. Capturer le son global d’une application
+ne permet pas la même sélection.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/mainwindow.cpp#L5324">Qt
+· mainwindow.cpp L5324</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/75-streaming.md">TTAccessible
+· 75-streaming.md</a></p>
+<h2 id="relais-du-média-dune-personne">05 · Relais du média d’une
+personne</h2>
+<p><strong>Absente.</strong> Retransmettre uniquement le flux média reçu
+de cet utilisateur. Le mixeur permet de régler ce qu’on entend
+localement.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/mainwindow.cpp#L6581">Qt
+· mainwindow.cpp L6581</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/60-mixer.md">TTAccessible
+· 60-mixer.md</a></p>
+<h1 id="caméra-vidéo-et-partage-décran">Caméra, vidéo et partage
+d’écran</h1>
+<h2 id="émission-par-webcam">06 · Émission par webcam</h2>
+<p><strong>Absente.</strong> Choisir et tester une caméra, définir la
+résolution, la cadence, le format d’image et le débit, puis démarrer ou
+arrêter la vidéo en direct. La vidéo de fichier suit un autre
+circuit.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/preferences.ui">Qt
+· preferences.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TeamTalkConnectionController+Video.swift">TTAccessible
+· Video.swift</a></p>
+<h2 id="réception-des-webcams">07 · Réception des webcams</h2>
+<p><strong>Absente.</strong> Afficher l’image en direct des
+participants. Le panneau vidéo actuel traite les images des médias
+diffusés.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/uservideowidget.cpp">Qt
+· uservideowidget.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TeamTalkConnectionController+Video.swift">TTAccessible
+· Video.swift</a></p>
+<h2 id="abonnements-vidéo">08 · Abonnements vidéo</h2>
+<p><strong>Absente.</strong> Recevoir ou couper la caméra d’une
+personne, définir le choix initial et intercepter la vidéo avec les
+droits requis. Les autorisations de transmettre ne règlent pas la
+réception.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/mainwindow.ui">Qt
+· mainwindow.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Models/UserSubscriptionOption.swift">TTAccessible
+· UserSubscriptionOption.swift</a></p>
+<h2 id="vues-vidéo-multiples">09 · Vues vidéo multiples</h2>
+<p><strong>Partielle.</strong> Afficher plusieurs sources simultanées en
+mosaïque, les détacher et personnaliser le libellé incrusté. Le
+contrôleur Swift suit une source active à la fois.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/videogridwidget.cpp">Qt
+· videogridwidget.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TeamTalkConnectionController+Video.swift">TTAccessible
+· Video.swift</a></p>
+<h2 id="capture-dimage">10 · Capture d’image</h2>
+<p><strong>Partielle.</strong> Enregistrer une image vidéo en PNG depuis
+le menu de la vue. Aucune commande équivalente repérée dans le panneau
+média.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/userimagewidget.cpp#L194">Qt
+· userimagewidget.cpp L194</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/30-main-window.md">TTAccessible
+· 30-main-window.md</a></p>
+<h2 id="partage-dune-fenêtre-macos">11 · Partage d’une fenêtre
+macOS</h2>
+<p><strong>Absente.</strong> Choisir une fenêtre à diffuser, régler la
+qualité des couleurs, les mises à jour et le partage du curseur. L’audio
+d’une application peut déjà être diffusé seul. Qt masque sur Mac les
+choix bureau entier et fenêtre active.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/desktopsharedlg.cpp#L119">Qt
+· desktopsharedlg.cpp L119</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/75-streaming.md">TTAccessible
+· 75-streaming.md</a></p>
+<h2 id="affichage-du-bureau-reçu">12 · Affichage du bureau reçu</h2>
+<p><strong>Partielle.</strong> Ouvrir les partages reçus en grille ou en
+fenêtre, suivre le pointeur et sauvegarder une capture PNG. Les
+abonnements et interceptions de bureau figurent déjà dans
+TTAccessible.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/userdesktopwidget.cpp#L245">Qt
+· userdesktopwidget.cpp L245</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Models/UserSubscriptionOption.swift">TTAccessible
+· UserSubscriptionOption.swift</a></p>
+<h2 id="contrôle-à-distance">13 · Contrôle à distance</h2>
+<p><strong>Absente.</strong> Demander ou retirer l’accès, autoriser les
+entrées d’un participant, transmettre et traiter les actions du clavier
+et de la souris. L’efficacité dépend des autorisations système.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/mainwindow.cpp#L3894">Qt
+· mainwindow.cpp L3894</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Models/UserSubscriptionOption.swift">TTAccessible
+· UserSubscriptionOption.swift</a></p>
+<h2 id="autorisations-automatiques-de-contrôle">14 · Autorisations
+automatiques de contrôle</h2>
+<p><strong>Absente.</strong> Mémoriser les accès au bureau par serveur,
+canal ou utilisateur. Le droit attribué au compte sur le serveur ne
+remplace pas ce consentement local.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/desktopaccessdlg.cpp">Qt
+· desktopaccessdlg.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/85-administration.md">TTAccessible
+· 85-administration.md</a></p>
+<h1 id="connexion-et-partage-de-serveurs">Connexion et partage de
+serveurs</h1>
+<h2 id="annuaire-en-ligne">15 · Annuaire en ligne</h2>
+<p><strong>Absente.</strong> Rechercher des serveurs officiels, publics
+ou non officiels et consulter pays, fréquentation et message du jour
+avant la connexion. Le gestionnaire local accepte déjà les imports.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/serverlistdlg.cpp">Qt
+· serverlistdlg.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/20-servers.md">TTAccessible
+· 20-servers.md</a></p>
+<h2 id="publication-dans-lannuaire">16 · Publication dans
+l’annuaire</h2>
+<p><strong>Absente.</strong> Proposer à BearWare un serveur enregistré
+pour publication et suivre la validation. La connexion par compte
+BearWare existe indépendamment.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/serverlistdlg.cpp">Qt
+· serverlistdlg.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/20-servers.md">TTAccessible
+· 20-servers.md</a></p>
+<h2 id="codes-de-connexion">17 · Codes de connexion</h2>
+<p><strong>Absente.</strong> Générer un code de partage et saisir un
+code reçu pour retrouver un serveur. Qt avertit que la génération publie
+des informations de connexion. Les liens tt:// et fichiers .tt sont déjà
+utilisables.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/serverlistdlg.cpp">Qt
+· serverlistdlg.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/20-servers.md">TTAccessible
+· 20-servers.md</a></p>
+<h2 id="gestion-des-connexions-récentes">18 · Gestion des connexions
+récentes</h2>
+<p><strong>Partielle.</strong> Disposer d’une liste distincte des
+derniers hôtes, en retirer un, vider la liste ou convertir une entrée en
+favori. La reconnexion au dernier serveur existe.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/serverlistdlg.cpp">Qt
+· serverlistdlg.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/20-servers.md">TTAccessible
+· 20-servers.md</a></p>
+<h2 id="copie-dune-fiche-serveur">19 · Copie d’une fiche serveur</h2>
+<p><strong>Partielle.</strong> Dupliquer directement une entrée sous un
+autre nom pour changer de compte ou de canal. La duplication d’un profil
+porte sur un ensemble plus large.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/serverlistdlg.cpp">Qt
+· serverlistdlg.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/20-servers.md">TTAccessible
+· 20-servers.md</a></p>
+<h2 id="canal-initial-à-créer">20 · Canal initial à créer</h2>
+<p><strong>Partielle.</strong> Définir sur la fiche du serveur les
+attributs à utiliser si le canal demandé doit être créé, par exemple
+classe ou canal masqué. Le chemin et le mot de passe sont déjà pris en
+charge.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/channeltypedlg.cpp">Qt
+· channeltypedlg.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Models/SavedServerRecord.swift">TTAccessible
+· SavedServerRecord.swift</a></p>
+<h2 id="préréglages-intégrés-aux-fichiers-.tt">21 · Préréglages intégrés
+aux fichiers .tt</h2>
+<p><strong>Partielle.</strong> Créer un fichier qui propose aussi des
+réglages du client destinataire, notamment la touche de parole,
+l’activation vocale et la caméra. Le pseudo et le genre sont déjà
+exportés et reconnus à l’import, l’activation vocale est détectée puis
+ignorée. Les identifiants de connexion sont des champs distincts.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/generatettfile.ui">Qt
+· generatettfile.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TTFileService.swift#L328">TTAccessible
+· TTFileService.swift L328</a></p>
+<h2 id="ports-de-départ-locaux">22 · Ports de départ locaux</h2>
+<p><strong>Partielle.</strong> Imposer les ports TCP et UDP utilisés sur
+le Mac. Les ports de destination sont configurables, les deux ports
+locaux sont passés à zéro pour une attribution automatique.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/preferences.ui">Qt
+· preferences.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TeamTalkConnectionController+Connection.swift#L687">TTAccessible
+· Connection.swift L687</a></p>
+<h2 id="taille-maximale-des-paquets">23 · Taille maximale des
+paquets</h2>
+<p><strong>Absente.</strong> Demander à la connexion la taille maximale
+de charge utile acceptée sur le trajet réseau. Aucun appel à
+TT_QueryMaxPayload repéré dans le client Swift.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/mainwindow.cpp#L2366">Qt
+· mainwindow.cpp L2366</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TeamTalkConnectionController+Connection.swift">TTAccessible
+· Connection.swift</a></p>
+<h1 id="canaux-comptes-et-modération">Canaux, comptes et modération</h1>
+<h2 id="bannissement-limité-au-canal">24 · Bannissement limité au
+canal</h2>
+<p><strong>Partielle.</strong> Expulser et bannir du seul canal,
+consulter sa liste de bannis et lever les exclusions dans ce périmètre.
+TTAccessible permet l’expulsion du canal et le bannissement serveur. Sa
+requête de liste passe l’identifiant de canal zéro.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/onlineusersdlg.cpp#L170">Qt
+· onlineusersdlg.cpp L170</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TeamTalkConnectionController+Administration.swift#L412">TTAccessible
+· Administration.swift L412</a></p>
+<h2 id="opérateur-automatique">25 · Opérateur automatique</h2>
+<p><strong>Partielle.</strong> Définir sur le compte les canaux où la
+personne sera automatiquement opératrice. La promotion manuelle et les
+droits généraux sont disponibles.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/useraccountdlg.cpp#L183">Qt
+· useraccountdlg.cpp L183</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TeamTalkConnectionController+Administration.swift">TTAccessible
+· Administration.swift</a></p>
+<h2 id="journalisation-du-serveur">26 · Journalisation du serveur</h2>
+<p><strong>Partielle.</strong> Sélectionner, avec le protocole 5.10 ou
+supérieur, dans les propriétés les événements consignés par le serveur.
+Le journal de diagnostic local et les annonces VoiceOver ont d’autres
+usages.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/serverpropertiesdlg.cpp#L191">Qt
+· serverpropertiesdlg.cpp L191</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TeamTalkConnectionController+Administration.swift">TTAccessible
+· Administration.swift</a></p>
+<h2 id="choix-du-codec-du-canal">27 · Choix du codec du canal</h2>
+<p><strong>Partielle.</strong> Créer ou configurer un canal sans audio,
+en Speex ou en Speex à débit variable, avec qualité et paramètres
+correspondants. L’éditeur Swift expose Opus. Il préserve le codec
+différent d’un canal existant lors d’une modification.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/channeldlg.cpp">Qt
+· channeldlg.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TeamTalkConnectionController+ChannelManagement.swift#L312">TTAccessible
+· ChannelManagement.swift L312</a></p>
+<h2 id="réglages-fins-dopus">28 · Réglages fins d’Opus</h2>
+<p><strong>Partielle.</strong> Choisir le débit variable, la suppression
+des silences, l’intervalle d’envoi et la durée de trame. À la création,
+TTAccessible fixe le débit variable sur actif, la suppression des
+silences sur inactive et les deux durées à 40 ms.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/channel.ui">Qt
+· channel.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TeamTalkConnectionController+ChannelManagement.swift#L214">TTAccessible
+· ChannelManagement.swift L214</a></p>
+<h2 id="volume-vocal-imposé-au-canal">29 · Volume vocal imposé au
+canal</h2>
+<p><strong>Partielle.</strong> Fixer un niveau commun pour tous les
+intervenants dans les propriétés du canal. Le réglage individuel du
+mixeur agit à l’écoute.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/channeldlg.cpp#L380">Qt
+· channeldlg.cpp L380</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TeamTalkConnectionController+ChannelManagement.swift">TTAccessible
+· ChannelManagement.swift</a></p>
+<h2 id="consultation-sans-modification">30 · Consultation sans
+modification</h2>
+<p><strong>Partielle.</strong> Ouvrir une fiche complète de canal en
+lecture seule, y compris sans droit de modification. L’arbre donne des
+informations et un formulaire d’édition existe. Vérifier avec un compte
+ordinaire.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/mainwindow.ui">Qt
+· mainwindow.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/AppKit/ConnectedServerViewController+ChannelActions.swift#L91">TTAccessible
+· ConnectedServerViewController+ChannelActions.swift L91</a></p>
+<h2 id="déplacement-en-deux-temps">31 · Déplacement en deux temps</h2>
+<p><strong>Partielle.</strong> Mettre des utilisateurs de côté puis
+sélectionner le canal de destination dans l’arbre. Les déplacements
+individuels et la sélection de plusieurs personnes d’un canal sont déjà
+possibles dans une boîte de dialogue.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/mainwindow.cpp#L5218">Qt
+· mainwindow.cpp L5218</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/85-administration.md">TTAccessible
+· 85-administration.md</a></p>
+<h2 id="tri-des-utilisateurs-connectés">32 · Tri des utilisateurs
+connectés</h2>
+<p><strong>Partielle.</strong> Basculer entre identifiant et pseudo en
+ordre croissant ou décroissant dans la liste globale. La fenêtre Swift
+trie elle-même les lignes.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/onlineusersdlg.cpp#L173">Qt
+· onlineusersdlg.cpp L173</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/AppKit/ConnectedUsersViewController.swift">TTAccessible
+· ConnectedUsersViewController.swift</a></p>
+<h1 id="diffusion-de-médias-et-enregistrement">Diffusion de médias et
+enregistrement</h1>
+<h2 id="écoute-avant-diffusion">33 · Écoute avant diffusion</h2>
+<p><strong>Absente.</strong> Tester localement un fichier, mettre en
+pause et arrêter sans envoyer de son au canal. Le retour audio des
+sources en direct est une autre commande.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/streammediafiledlg.cpp">Qt
+· streammediafiledlg.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/75-streaming.md">TTAccessible
+· 75-streaming.md</a></p>
+<h2 id="point-de-départ-et-répétition">34 · Point de départ et
+répétition</h2>
+<p><strong>Partielle.</strong> Définir la position avant l’envoi et
+répéter le fichier en boucle. Le démarrage Swift part de zéro. Pause,
+reprise et déplacement pendant la lecture existent.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/streammediafile.ui">Qt
+· streammediafile.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TeamTalkConnectionController+MediaStreaming.swift#L97">TTAccessible
+· MediaStreaming.swift L97</a></p>
+<h2 id="vidéo-dun-fichier">35 · Vidéo d’un fichier</h2>
+<p><strong>Partielle.</strong> Décider d’envoyer uniquement le son ou
+régler le débit VP8. Le code choisit la vidéo selon le contenu détecté
+avec une valeur par défaut de 512 kbit/s.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/streammediafiledlg.cpp#L83">Qt
+· streammediafiledlg.cpp L83</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TeamTalkConnectionController+Video.swift#L38">TTAccessible
+· Video.swift L38</a></p>
+<h2 id="traitement-du-son-diffusé">36 · Traitement du son diffusé</h2>
+<p><strong>Partielle.</strong> Choisir aucun traitement, TeamTalk ou
+Speex DSP, régler le gain automatique et le bruit, ou couper un côté.
+TTAccessible règle le gain de diffusion et conserve les deux côtés
+actifs.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/streammediafiledlg.cpp#L63">Qt
+· streammediafiledlg.cpp L63</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TeamTalkConnectionController+MediaStreaming.swift#L588">TTAccessible
+· MediaStreaming.swift L588</a></p>
+<h2 id="historique-de-diffusion">37 · Historique de diffusion</h2>
+<p><strong>Partielle.</strong> Réutiliser ou supprimer des entrées de
+l’historique des fichiers et vider la liste. TTAccessible mémorise déjà
+les URL et les sources audio récentes.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/streammediafiledlg.cpp#L177">Qt
+· streammediafiledlg.cpp L177</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/75-streaming.md">TTAccessible
+· 75-streaming.md</a></p>
+<h2 id="sources-de-lenregistrement-mixé">38 · Sources de
+l’enregistrement mixé</h2>
+<p><strong>Partielle.</strong> N’enregistrer que les voix ou que les
+médias. Le fichier mixé demande les deux flux ensemble. Les modes mixé,
+séparé et simultané sont disponibles.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/mediastorage.ui">Qt
+· mediastorage.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TeamTalkConnectionController+Audio.swift#L1914">TTAccessible
+· Audio.swift L1914</a></p>
+<h2 id="journaux-texte-automatiques">39 · Journaux texte
+automatiques</h2>
+<p><strong>Partielle.</strong> Choisir des dossiers séparés pour écrire
+au fil de l’eau les messages de canal et les conversations privées.
+L’historique interne et l’export manuel restent utilisables.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/mediastoragedlg.cpp#L87">Qt
+· mediastoragedlg.cpp L87</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/55-messages.md">TTAccessible
+· 55-messages.md</a></p>
+<h1 id="administration-et-diagnostics-complémentaires">Administration et
+diagnostics complémentaires</h1>
+<h2 id="conserver-les-personnes-déconnectées">40 · Conserver les
+personnes déconnectées</h2>
+<p><strong>Partielle.</strong> Garder leur fiche dans la liste des
+utilisateurs après leur départ. L’historique de session signale déjà les
+départs.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/onlineusers.ui">Qt
+· onlineusers.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/AppKit/ConnectedUsersViewController.swift">TTAccessible
+· ConnectedUsersViewController.swift</a></p>
+<h2 id="colonnes-des-comptes">41 · Colonnes des comptes</h2>
+<p><strong>Partielle.</strong> Voir et trier le canal initial et la date
+de modification depuis la liste. TTAccessible indique déjà la dernière
+connexion et permet de modifier le canal dans la fiche.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/useraccountsdlg.cpp">Qt
+· useraccountsdlg.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/AppKit/UserAccountsViewController.swift">TTAccessible
+· UserAccountsViewController.swift</a></p>
+<h2 id="variables-du-message-du-jour">42 · Variables du message du
+jour</h2>
+<p><strong>Partielle.</strong> Insérer depuis un menu le nombre de
+connexions, la durée de fonctionnement ou le dernier utilisateur.
+L’édition du texte existe. La substitution de variables tapées
+manuellement dépend du serveur.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/serverpropertiesdlg.cpp">Qt
+· serverpropertiesdlg.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/85-administration.md">TTAccessible
+· 85-administration.md</a></p>
+<h2 id="trafic-détaillé-du-serveur">43 · Trafic détaillé du serveur</h2>
+<p><strong>Partielle.</strong> Ventiler les octets reçus et émis entre
+vidéo, médias, bureau et transferts de fichiers, afficher les débits et
+choisir l’intervalle de mise à jour. La vue Swift affiche les totaux, la
+voix et les pings avec actualisation toutes les cinq secondes.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/serverstatsdlg.cpp">Qt
+· serverstatsdlg.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/AppKit/StatsViewController.swift">TTAccessible
+· StatsViewController.swift</a></p>
+<h2 id="pertes-par-utilisateur">44 · Pertes par utilisateur</h2>
+<p><strong>Partielle.</strong> En plus des pertes vocales, distinguer
+les images de caméra perdues, les paquets audio média et les images
+vidéo média perdues.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/userinfodlg.cpp">Qt
+· userinfodlg.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/80-users.md">TTAccessible
+· 80-users.md</a></p>
+<h2 id="abonnements-des-comptes-web">45 · Abonnements des comptes
+web</h2>
+<p><strong>Partielle.</strong> Restaurer les abonnements propres à
+chaque utilisateur BearWare lors de son retour. TTAccessible propose la
+mémoire des volumes et des abonnements par défaut communs.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/preferences.ui">Qt
+· preferences.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Models/AppPreferences.swift">TTAccessible
+· AppPreferences.swift</a></p>
+<h1 id="messages-et-transferts">Messages et transferts</h1>
+<h2 id="indicateur-de-saisie-privée">46 · Indicateur de saisie
+privée</h2>
+<p><strong>Absente.</strong> Signaler que l’on écrit et annoncer que le
+correspondant est en train de rédiger un message, avant l’envoi.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/textmessagedlg.cpp#L235">Qt
+· textmessagedlg.cpp L235</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/AppKit/PrivateMessagesViewController.swift">TTAccessible
+· PrivateMessagesViewController.swift</a></p>
+<h2 id="répondre-à-un-message-sélectionné">47 · Répondre à un message
+sélectionné</h2>
+<p><strong>Partielle.</strong> Reprendre l’expéditeur et le contenu du
+message depuis la commande Répondre. Dans TTAccessible on peut déjà
+copier le message puis rédiger sa réponse.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/chattextlist.cpp#L423">Qt
+· chattextlist.cpp L423</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/AppKit/ChatTableView.swift">TTAccessible
+· ChatTableView.swift</a></p>
+<h2 id="actions-sur-lhistorique">48 · Actions sur l’historique</h2>
+<p><strong>Partielle.</strong> Ouvrir les détails avec date, auteur et
+texte, choisir entre copie complète et contenu seul, tout copier ou
+effacer la vue. La copie d’un message et l’export sont disponibles.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/chattextlist.cpp#L403">Qt
+· chattextlist.cpp L403</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/55-messages.md">TTAccessible
+· 55-messages.md</a></p>
+<h2 id="rappel-des-messages-envoyés">49 · Rappel des messages
+envoyés</h2>
+<p><strong>Partielle.</strong> Retrouver dans le champ de saisie les
+derniers textes avec les flèches haut et bas, jusqu’à 50 entrées dans
+Qt. À vérifier sur Mac avec et sans VoiceOver.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/chatlineedit.cpp">Qt
+· chatlineedit.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/55-messages.md">TTAccessible
+· 55-messages.md</a></p>
+<h2 id="présentation-des-discussions">50 · Présentation des
+discussions</h2>
+<p><strong>Partielle.</strong> Basculer entre texte continu et liste,
+éditer les modèles d’affichage par type de message et composer le format
+de date. TTAccessible fournit des listes et un choix d’horodatage
+relatif.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/chattemplatesdlg.cpp">Qt
+· chattemplatesdlg.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/90-preferences.md">TTAccessible
+· 90-preferences.md</a></p>
+<h2 id="glisser-déposer">51 · Glisser-déposer</h2>
+<p><strong>Partielle.</strong> Déposer des fichiers pour les envoyer,
+déposer un .tt sur l’arbre ou déplacer une sélection de personnes vers
+un canal à la souris. Les actions correspondantes sont proposées au
+clavier.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/channelstree.cpp#L505">Qt
+· channelstree.cpp L505</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/AppKit/ChannelFilesViewController.swift">TTAccessible
+· ChannelFilesViewController.swift</a></p>
+<h2 id="fin-du-téléchargement">52 · Fin du téléchargement</h2>
+<p><strong>Partielle.</strong> Ouvrir directement le fichier depuis le
+dialogue de transfert et choisir la fermeture automatique à la fin.
+TTAccessible affiche la progression et permet l’annulation.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/filetransfer.ui">Qt
+· filetransfer.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/AppKit/ChannelFilesViewController.swift">TTAccessible
+· ChannelFilesViewController.swift</a></p>
+<h1 id="annonces-clavier-et-interface">Annonces, clavier et
+interface</h1>
+<h2 id="qui-parle-ou-diffuse-en-ce-moment">53 · Qui parle ou diffuse en
+ce moment</h2>
+<p><strong>Partielle.</strong> Lire en une commande les noms regroupés
+par voix, média, webcam et bureau. F9 annonce l’état audio local et
+l’arbre indique les personnes qui parlent.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/mainwindow.cpp#L5502">Qt
+· mainwindow.cpp L5502</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/96-shortcuts.md">TTAccessible
+· 96-shortcuts.md</a></p>
+<h2 id="lecture-immédiate-des-fiches">54 · Lecture immédiate des
+fiches</h2>
+<p><strong>Partielle.</strong> Faire annoncer directement les
+informations de la sélection ou du canal courant. TTAccessible permet de
+parcourir l’arbre et de lire la fiche utilisateur avec VoiceOver.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/mainwindow.cpp#L6206">Qt
+· mainwindow.cpp L6206</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/96-shortcuts.md">TTAccessible
+· 96-shortcuts.md</a></p>
+<h2 id="annonce-des-statistiques-du-client">55 · Annonce des
+statistiques du client</h2>
+<p><strong>Partielle.</strong> Déclencher un ping et lire le trafic reçu
+et envoyé ainsi que la latence sans ouvrir la fenêtre des statistiques
+du serveur.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/mainwindow.cpp#L8140">Qt
+· mainwindow.cpp L8140</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/96-shortcuts.md">TTAccessible
+· 96-shortcuts.md</a></p>
+<h2 id="texte-des-annonces">56 · Texte des annonces</h2>
+<p><strong>Partielle.</strong> Modifier la formulation des événements
+avec des variables, restaurer les formulations et suspendre globalement
+la synthèse depuis le menu. Le choix des événements et du mode en
+arrière-plan existe.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/preferencesdlg.cpp">Qt
+· preferencesdlg.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/92-sounds-announcements.md">TTAccessible
+· 92-sounds-announcements.md</a></p>
+<h2 id="voix-de-synthèse-intégrée">57 · Voix de synthèse intégrée</h2>
+<p><strong>Partielle.</strong> Pour les moteurs Qt disponibles, choisir
+voix, langue, débit et volume dans le client. Les réglages système de
+VoiceOver et les modes de notification de TTAccessible restent
+disponibles.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/preferences.ui">Qt
+· preferences.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/92-sounds-announcements.md">TTAccessible
+· 92-sounds-announcements.md</a></p>
+<h2 id="messages-détat">58 · Messages d’état</h2>
+<p><strong>Partielle.</strong> Configurer les textes et événements de la
+barre d’état indépendamment de la synthèse, et les afficher dans le
+chat. TTAccessible sépare l’historique système de la conversation.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/statusbardlg.cpp">Qt
+· statusbardlg.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/30-main-window.md">TTAccessible
+· 30-main-window.md</a></p>
+<h2 id="lecture-des-sons-concurrents">59 · Lecture des sons
+concurrents</h2>
+<p><strong>Partielle.</strong> Choisir entre lecture successive,
+superposition et mode par défaut, et sélectionner l’utilisation du
+périphérique de sortie TeamTalk. Les packs personnalisés et le niveau
+sonore existent.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/preferencesdlg.cpp#L620">Qt
+· preferencesdlg.cpp L620</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/92-sounds-announcements.md">TTAccessible
+· 92-sounds-announcements.md</a></p>
+<h2 id="raccourcis-globaux-supplémentaires">60 · Raccourcis globaux
+supplémentaires</h2>
+<p><strong>Partielle.</strong> Attribuer des touches au gain micro, au
+volume général, à la coupure de la sortie, à la réinitialisation audio
+et à l’affichage de la fenêtre. La personnalisation globale Swift vise
+surtout le micro et le push-to-talk.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/shortcutsmodel.cpp">Qt
+· shortcutsmodel.cpp</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/90-preferences.md">TTAccessible
+· 90-preferences.md</a></p>
+<h2 id="arbre-des-canaux">61 · Arbre des canaux</h2>
+<p><strong>Partielle.</strong> Choisir les icônes, la coloration du
+dernier intervenant, la longueur maximale des libellés, le développement
+automatique et l’action du double-clic. Le tri, la recherche et le choix
+du nom affiché existent.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/preferences.ui">Qt
+· preferences.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/90-preferences.md">TTAccessible
+· 90-preferences.md</a></p>
+<h2 id="fenêtre-et-démarrage">62 · Fenêtre et démarrage</h2>
+<p><strong>Partielle.</strong> Choisir le démarrage réduit, la réduction
+dans la zone de notification, le maintien au premier plan, la
+confirmation de sortie et le contenu du titre. Le comportement exact de
+la zone de notification dépend de macOS.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/preferences.ui">Qt
+· preferences.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/90-preferences.md">TTAccessible
+· 90-preferences.md</a></p>
+<h2 id="dialogues-automatiques">63 · Dialogues automatiques</h2>
+<p><strong>Partielle.</strong> Choisir les fenêtres à ouvrir pour le
+message du jour, une exclusion, un message privé ou la liste des
+serveurs au démarrage. Les annonces et notifications couvrent déjà une
+partie du besoin.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/preferences.ui">Qt
+· preferences.ui</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/90-preferences.md">TTAccessible
+· 90-preferences.md</a></p>
+<h2 id="réinitialisation-générale">64 · Réinitialisation générale</h2>
+<p><strong>Partielle.</strong> Rétablir les préférences par une commande
+dédiée. Créer un profil neuf reste possible sans remplacer les réglages
+du profil en cours.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/mainwindow.cpp#L6129">Qt
+· mainwindow.cpp L6129</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/94-profiles.md">TTAccessible
+· 94-profiles.md</a></p>
+<h2 id="langues-dinterface">65 · Langues d’interface</h2>
+<p><strong>Partielle.</strong> Le dépôt Qt contient aussi des
+traductions allemande, espagnole, italienne, portugaise, ukrainienne et
+d’autres langues. TTAccessible propose anglais, français, russe et turc.
+La présence d’un catalogue ne garantit pas sa traduction complète.</p>
+<p><a
+href="https://github.com/BearWare/TeamTalk5/tree/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/languages">Qt
+· languages</a> · <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/Help/Source/fr/90-preferences.md">TTAccessible
+· 90-preferences.md</a></p>
+<h1 id="ce-qui-est-déjà-couvert">Ce qui est déjà couvert</h1>
+<ul>
+<li><strong>Communication.</strong> Messages privés, canal et serveur,
+statut Question, absence automatique, liens cliquables et export de
+conversations.</li>
+<li><strong>Audio.</strong> Retour de sa propre voix, test micro, mixeur
+individuel, réglage séparé voix et médias, balance, sourdine, solo,
+réduction de bruit et annulation d’écho.</li>
+<li><strong>Diffusion.</strong> Fichiers audio et vidéo, URL,
+applications, VoiceOver et périphériques. Enregistrement WAV ou OGG,
+mixé ou par personne.</li>
+<li><strong>Serveurs.</strong> Profils distincts, connexion BearWare,
+certificats, liens tt://, import et export .tt, reconnexion et retour au
+canal précédent.</li>
+<li><strong>Administration.</strong> Comptes, droits, salle de classe,
+canaux masqués, restrictions de transmission, durée maximale des flux,
+déplacement groupé et sauvegarde de la configuration.</li>
+</ul>
+<h2 id="cas-écartés-après-vérification">Cas écartés après
+vérification</h2>
+<ul>
+<li><strong>Ports du serveur.</strong> L’aide les décrit comme
+informatifs. Le <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/AppKit/ServerPropertiesViewController.swift#L230">formulaire
+Swift</a> lit bien les deux champs et le <a
+href="https://github.com/math65/ttaccessible/blob/16a3c36ac4544bce06df24184a5a4ee8ef7887cc/App/ttaccessible/Services/TeamTalkConnectionController+Administration.swift#L897">contrôleur</a>
+transmet leurs valeurs. Leur modification effective dépend du
+serveur.</li>
+<li><strong>MP3 et pare-feu Windows.</strong> Le <a
+href="https://github.com/BearWare/TeamTalk5/blob/c14309c27778666d97c4dcbe9b7e49749bcefaa5/Client/qtTeamTalk/mediastoragedlg.cpp#L59">sélecteur
+de format Qt</a> réserve le MP3 à Windows. Les exceptions au pare-feu
+Windows sont également hors périmètre.</li>
+<li><strong>Moteur audio.</strong> TTAccessible emploie des composants
+macOS pour la capture et le mixage. L’absence d’un appel audio du SDK ne
+suffit donc pas à conclure qu’une fonction manque.</li>
+</ul>
+<h2 id="vérifications-conseillées-sur-mac">Vérifications conseillées sur
+Mac</h2>
+<ol type="1">
+<li>Avec deux comptes, transmettre séparément une webcam, une vidéo de
+fichier et une fenêtre. Contrôler ce que le destinataire peut afficher,
+puis ce que VoiceOver annonce.</li>
+<li>Enregistrer un canal où une personne parle pendant qu’une autre
+diffuse un fichier. Vérifier si l’on peut isoler chaque type de flux
+dans le fichier mixé.</li>
+<li>Sur un serveur de test, comparer les menus d’un utilisateur, d’un
+opérateur et d’un administrateur. Vérifier la portée du bannissement et
+la consultation des propriétés sans droit de modification.</li>
+<li>Tester avec VoiceOver les commandes de lecture immédiate, le rappel
+des textes envoyés et le comportement de la touche de parole après
+relâchement.</li>
+</ol>
+</body>
+</html>
