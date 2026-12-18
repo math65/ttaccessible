@@ -197,6 +197,7 @@
 "serverExport.mode.message" = "Choisissez comment exporter vos serveurs enregistrés.";
 "serverExport.mode.singleFile" = "Un seul fichier";
 "serverExport.mode.filePerServer" = "Un fichier par serveur";
+"serverExport.mode.htmlLinks" = "Page web de liens";
 "serverExport.message" = "Choisissez comment exporter « %@ ».";
 "serverExport.ttFile" = "Fichier .tt...";
 "serverExport.link" = "Copier le lien tt://";
@@ -930,6 +931,9 @@
 "ttFile.exportAll.defaultName" = "ttaccessible-serveurs";
 "ttFile.exportAll.empty.message" = "Aucun serveur enregistré à exporter.";
 "ttFile.exportFolder.panel.title" = "Exporter les serveurs dans un dossier";
+"ttFile.exportHTML.panel.title" = "Exporter les liens des serveurs";
+"ttFile.exportHTML.pageTitle" = "Liens des serveurs TeamTalk";
+"ttFile.exportHTML.languageCode" = "fr";
 "ttFile.exportFolder.prompt" = "Exporter ici";
 "ttFile.exportFolder.done.message" = "%ld serveurs exportés, %ld en échec.";
 "userInfo.window.title" = "Informations utilisateur";

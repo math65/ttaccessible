@@ -219,6 +219,46 @@ final class TTFileService {
         return serialize(hosts: hosts)
     }
 
+    /// A web page with one tt:// link per server, to open on any device with a TeamTalk client.
+    /// tt:// links can't carry TLS material, so no private key ever lands here.
+    func generateServerLinksHTML(
+        entries: [(record: SavedServerRecord, password: String, channelPassword: String)],
+        title: String,
+        languageCode: String
+    ) -> Data {
+        func escaped(_ text: String) -> String {
+            text.replacingOccurrences(of: "&", with: "&amp;")
+                .replacingOccurrences(of: "<", with: "&lt;")
+                .replacingOccurrences(of: ">", with: "&gt;")
+                .replacingOccurrences(of: "\"", with: "&quot;")
+        }
+        let items = entries.map { entry in
+            let link = entry.record.generateLink(
+                password: entry.password,
+                channelPath: entry.record.initialChannelPath,
+                channelPassword: entry.channelPassword
+            )
+            return "<li><a href=\"\(escaped(link))\">\(escaped(entry.record.name))</a></li>"
+        }
+        let page = """
+        <!DOCTYPE html>
+        <html lang="\(escaped(languageCode))">
+        <head>
+        <meta charset="utf-8">
+        <title>\(escaped(title))</title>
+        </head>
+        <body>
+        <h1>\(escaped(title))</h1>
+        <ul>
+        \(items.joined(separator: "\n"))
+        </ul>
+        </body>
+        </html>
+
+        """
+        return Data(page.utf8)
+    }
+
     private func makeHostElement(
         record: SavedServerRecord,
         password: String,

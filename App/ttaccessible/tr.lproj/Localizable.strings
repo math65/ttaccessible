@@ -197,6 +197,7 @@
 "serverExport.mode.message" = "Kaydedilmiş sunucularınızı nasıl dışa aktaracağınızı seçin.";
 "serverExport.mode.singleFile" = "Tek dosya";
 "serverExport.mode.filePerServer" = "Sunucu başına bir dosya";
+"serverExport.mode.htmlLinks" = "Bağlantı içeren web sayfası";
 "serverExport.message" = "\"%@\" sunucusunu nasıl dışa aktaracağınızı seçin.";
 "serverExport.ttFile" = ".tt Dosyası...";
 "serverExport.link" = "tt:// Bağlantısını Kopyala";
@@ -932,6 +933,9 @@
 "ttFile.exportAll.defaultName" = "ttaccessible-sunucular";
 "ttFile.exportAll.empty.message" = "Dışa aktarılacak kaydedilmiş sunucu yok.";
 "ttFile.exportFolder.panel.title" = "Sunucuları Klasöre Dışa Aktar";
+"ttFile.exportHTML.panel.title" = "Sunucu Bağlantılarını Dışa Aktar";
+"ttFile.exportHTML.pageTitle" = "TeamTalk Sunucu Bağlantıları";
+"ttFile.exportHTML.languageCode" = "tr";
 "ttFile.exportFolder.prompt" = "Buraya Dışa Aktar";
 "ttFile.exportFolder.done.message" = "%ld sunucu dışa aktarıldı, %ld sunucu aktarılamadı.";
 "userInfo.window.title" = "Kullanıcı Bilgileri";
