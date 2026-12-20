@@ -74,19 +74,25 @@ struct SavedServerRecord: Codable, Identifiable, Equatable {
         self.encryption = encryption
     }
 
+    /// Query values may hold `&`, `=`, `+` or `#` (passwords): `.urlQueryAllowed` leaves those raw and breaks the link.
+    private static let queryValueAllowed = CharacterSet.urlQueryAllowed.subtracting(CharacterSet(charactersIn: "&=+#?"))
+
     func generateLink(password: String? = nil, channelPath: String? = nil, channelPassword: String? = nil) -> String {
+        func encoded(_ value: String) -> String {
+            value.addingPercentEncoding(withAllowedCharacters: Self.queryValueAllowed) ?? value
+        }
         var url = "tt://\(host)?tcpport=\(tcpPort)&udpport=\(udpPort)&encrypted=\(encrypted)"
         if !username.isEmpty {
-            url += "&username=\(username.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? username)"
+            url += "&username=\(encoded(username))"
         }
         if let pass = password, !pass.isEmpty {
-            url += "&password=\(pass.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? pass)"
+            url += "&password=\(encoded(pass))"
         }
         if let channel = channelPath, !channel.isEmpty {
-            url += "&channel=\(channel.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? channel)"
+            url += "&channel=\(encoded(channel))"
         }
         if let chanPass = channelPassword, !chanPass.isEmpty {
-            url += "&chanpasswd=\(chanPass.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? chanPass)"
+            url += "&chanpasswd=\(encoded(chanPass))"
         }
         return url
     }

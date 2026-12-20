@@ -45,6 +45,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private enum ServerListExportMode {
         case singleFile
         case filePerServer
+        case htmlLinks
     }
 
     private struct ServerExportChannelContext {
@@ -1146,6 +1147,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             savedServersViewController?.exportAllServersToSingleFile(nil)
         case .filePerServer:
             savedServersViewController?.exportEachServerToFolder(nil)
+        case .htmlLinks:
+            savedServersViewController?.exportAllServersToHTML(nil)
         case nil:
             return
         }
@@ -1184,6 +1187,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         alert.informativeText = L10n.text("serverExport.mode.message")
         alert.addButton(withTitle: L10n.text("serverExport.mode.singleFile"))
         alert.addButton(withTitle: L10n.text("serverExport.mode.filePerServer"))
+        alert.addButton(withTitle: L10n.text("serverExport.mode.htmlLinks"))
         alert.addButton(withTitle: L10n.text("common.cancel"))
 
         switch alert.runModal() {
@@ -1191,6 +1195,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return .singleFile
         case .alertSecondButtonReturn:
             return .filePerServer
+        case .alertThirdButtonReturn:
+            return .htmlLinks
         default:
             return nil
         }
