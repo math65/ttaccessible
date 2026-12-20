@@ -840,11 +840,53 @@ final class SavedServersViewController: NSViewController {
         presentInfoAlert(message: L10n.format("ttFile.exportFolder.done.message", written, failed))
     }
 
-    private func timestampedServersFileName() -> String {
+    @objc
+    func exportAllServersToHTML(_ sender: Any? = nil) {
+        guard records.isEmpty == false else {
+            presentInfoAlert(message: L10n.text("ttFile.exportAll.empty.message"))
+            return
+        }
+
+        let entries: [(record: SavedServerRecord, password: String, channelPassword: String)]
+        do {
+            entries = try records.map { record in
+                let password = try passwordStore.password(for: record.id) ?? ""
+                let channelPassword = try passwordStore.channelPassword(for: record.id) ?? record.initialChannelPassword
+                return (record, password, channelPassword)
+            }
+        } catch {
+            presentErrorAlert(message: error.localizedDescription)
+            return
+        }
+
+        let data = ttFileService.generateServerLinksHTML(
+            entries: entries,
+            title: L10n.text("ttFile.exportHTML.pageTitle"),
+            languageCode: L10n.text("ttFile.exportHTML.languageCode")
+        )
+
+        let panel = NSSavePanel()
+        panel.title = L10n.text("ttFile.exportHTML.panel.title")
+        panel.nameFieldStringValue = timestampedServersFileName(extension: "html")
+        panel.allowedContentTypes = [.html]
+        panel.canCreateDirectories = true
+
+        guard panel.runModal() == .OK, let url = panel.url else {
+            return
+        }
+
+        do {
+            try data.write(to: url, options: .atomic)
+        } catch {
+            presentErrorAlert(message: error.localizedDescription)
+        }
+    }
+
+    private func timestampedServersFileName(extension fileExtension: String = "tt") -> String {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyyMMdd-HHmmss"
-        return "\(L10n.text("ttFile.exportAll.defaultName"))-\(formatter.string(from: Date())).tt"
+        return "\(L10n.text("ttFile.exportAll.defaultName"))-\(formatter.string(from: Date())).\(fileExtension)"
     }
 
     /// Builds a collision-free `<name>.tt` file name within a single export run.
