@@ -5,6 +5,27 @@
 
 import AppKit
 
+/// Only incoming messages and history belong exclusively to the foreground.
+/// Keep unrelated feedback (e.g. keyboard shortcuts) in the same 300 ms batch.
+struct AnnouncementBatch {
+    private var entries: [(text: String, foregroundOnly: Bool)] = []
+
+    mutating func append(_ text: String, foregroundOnly: Bool = false) {
+        entries.append((text, foregroundOnly))
+    }
+
+    mutating func discardForegroundEvents() {
+        entries.removeAll { $0.foregroundOnly }
+    }
+
+    mutating func drain(isActive: Bool) -> String? {
+        if !isActive { discardForegroundEvents() }
+        guard !entries.isEmpty else { return nil }
+        defer { entries.removeAll() }
+        return entries.map(\.text).joined(separator: ". ")
+    }
+}
+
 extension ConnectedServerViewController {
     func announceChannelChangeIfNeeded(previousChannelID: Int32, newChannelID: Int32) {
         guard previousChannelID != 0, previousChannelID != newChannelID else {
@@ -47,14 +68,14 @@ extension ConnectedServerViewController {
             return
         }
 
-        guard latestIncomingMessage.id != lastAnnouncedChannelMessageID else {
+        guard connectionController.messageAnnouncements.allowsNativeAnnouncement(for: latestIncomingMessage.id, isActive: NSApp.isActive),
+              latestIncomingMessage.id != lastAnnouncedChannelMessageID else {
             lastAnnouncedChannelMessageID = newSession.channelChatHistory.last?.id
             return
         }
 
         let isCurrentChannelChatVisible = isViewLoaded
             && view.window?.isVisible == true
-            && NSApp.isActive
             && newSession.currentChannelID == latestIncomingMessage.channelID
 
         let announcementKey = isCurrentChannelChatVisible
@@ -66,7 +87,8 @@ extension ConnectedServerViewController {
                 announcementKey,
                 latestIncomingMessage.senderDisplayName,
                 latestIncomingMessage.message
-            )
+            ),
+            foregroundOnly: true
         )
         lastAnnouncedChannelMessageID = latestIncomingMessage.id
     }
@@ -95,17 +117,18 @@ extension ConnectedServerViewController {
             return
         }
 
-        guard latestEntry.id != lastAnnouncedHistoryEntryID else {
+        guard connectionController.messageAnnouncements.allowsNativeAnnouncement(for: latestEntry.id, isActive: NSApp.isActive),
+              latestEntry.id != lastAnnouncedHistoryEntryID else {
             lastAnnouncedHistoryEntryID = newSession.sessionHistory.last?.id
             return
         }
 
-        announce(latestEntry.message)
+        announce(latestEntry.message, foregroundOnly: true)
         lastAnnouncedHistoryEntryID = latestEntry.id
     }
 
-    func announce(_ message: String) {
-        pendingAnnouncements.append(message)
+    func announce(_ message: String, foregroundOnly: Bool = false) {
+        pendingAnnouncements.append(message, foregroundOnly: foregroundOnly)
         scheduleAnnouncementFlush()
     }
 
@@ -118,9 +141,7 @@ extension ConnectedServerViewController {
 
     func flushAnnouncements() {
         announcementTimer = nil
-        guard pendingAnnouncements.isEmpty == false else { return }
-        let combined = pendingAnnouncements.joined(separator: ". ")
-        pendingAnnouncements.removeAll()
+        guard let combined = pendingAnnouncements.drain(isActive: NSApp.isActive) else { return }
         postAnnouncement(combined)
     }
 

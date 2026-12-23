@@ -341,7 +341,7 @@ final class AppPreferencesStore: ObservableObject {
     }
 
     func updateGlobalAnnouncementMode(_ mode: BackgroundMessageAnnouncementMode) {
-        mutate { $0.globalAnnouncementMode = mode.normalizedForBackground }
+        mutate { $0.globalBackgroundSelection = mode }
     }
 
     func updateMacOSTTSVoiceIdentifier(_ identifier: String?) {
@@ -1329,7 +1329,7 @@ final class NotificationsPreferencesStore: ObservableObject {
                 }
             ),
             useGlobalAnnouncementMode: preferences.useGlobalAnnouncementMode,
-            globalAnnouncementMode: preferences.globalAnnouncementMode,
+            globalAnnouncementMode: preferences.globalBackgroundSelection,
             macOSTTSVoiceIdentifier: preferences.macOSTTSVoiceIdentifier,
             macOSTTSSpeechRate: preferences.macOSTTSSpeechRate,
             macOSTTSVolume: preferences.macOSTTSVolume,

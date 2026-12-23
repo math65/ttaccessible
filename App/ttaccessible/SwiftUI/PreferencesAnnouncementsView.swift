@@ -92,6 +92,7 @@ struct PreferencesAnnouncementsView: View {
                                     }
                                 }
                                 .pickerStyle(.menu)
+                                .labelsHidden()
                             }
                         }
                     }
@@ -212,6 +213,12 @@ struct PreferencesAnnouncementsView: View {
                     }
                     .toggleStyle(.switch)
                     .accessibilityLabel(L10n.text("preferences.accessibility.broadcastAnnouncements"))
+
+                    Divider()
+
+                    Text(L10n.text("preferences.announcements.historyScope"))
+                        .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
 
                     DisclosureGroup(L10n.text("preferences.accessibility.historyAnnouncements")) {
                         HStack(spacing: 12) {

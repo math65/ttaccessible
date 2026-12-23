@@ -94,15 +94,17 @@ which set is used. Below, the twenty-six sound events can each be turned off on 
 
 ## Announcements settings
 
-**Background message handling** decides what happens when something arrives while tt-Accessible
-isn't the frontmost app. **Use the same mode for all event types**, which is on, applies one mode to
-everything; turn it off to set private messages, channel messages, broadcast messages and TeamTalk
-history separately. The three modes are **System notification**, which is the default, **macOS text
-to speech**, and **VoiceOver via AppleScript**.
+**Background announcements** controls what happens when you use another app.
+Choose **No announcement**, **System notification** (the default), **macOS text to speech**
+or **VoiceOver via AppleScript**. Turn off **Use the same mode for all event types** to
+restore your choices for each category.
 
-**Event announcements** covers what VoiceOver says while the app is in front: channel, private and
-broadcast messages, all on, plus **Announce system history** — twenty-one events you can enable or
-disable one by one.
+Under **VoiceOver announcements in the foreground**, choose which channel, private and
+broadcast messages VoiceOver reads while you use tt-Accessible. These switches are
+independent of the background modes.
+
+Under **History in the foreground and background**, expand **Announce system history**.
+Events you turn off here stay in the history and are silent in both contexts.
 
 <a id="prefs-recording"></a>
 

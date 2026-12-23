@@ -124,12 +124,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let pushToTalkMonitor = HotkeyMonitor()
     private let muteHotkeyMonitor = HotkeyMonitor()
 
+    // Hosted unit tests must not connect to a saved server or start the updater.
+    private var isUnitTestHost: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil || NSClassFromString("XCTestCase") != nil
+        #else
+        false
+        #endif
+    }
+
     func applicationWillFinishLaunching(_ notification: Notification) {
         // First, before the SDK and the audio engines start their threads (see there).
         EmbeddedPython.prepareEnvironment()
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        guard !isUnitTestHost else { return }
         ProfileInstanceLock.acquire(for: ProfileContext.current)
         AudioLogger.clear()
         let sdkVersion = String(cString: TT_GetVersion())
@@ -689,61 +699,48 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             announceWithVoiceOver(message)
             return
         }
-        let type: BackgroundMessageAnnouncementType = .sessionHistory
-        switch preferencesStore.preferences.backgroundAnnouncementMode(for: type) {
-        case .nativeVoiceOver, .systemNotification:
+        deliverBackgroundAnnouncement(.sessionHistory, message: message, identifier: "bg-ptt")
+    }
+
+    private func deliverBackgroundAnnouncement(
+        _ type: BackgroundMessageAnnouncementType,
+        message: String,
+        sender: String? = nil,
+        content: String? = nil,
+        identifier: String
+    ) {
+        let preferences = preferencesStore.preferences
+        preferences.backgroundAnnouncementMode(for: type).deliver {
+            let key = type.systemNotificationTitleLocalizationKey
             sendNotification(
-                title: L10n.text(type.systemNotificationTitleLocalizationKey),
-                body: message,
-                identifier: "bg-ptt-\(Date().timeIntervalSince1970)"
+                title: sender.map { L10n.format(key, $0) } ?? L10n.text(key),
+                body: content ?? message,
+                identifier: "\(identifier)-\(Date().timeIntervalSince1970)"
             )
-        case .macOSTextToSpeech:
+        } speech: {
             macOSTextToSpeechAnnouncementService.announce(
                 message,
-                voiceIdentifier: preferencesStore.preferences.macOSTTSVoiceIdentifier,
-                speechRate: preferencesStore.preferences.macOSTTSSpeechRate,
-                volume: preferencesStore.preferences.macOSTTSVolume
+                voiceIdentifier: preferences.macOSTTSVoiceIdentifier,
+                speechRate: preferences.macOSTTSSpeechRate,
+                volume: preferences.macOSTTSVolume
             )
-        case .voiceOverAppleScript:
+        } voiceOver: {
             voiceOverAppleScriptAnnouncementService.announce(message)
         }
     }
 
     private func handleBackgroundIncomingTextMessage(_ event: IncomingTextMessageEvent) {
-        guard NSApp.isActive == false else {
+        guard let type = connectionController.messageAnnouncements.backgroundType(for: event, isActive: NSApp.isActive) else {
             return
         }
 
-        let type: BackgroundMessageAnnouncementType
-        switch event.kind {
-        case .privateMessage:
-            type = .privateMessages
-        case .channelMessage:
-            type = .channelMessages
-        case .broadcastMessage:
-            type = .broadcastMessages
-        }
-
-        let message = L10n.format(type.nativeAnnouncementLocalizationKey, event.senderName, event.content)
-        let mode = preferencesStore.preferences.backgroundAnnouncementMode(for: type)
-        switch mode {
-        case .nativeVoiceOver, .systemNotification:
-            // Native VoiceOver announcements remain foreground-only.
-            sendNotification(
-                title: L10n.format(type.systemNotificationTitleLocalizationKey, event.senderName),
-                body: event.content,
-                identifier: "bgmsg-\(type.id)-\(Date().timeIntervalSince1970)"
-            )
-        case .macOSTextToSpeech:
-            macOSTextToSpeechAnnouncementService.announce(
-                message,
-                voiceIdentifier: preferencesStore.preferences.macOSTTSVoiceIdentifier,
-                speechRate: preferencesStore.preferences.macOSTTSSpeechRate,
-                volume: preferencesStore.preferences.macOSTTSVolume
-            )
-        case .voiceOverAppleScript:
-            voiceOverAppleScriptAnnouncementService.announce(message)
-        }
+        deliverBackgroundAnnouncement(
+            type,
+            message: L10n.format(type.nativeAnnouncementLocalizationKey, event.senderName, event.content),
+            sender: event.senderName,
+            content: event.content,
+            identifier: "bgmsg-\(type.id)"
+        )
     }
 
     private func handleBackgroundSessionHistory(previousEntries: [SessionHistoryEntry], session: ConnectedServerSession) {
@@ -763,28 +760,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
 
-        let type: BackgroundMessageAnnouncementType = .sessionHistory
-        let mode = preferencesStore.preferences.backgroundAnnouncementMode(for: type)
-        switch mode {
-        case .nativeVoiceOver, .systemNotification:
-            sendNotification(
-                title: L10n.text(type.systemNotificationTitleLocalizationKey),
-                body: latestEntry.message,
-                identifier: "bg-history-\(Date().timeIntervalSince1970)"
-            )
-        case .macOSTextToSpeech:
-            macOSTextToSpeechAnnouncementService.announce(
-                latestEntry.message,
-                voiceIdentifier: preferencesStore.preferences.macOSTTSVoiceIdentifier,
-                speechRate: preferencesStore.preferences.macOSTTSSpeechRate,
-                volume: preferencesStore.preferences.macOSTTSVolume
-            )
-        case .voiceOverAppleScript:
-            voiceOverAppleScriptAnnouncementService.announce(latestEntry.message)
-        }
+        deliverBackgroundAnnouncement(.sessionHistory, message: latestEntry.message, identifier: "bg-history")
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        guard !isUnitTestHost else { return }
+        preferencesStore.flushPendingChanges()
         ProfileInstanceLock.release(for: ProfileContext.current)
         connectionController.disconnectSynchronously()
         // The TeamTalk SDK's internal reactor thread sometimes outlives
@@ -827,7 +808,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return true
     }
 
+    func applicationWillResignActive(_ notification: Notification) {
+        connectedServerViewController?.pendingAnnouncements.discardForegroundEvents()
+    }
+
     func applicationDidBecomeActive(_ notification: Notification) {
+        guard !isUnitTestHost else { return }
         if NSApp.windows.contains(where: { $0.isVisible }) == false {
             restoreMainWindow()
         }
@@ -2979,6 +2965,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 extension AppDelegate: TeamTalkConnectionControllerDelegate {
     func teamTalkConnectionController(_ controller: TeamTalkConnectionController, didUpdateSession session: ConnectedServerSession) {
+        defer { controller.messageAnnouncements.finishSnapshot() }
         let previousHistory = session.sessionHistory.count < lastObservedSessionHistory.count
             ? []
             : lastObservedSessionHistory
@@ -3044,6 +3031,7 @@ extension AppDelegate: TeamTalkConnectionControllerDelegate {
         releaseRecordingFolderAccess()
         activeRecordingMode = 0
         lastObservedChannelID = 0
+        controller.messageAnnouncements.finishSnapshot()
         lastObservedSessionHistory = []
         let shouldShowAlert = message
         closeUserAccountsWindow()

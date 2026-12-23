@@ -197,6 +197,8 @@ struct AppPreferences: Codable, Equatable {
         case channelMessagesBackgroundMode
         case broadcastMessagesBackgroundMode
         case sessionHistoryBackgroundMode
+        case mutedBackgroundTypes
+        case globalBackgroundMuted
         case useGlobalAnnouncementMode
         case globalAnnouncementMode
         case macOSTTSVoiceIdentifier
@@ -271,12 +273,14 @@ struct AppPreferences: Codable, Equatable {
     /// ARRIVING: a channel hop, and the mic a silent channel confiscated, are
     /// unaffected. See `shouldRestoreMicrophoneOnJoin`.
     var startWithMicrophoneMuted: Bool
-    var privateMessagesBackgroundMode: BackgroundMessageAnnouncementMode
-    var channelMessagesBackgroundMode: BackgroundMessageAnnouncementMode
-    var broadcastMessagesBackgroundMode: BackgroundMessageAnnouncementMode
-    var sessionHistoryBackgroundMode: BackgroundMessageAnnouncementMode
+    private(set) var privateMessagesBackgroundMode: BackgroundMessageAnnouncementMode
+    private(set) var channelMessagesBackgroundMode: BackgroundMessageAnnouncementMode
+    private(set) var broadcastMessagesBackgroundMode: BackgroundMessageAnnouncementMode
+    private(set) var sessionHistoryBackgroundMode: BackgroundMessageAnnouncementMode
+    private var mutedBackgroundTypes = Set<BackgroundMessageAnnouncementType>()
+    private var globalBackgroundMuted = false
     var useGlobalAnnouncementMode: Bool
-    var globalAnnouncementMode: BackgroundMessageAnnouncementMode
+    private(set) var globalAnnouncementMode: BackgroundMessageAnnouncementMode
     var macOSTTSVoiceIdentifier: String?
     var macOSTTSSpeechRate: Double
     var macOSTTSVolume: Double
@@ -473,11 +477,16 @@ struct AppPreferences: Codable, Equatable {
         self.lastVoiceTransmissionEnabled = lastVoiceTransmissionEnabled
         self.startWithMicrophoneMuted = startWithMicrophoneMuted
         self.privateMessagesBackgroundMode = privateMessagesBackgroundMode.normalizedForBackground
+        if privateMessagesBackgroundMode == .silent { mutedBackgroundTypes.insert(.privateMessages) }
         self.channelMessagesBackgroundMode = channelMessagesBackgroundMode.normalizedForBackground
+        if channelMessagesBackgroundMode == .silent { mutedBackgroundTypes.insert(.channelMessages) }
         self.broadcastMessagesBackgroundMode = broadcastMessagesBackgroundMode.normalizedForBackground
+        if broadcastMessagesBackgroundMode == .silent { mutedBackgroundTypes.insert(.broadcastMessages) }
         self.sessionHistoryBackgroundMode = sessionHistoryBackgroundMode.normalizedForBackground
+        if sessionHistoryBackgroundMode == .silent { mutedBackgroundTypes.insert(.sessionHistory) }
         self.useGlobalAnnouncementMode = useGlobalAnnouncementMode
         self.globalAnnouncementMode = globalAnnouncementMode.normalizedForBackground
+        if globalAnnouncementMode == .silent { globalBackgroundMuted = true }
         self.macOSTTSVoiceIdentifier = macOSTTSVoiceIdentifier?.isEmpty == true ? nil : macOSTTSVoiceIdentifier
         self.macOSTTSSpeechRate = Self.clampMacOSTTSSpeechRate(macOSTTSSpeechRate)
         self.macOSTTSVolume = Self.clampMacOSTTSVolume(macOSTTSVolume)
@@ -628,6 +637,8 @@ struct AppPreferences: Codable, Equatable {
         channelMessagesBackgroundMode = (try container.decodeIfPresent(BackgroundMessageAnnouncementMode.self, forKey: .channelMessagesBackgroundMode) ?? .systemNotification).normalizedForBackground
         broadcastMessagesBackgroundMode = (try container.decodeIfPresent(BackgroundMessageAnnouncementMode.self, forKey: .broadcastMessagesBackgroundMode) ?? .systemNotification).normalizedForBackground
         sessionHistoryBackgroundMode = (try container.decodeIfPresent(BackgroundMessageAnnouncementMode.self, forKey: .sessionHistoryBackgroundMode) ?? .systemNotification).normalizedForBackground
+        mutedBackgroundTypes = try container.decodeIfPresent(Set<BackgroundMessageAnnouncementType>.self, forKey: .mutedBackgroundTypes) ?? []
+        globalBackgroundMuted = try container.decodeIfPresent(Bool.self, forKey: .globalBackgroundMuted) ?? false
         let storedUseGlobal = try container.decodeIfPresent(Bool.self, forKey: .useGlobalAnnouncementMode)
         let storedGlobalMode = try container.decodeIfPresent(BackgroundMessageAnnouncementMode.self, forKey: .globalAnnouncementMode)?.normalizedForBackground
         if let storedUseGlobal {
@@ -721,6 +732,8 @@ struct AppPreferences: Codable, Equatable {
         try container.encode(channelMessagesBackgroundMode, forKey: .channelMessagesBackgroundMode)
         try container.encode(broadcastMessagesBackgroundMode, forKey: .broadcastMessagesBackgroundMode)
         try container.encode(sessionHistoryBackgroundMode, forKey: .sessionHistoryBackgroundMode)
+        try container.encode(mutedBackgroundTypes, forKey: .mutedBackgroundTypes)
+        try container.encode(globalBackgroundMuted, forKey: .globalBackgroundMuted)
         try container.encode(useGlobalAnnouncementMode, forKey: .useGlobalAnnouncementMode)
         try container.encode(globalAnnouncementMode, forKey: .globalAnnouncementMode)
         try container.encodeIfPresent(macOSTTSVoiceIdentifier, forKey: .macOSTTSVoiceIdentifier)
@@ -809,9 +822,19 @@ struct AppPreferences: Codable, Equatable {
         }
     }
 
+    // Never write a new mode into a legacy key. Older versions decode the
+    // entire preferences document in one pass and reject unknown enum values.
+    var globalBackgroundSelection: BackgroundMessageAnnouncementMode {
+        get { globalBackgroundMuted ? .silent : globalAnnouncementMode }
+        set {
+            globalBackgroundMuted = newValue == .silent
+            if !globalBackgroundMuted { globalAnnouncementMode = newValue.normalizedForBackground }
+        }
+    }
+
     func backgroundAnnouncementMode(for type: BackgroundMessageAnnouncementType) -> BackgroundMessageAnnouncementMode {
         if useGlobalAnnouncementMode {
-            return globalAnnouncementMode
+            return globalBackgroundSelection
         }
         return perEventBackgroundAnnouncementMode(for: type)
     }
@@ -820,6 +843,7 @@ struct AppPreferences: Codable, Equatable {
     /// Used by the preferences UI so that toggling the global switch off restores
     /// the user's previous per-event configuration.
     func perEventBackgroundAnnouncementMode(for type: BackgroundMessageAnnouncementType) -> BackgroundMessageAnnouncementMode {
+        if mutedBackgroundTypes.contains(type) { return .silent }
         switch type {
         case .privateMessages:
             return privateMessagesBackgroundMode
@@ -833,6 +857,12 @@ struct AppPreferences: Codable, Equatable {
     }
 
     mutating func setBackgroundAnnouncementMode(_ mode: BackgroundMessageAnnouncementMode, for type: BackgroundMessageAnnouncementType) {
+        guard mode != .silent else {
+            mutedBackgroundTypes.insert(type)
+            return
+        }
+        mutedBackgroundTypes.remove(type)
+        let mode = mode.normalizedForBackground
         switch type {
         case .privateMessages:
             privateMessagesBackgroundMode = mode

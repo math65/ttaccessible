@@ -375,7 +375,8 @@
 "preferences.connection.title" = "Connection";
 "preferences.general.title" = "General";
 "preferences.notifications.title" = "Notifications";
-"preferences.notifications.backgroundAnnouncements.title" = "Background message handling";
+"preferences.notifications.backgroundAnnouncements.title" = "Background announcements";
+"preferences.notifications.backgroundMode.silent" = "No announcement";
 "preferences.notifications.background.privateMessages" = "Private messages";
 "preferences.notifications.background.channelMessages" = "Channel messages";
 "preferences.notifications.background.broadcastMessages" = "Broadcast messages";
@@ -591,7 +592,8 @@
 "preferences.sounds.soundStatus.default" = "Default";
 "preferences.sounds.title" = "Sounds";
 "preferences.announcements.title" = "Announcements";
-"preferences.announcements.voiceover.title" = "Event announcements";
+"preferences.announcements.voiceover.title" = "VoiceOver announcements in the foreground";
+"preferences.announcements.historyScope" = "History in the foreground and background";
 "preferences.notifications.soundEvents.title" = "Sound events";
 "sound.event.newuser" = "User joined channel";
 "sound.event.removeuser" = "User left channel";

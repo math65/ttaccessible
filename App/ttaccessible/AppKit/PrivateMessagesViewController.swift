@@ -345,9 +345,9 @@ final class PrivateMessagesViewController: NSViewController {
             markSelectedConversationAsRead()
         }
         if let latestIncomingMessage = incomingMessages.last,
+           connectionController.messageAnnouncements.allowsNativeAnnouncement(for: latestIncomingMessage.id, isActive: NSApp.isActive),
            preferencesStore.preferences.voiceOverAnnouncements.privateMessagesEnabled,
-           view.window?.isVisible == true,
-           NSApp.isActive {
+           view.window?.isVisible == true {
             let isCurrentConversationOpen = latestIncomingMessage.peerUserID == selectedConversationUserID
             let announcementKey = isCurrentConversationOpen
                 ? "privateMessages.accessibility.messageSpoken"

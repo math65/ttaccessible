@@ -106,6 +106,7 @@ final class TeamTalkConnectionController {
     var audioDeviceChangeMonitor: AudioDeviceChangeMonitor?
 
     @MainActor weak var delegate: TeamTalkConnectionControllerDelegate?
+    @MainActor var messageAnnouncements = MessageAnnouncementRouting()
     @MainActor var sessionSnapshot: ConnectedServerSession?
     @MainActor var isConnected = false
 

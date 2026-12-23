@@ -12,6 +12,7 @@ import Foundation
 extension TeamTalkConnectionController {
 
     func appendHistoryLocked(
+        id: UUID = UUID(),
         kind: SessionHistoryEntry.Kind,
         message: String,
         channelID: Int32? = nil,
@@ -20,7 +21,7 @@ extension TeamTalkConnectionController {
     ) {
         sessionHistory.append(
             SessionHistoryEntry(
-                id: UUID(),
+                id: id,
                 kind: kind,
                 message: message,
                 timestamp: timestamp,
@@ -234,12 +235,14 @@ extension TeamTalkConnectionController {
     }
 
     func appendBroadcastReceivedHistoryLocked(
+        id: UUID,
         senderName: String,
         content: String,
         userID: Int32?,
         timestamp: Date = Date()
     ) {
         appendHistoryLocked(
+            id: id,
             kind: .broadcastReceived,
             message: L10n.format("history.broadcastReceived", senderName, content),
             userID: userID,

@@ -40,7 +40,7 @@ click Delete — a custom pack is also deleted from your Mac.
 ## Choose what VoiceOver announces
 
 1. Open Preferences, then click Announcements in the sidebar.
-2. Under Event announcements, select or deselect **Announce channel messages**, **Announce private
+2. Under **VoiceOver announcements in the foreground**, select or deselect **Announce channel messages**, **Announce private
    messages** and **Announce broadcast messages**.
 3. Click **Announce system history** to unfold twenty-one more events, grouped as Connection, Own
    channel, User presence, Moderation, Status, Subscriptions, Files and Media streaming. Use
@@ -53,12 +53,19 @@ history.
 
 1. Open Preferences, then click Announcements.
 2. Click the **Mode** pop-up menu, then choose one of the following:
+   - **No announcement** — no speech or system notification.
    - **System notification** — a standard macOS notification.
    - **macOS text to speech** — tt-Accessible speaks the message itself.
    - **VoiceOver via AppleScript** — VoiceOver announces the message.
 3. To use different modes depending on what arrives, deselect **Use the same mode for all event
    types**, then set private messages, channel messages, broadcast messages and TeamTalk history
    separately.
+
+To silence only channel announcements in the background, turn off the shared mode and choose
+**No announcement** in the **Channel messages** menu. Check the other menus, which restore
+your previous choices. To resume announcements, select a delivery mode in the same menu.
+To silence them in the foreground too, turn off **Announce channel messages**. You can still
+read messages and adjust sound effects separately in **Sounds**.
 
 If you chose macOS text to speech, set the **Voice**, the **Speech rate** and the **Volume** just
 below, then click **Test voice** to hear the result.

@@ -16,6 +16,7 @@ enum IncomingTextMessageKind {
 }
 
 struct IncomingTextMessageEvent {
+    let id: UUID
     let kind: IncomingTextMessageKind
     let senderName: String
     let content: String

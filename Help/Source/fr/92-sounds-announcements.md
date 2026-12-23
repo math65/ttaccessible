@@ -43,7 +43,7 @@ un, sélectionnez-le puis cliquez sur Supprimer — un pack personnalisé est au
 ## Choisir ce qu'annonce VoiceOver
 
 1. Ouvrez les Préférences, puis cliquez sur Annonces dans la barre latérale.
-2. Sous Annonces d'événements, sélectionnez ou désélectionnez **Annoncer les messages de canal**,
+2. Sous **Annonces VoiceOver au premier plan**, sélectionnez ou désélectionnez **Annoncer les messages de canal**,
    **Annoncer les messages privés** et **Annoncer les messages généraux**.
 3. Cliquez sur **Annoncer l'historique système** pour déplier vingt et un événements supplémentaires,
    regroupés en Connexion, Canal actuel, Présence des utilisateurs, Modération, Statut, Abonnements,
@@ -57,12 +57,20 @@ session.
 
 1. Ouvrez les Préférences, puis cliquez sur Annonces.
 2. Cliquez sur le menu local **Mode**, puis choisissez l'une des options suivantes :
+   - **Aucune annonce** — aucune lecture à voix haute ni notification système.
    - **Notification système** — une notification macOS classique.
    - **Synthèse vocale macOS** — tt-Accessible énonce lui-même le message.
    - **VoiceOver via AppleScript** — c'est VoiceOver qui annonce le message.
 3. Pour utiliser des modes différents selon ce qui arrive, désélectionnez **Utiliser le même mode
    pour tous les types d'événements**, puis réglez séparément les messages privés, les messages de
    canal, les messages généraux et l'historique TeamTalk.
+
+Pour couper uniquement les annonces de canal en arrière-plan, désactivez le mode commun,
+puis choisissez **Aucune annonce** dans le menu **Messages de canal**. Vérifiez les autres
+menus, qui reprennent vos choix précédents. Pour rétablir les annonces, choisissez le mode
+souhaité dans le même menu. Pour les couper aussi au premier plan, désactivez **Annoncer les
+messages de canal**. Les messages restent consultables et les sons se règlent séparément dans
+**Sons**.
 
 Si vous avez choisi la synthèse vocale macOS, réglez la **Voix**, le **Débit** et le **Volume** juste
 en dessous, puis cliquez sur **Tester la voix** pour entendre le résultat.

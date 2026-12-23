@@ -375,7 +375,8 @@
 "preferences.connection.title" = "Bağlantı";
 "preferences.general.title" = "Genel";
 "preferences.notifications.title" = "Bildirimler";
-"preferences.notifications.backgroundAnnouncements.title" = "Arka planda mesajların işlenmesi";
+"preferences.notifications.backgroundAnnouncements.title" = "Arka plan duyuruları";
+"preferences.notifications.backgroundMode.silent" = "Duyuru yok";
 "preferences.notifications.background.privateMessages" = "Özel mesajlar";
 "preferences.notifications.background.channelMessages" = "Kanal mesajları";
 "preferences.notifications.background.broadcastMessages" = "Yayın mesajları";
@@ -591,7 +592,8 @@
 "preferences.sounds.soundStatus.default" = "Varsayılan";
 "preferences.sounds.title" = "Bildirim Sesleri";
 "preferences.announcements.title" = "Duyurular";
-"preferences.announcements.voiceover.title" = "Olay duyuruları";
+"preferences.announcements.voiceover.title" = "Ön planda VoiceOver duyuruları";
+"preferences.announcements.historyScope" = "Ön planda ve arka planda geçmiş";
 "preferences.notifications.soundEvents.title" = "Ses olayları";
 "sound.event.newuser" = "Kullanıcı kanala katıldı";
 "sound.event.removeuser" = "Kullanıcı kanaldan ayrıldı";

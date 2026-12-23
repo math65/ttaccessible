@@ -1754,7 +1754,7 @@ final class ConnectedServerViewController: NSViewController {
         }
     }
 
-    var pendingAnnouncements = [String]()
+    var pendingAnnouncements = AnnouncementBatch()
     var announcementTimer: Timer?
     var relativeTimestampTimer: Timer?
 

@@ -6,19 +6,23 @@
 import Foundation
 
 enum BackgroundMessageAnnouncementMode: String, Codable, Identifiable, CaseIterable {
+    // Picker-only choice. AppPreferences stores silence separately for older readers.
+    case silent
     case nativeVoiceOver
     case systemNotification
     case macOSTextToSpeech
     case voiceOverAppleScript
 
     static var allCases: [BackgroundMessageAnnouncementMode] {
-        [.systemNotification, .macOSTextToSpeech, .voiceOverAppleScript]
+        [.silent, .systemNotification, .macOSTextToSpeech, .voiceOverAppleScript]
     }
 
     var id: String { rawValue }
 
     var localizationKey: String {
         switch self {
+        case .silent:
+            return "preferences.notifications.backgroundMode.silent"
         case .nativeVoiceOver:
             return "preferences.notifications.backgroundMode.nativeVoiceOver"
         case .systemNotification:
@@ -30,9 +34,20 @@ enum BackgroundMessageAnnouncementMode: String, Codable, Identifiable, CaseItera
         }
     }
 
+    /// Keep all background delivery paths behind the same silence check.
+    func deliver(notification: () -> Void, speech: () -> Void, voiceOver: () -> Void) {
+        switch self {
+        case .silent: return
+        case .nativeVoiceOver, .systemNotification: notification()
+        case .macOSTextToSpeech: speech()
+        case .voiceOverAppleScript: voiceOver()
+        }
+    }
+
+    /// Only legacy modes may be encoded in the original preferences keys.
     var normalizedForBackground: BackgroundMessageAnnouncementMode {
         switch self {
-        case .nativeVoiceOver:
+        case .nativeVoiceOver, .silent:
             return .systemNotification
         case .systemNotification, .macOSTextToSpeech, .voiceOverAppleScript:
             return self
@@ -40,7 +55,7 @@ enum BackgroundMessageAnnouncementMode: String, Codable, Identifiable, CaseItera
     }
 }
 
-enum BackgroundMessageAnnouncementType: CaseIterable, Identifiable {
+enum BackgroundMessageAnnouncementType: String, Codable, CaseIterable, Identifiable {
     case privateMessages
     case channelMessages
     case broadcastMessages
@@ -86,17 +101,27 @@ enum BackgroundMessageAnnouncementType: CaseIterable, Identifiable {
             return "notification.sessionHistory.title"
         }
     }
+}
 
-    func mode(from preferences: AppPreferences) -> BackgroundMessageAnnouncementMode {
-        switch self {
-        case .privateMessages:
-            return preferences.privateMessagesBackgroundMode
-        case .channelMessages:
-            return preferences.channelMessagesBackgroundMode
-        case .broadcastMessages:
-            return preferences.broadcastMessagesBackgroundMode
-        case .sessionHistory:
-            return preferences.sessionHistoryBackgroundMode
+/// Incoming events reach the main queue before their session snapshot. Remember
+/// which messages belonged to the background, including intentionally silent ones.
+struct MessageAnnouncementRouting {
+    private var backgroundIDs = Set<UUID>()
+
+    mutating func backgroundType(for event: IncomingTextMessageEvent, isActive: Bool) -> BackgroundMessageAnnouncementType? {
+        guard !isActive, backgroundIDs.insert(event.id).inserted else { return nil }
+        switch event.kind {
+        case .privateMessage: return .privateMessages
+        case .channelMessage: return .channelMessages
+        case .broadcastMessage: return .broadcastMessages
         }
+    }
+
+    func allowsNativeAnnouncement(for id: UUID, isActive: Bool) -> Bool {
+        isActive && !backgroundIDs.contains(id)
+    }
+
+    mutating func finishSnapshot() {
+        backgroundIDs.removeAll()
     }
 }

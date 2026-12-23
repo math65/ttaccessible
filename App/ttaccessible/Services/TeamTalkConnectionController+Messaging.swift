@@ -285,6 +285,7 @@ extension TeamTalkConnectionController {
 
         let myUserID = TT_GetMyUserID(instance)
 
+        let messageID = UUID()
         switch textMessage.nMsgType {
         case MSGTYPE_CHANNEL:
             let messageDate = Date()
@@ -292,7 +293,7 @@ extension TeamTalkConnectionController {
             let isOwnMessage = textMessage.nFromUserID == myUserID
             channelChatHistory.append(
                 ChannelChatMessage(
-                    id: UUID(),
+                    id: messageID,
                     channelID: textMessage.nChannelID,
                     senderUserID: textMessage.nFromUserID,
                     senderDisplayName: senderName,
@@ -314,6 +315,7 @@ extension TeamTalkConnectionController {
                 SoundPlayer.shared.play(.channelMessage)
                 publishIncomingTextMessage(
                     IncomingTextMessageEvent(
+                        id: messageID,
                         kind: .channelMessage,
                         senderName: senderName,
                         content: mergedText
@@ -327,6 +329,7 @@ extension TeamTalkConnectionController {
             let isOwnMessage = textMessage.nFromUserID == myUserID
             if isOwnMessage == false {
                 appendBroadcastReceivedHistoryLocked(
+                    id: messageID,
                     senderName: senderName,
                     content: mergedText,
                     userID: textMessage.nFromUserID,
@@ -335,6 +338,7 @@ extension TeamTalkConnectionController {
                 SoundPlayer.shared.play(.broadcastMessage)
                 publishIncomingTextMessage(
                     IncomingTextMessageEvent(
+                        id: messageID,
                         kind: .broadcastMessage,
                         senderName: senderName,
                         content: mergedText
@@ -374,7 +378,7 @@ extension TeamTalkConnectionController {
                 conversation.peerDisplayName = peerName
                 conversation.messages.append(
                     PrivateChatMessage(
-                        id: UUID(),
+                        id: messageID,
                         peerUserID: peerUserID,
                         peerDisplayName: peerName,
                         senderUserID: textMessage.nFromUserID,
@@ -400,6 +404,7 @@ extension TeamTalkConnectionController {
                 SoundPlayer.shared.play(.userMessage)
                 publishIncomingTextMessage(
                     IncomingTextMessageEvent(
+                        id: messageID,
                         kind: .privateMessage,
                         senderName: senderName,
                         content: mergedText

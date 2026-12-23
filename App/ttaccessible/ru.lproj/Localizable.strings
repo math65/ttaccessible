@@ -375,7 +375,8 @@
 "preferences.connection.title" = "Подключение";
 "preferences.general.title" = "Общие";
 "preferences.notifications.title" = "Уведомления";
-"preferences.notifications.backgroundAnnouncements.title" = "Сообщения в фоне";
+"preferences.notifications.backgroundAnnouncements.title" = "Озвучивание в фоновом режиме";
+"preferences.notifications.backgroundMode.silent" = "Не объявлять";
 "preferences.notifications.background.privateMessages" = "Личные сообщения";
 "preferences.notifications.background.channelMessages" = "Сообщения в канале";
 "preferences.notifications.background.broadcastMessages" = "Сообщения для всех";
@@ -591,7 +592,8 @@
 "preferences.sounds.soundStatus.default" = "По умолчанию";
 "preferences.sounds.title" = "Звуки";
 "preferences.announcements.title" = "Объявления";
-"preferences.announcements.voiceover.title" = "Озвучивание событий";
+"preferences.announcements.voiceover.title" = "Объявления VoiceOver в активном приложении";
+"preferences.announcements.historyScope" = "История в активном приложении и в фоновом режиме";
 "preferences.notifications.soundEvents.title" = "Звуковые события";
 "sound.event.newuser" = "Пользователь вошёл в канал";
 "sound.event.removeuser" = "Пользователь вышел из канала";

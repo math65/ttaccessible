@@ -97,16 +97,18 @@ individuellement. Consultez [Choisir les sons et les annonces](sounds-announceme
 
 ## Réglages des annonces
 
-**Messages reçus en arrière-plan** détermine ce qui se passe quand quelque chose arrive alors que
-tt-Accessible n'est pas au premier plan. **Utiliser le même mode pour tous les types d'événements**,
-activé, applique un mode unique à tout ; désactivez-le pour régler séparément les messages privés,
-les messages de canal, les messages généraux et l'historique TeamTalk. Les trois modes sont
-**Notification système**, le réglage par défaut, **Synthèse vocale macOS** et **VoiceOver via
-AppleScript**.
+**Annonces en arrière-plan** détermine ce qui se passe quand vous utilisez une autre app.
+Choisissez **Aucune annonce**, **Notification système** (par défaut), **Synthèse vocale macOS**
+ou **VoiceOver via AppleScript**. Désactivez **Utiliser le même mode pour tous les types
+d'événements** pour retrouver vos choix par catégorie.
 
-**Annonces d'événements** concerne ce que dit VoiceOver pendant que l'app est au premier plan :
-messages de canal, privés et généraux, tous activés, plus **Annoncer l'historique système** — vingt et un
-événements à activer ou désactiver un par un.
+Sous **Annonces VoiceOver au premier plan**, choisissez les messages de canal, privés ou
+généraux que VoiceOver lit pendant que vous utilisez tt-Accessible. Ces interrupteurs sont
+indépendants des modes d'arrière-plan.
+
+Sous **Historique au premier plan et en arrière-plan**, dépliez **Annoncer l'historique système**.
+Les événements que vous désactivez ici restent dans l'historique et ne sont annoncés dans
+aucun des deux cas.
 
 <a id="prefs-recording"></a>
 
