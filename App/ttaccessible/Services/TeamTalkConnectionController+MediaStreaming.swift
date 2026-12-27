@@ -33,6 +33,29 @@ extension TeamTalkConnectionController {
         )
     }
 
+    /// Whether a stream started now would be refused, asked before the slow part of
+    /// starting one: looking a web page up takes seconds, for nothing if the channel
+    /// won't have it. Fails with the error starting would give. The start checks again,
+    /// since the answer can change during the lookup.
+    func checkMediaStreamingAllowed(completion: @escaping (Result<Void, Error>) -> Void) {
+        queue.async { [weak self] in
+            guard let self else { return }
+            guard let instance = self.instance, self.connectedRecord != nil else {
+                self.healStaleSessionIfNeededLocked()
+                self.finishOnMain(.failure(self.sessionUnavailableErrorLocked()), completion: completion)
+                return
+            }
+            guard self.canStreamMediaInCurrentChannelLocked(instance: instance) else {
+                self.finishOnMain(
+                    .failure(TeamTalkConnectionError.internalError(L10n.text("mediaStream.error.notAllowedInChannel"))),
+                    completion: completion
+                )
+                return
+            }
+            self.finishOnMain(.success(()), completion: completion)
+        }
+    }
+
     private func startStreamingMedia(
         path: String,
         displayName: String,
