@@ -140,6 +140,20 @@ struct PreferencesAudioView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
 
+                    Toggle(isOn: Binding(
+                        get: { store.state.microphoneLimiterEnabled },
+                        set: { store.updateMicrophoneLimiterEnabled($0) }
+                    )) {
+                        Text(L10n.text("preferences.audio.advanced.limiter"))
+                            .accessibilityHidden(true)
+                    }
+                    .toggleStyle(.checkbox)
+                    .accessibilityLabel(L10n.text("preferences.audio.advanced.limiter"))
+
+                    Text(L10n.text("preferences.audio.advanced.limiter.help"))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+
                     Button(
                         store.isPreviewRunning
                         ? L10n.text("preferences.audio.advanced.preview.stop")

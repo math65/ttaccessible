@@ -21,7 +21,7 @@ final class PeakLimiter {
     /// How long the gain takes to come most of the way back after a peak.
     static let releaseSeconds = 0.05
 
-    private let channels: Int
+    let channels: Int
     private let releaseCoefficient: Float
     /// The last `lookaheadFrames` input frames, interleaved, waiting to be played.
     private var delayLine: [Float]
@@ -46,6 +46,17 @@ final class PeakLimiter {
         requiredGains = [Float](repeating: 1, count: Self.lookaheadFrames + 1)
         envelopes = [Float](repeating: 1, count: Self.lookaheadFrames)
         envelopeSum = Double(Self.lookaheadFrames)
+    }
+
+    /// Back to the state of a new limiter, without allocating: safe on the capture thread.
+    func reset() {
+        for index in delayLine.indices { delayLine[index] = 0 }
+        for index in requiredGains.indices { requiredGains[index] = 1 }
+        for index in envelopes.indices { envelopes[index] = 1 }
+        envelopeSum = Double(Self.lookaheadFrames)
+        envelope = 1
+        delayIndex = 0
+        requiredIndex = 0
     }
 
     static func lookaheadSeconds(sampleRate: Double) -> Double {

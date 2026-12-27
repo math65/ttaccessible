@@ -71,6 +71,7 @@ A free BearWare account (bearware.dk) lets you log in to servers that support we
 | **Output device** — System default, a specific device, or No output device | System default |
 | **Input device** | System default |
 | **Microphone processing** — None, Noise reduction, or Echo cancellation + noise reduction | None |
+| **Limit loud peaks from the microphone** | off |
 | **Input channels** — Auto, a mono input, a stereo pair or a mono mix | Auto |
 | **Microphone mode** — Always transmit, Push-to-talk, or Both | Always transmit |
 | **Push-to-talk key** | not set |

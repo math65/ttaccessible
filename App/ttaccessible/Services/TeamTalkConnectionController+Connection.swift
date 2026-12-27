@@ -1332,6 +1332,15 @@ extension TeamTalkConnectionController {
         lastVoiceRight = nil
         voiceRightLossAnnouncedChannelID = nil
         pushToTalkPressBlocked = false
+        // The engine is rebuilt from the preferences on its next start anyway; telling
+        // it now keeps the two from disagreeing in between.
+        if channelInputGainDB != nil {
+            channelInputGainDB = nil
+            advancedMicrophoneEngine.updateInputGainDB(
+                preferencesStore.preferences.inputGainDB,
+                limiterEnabled: preferencesStore.preferences.microphoneLimiterEnabled
+            )
+        }
         // The instance is going away with its input session; the next turn on a
         // fresh connection must not reuse an ID the old server may have retired.
         voiceInputSessionActive = false

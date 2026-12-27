@@ -96,6 +96,11 @@ final class AdvancedMicrophonePreviewController {
         playerNode.play()
     }
 
+    /// No effect unless the preview has its own capture running; each start sets it anew.
+    func updateLimiterEnabled(_ enabled: Bool) {
+        captureEngine.updateLimiterEnabled(enabled)
+    }
+
     func stop() {
         captureEngine.stop()
         playerNode.stop()

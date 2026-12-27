@@ -20,6 +20,7 @@ struct AdvancedMicrophoneAudioConfiguration: Equatable {
     let device: InputAudioDeviceInfo
     let preset: InputChannelPreset
     var inputGainDB: Double
+    var limiterEnabled: Bool
     let targetFormat: AdvancedMicrophoneAudioTargetFormat
     var echoCancellationEnabled: Bool
     var noiseSuppressionEnabled: Bool
@@ -28,6 +29,7 @@ struct AdvancedMicrophoneAudioConfiguration: Equatable {
         lhs.device == rhs.device &&
         lhs.preset == rhs.preset &&
         lhs.inputGainDB == rhs.inputGainDB &&
+        lhs.limiterEnabled == rhs.limiterEnabled &&
         lhs.targetFormat == rhs.targetFormat &&
         lhs.echoCancellationEnabled == rhs.echoCancellationEnabled &&
         lhs.noiseSuppressionEnabled == rhs.noiseSuppressionEnabled
@@ -90,6 +92,7 @@ final class AdvancedMicrophoneAudioEngine {
         let configuration: AdvancedMicrophoneAudioConfiguration
         let streamID: Int32
         let encoderFormat: AdvancedMicrophoneAudioTargetFormat
+        let limiter: PeakLimiter?
     }
 
     private let stateLock = NSLock()
@@ -125,6 +128,11 @@ final class AdvancedMicrophoneAudioEngine {
     // Pre-allocated buffers reused across audio callbacks to avoid heap allocations on the real-time thread.
     private var interleavedBuffer = [Float]()
     private var selectedBuffer = [Float]()
+    /// Keeps the gained signal under full scale (see `limitInPlace`). Built when a capture
+    /// starts, never on the capture thread, which then is the only one to run it.
+    private var inputLimiter: PeakLimiter?
+    /// Whether the last buffer was limited. Capture thread only.
+    private var limiterWasOn = false
     private var adaptedBuffer = [Float]()
     private var int16Buffer = [Int16]()
 
@@ -156,14 +164,20 @@ final class AdvancedMicrophoneAudioEngine {
         stopLocked()
     }
 
-    func updateInputGainDB(_ value: Double) {
+    /// Both under one lock when a channel sets the gain, so a raised gain never runs unlimited.
+    func updateInputGainDB(_ value: Double, limiterEnabled: Bool? = nil) {
         withStateLock {
             guard var configuration = currentConfiguration else {
                 return
             }
             configuration.inputGainDB = value
+            if let limiterEnabled { configuration.limiterEnabled = limiterEnabled }
             currentConfiguration = configuration
         }
+    }
+
+    func updateLimiterEnabled(_ enabled: Bool) {
+        withStateLock { currentConfiguration?.limiterEnabled = enabled }
     }
 
     // MARK: - Start / Stop
@@ -245,6 +259,8 @@ final class AdvancedMicrophoneAudioEngine {
         newEngine.connect(inputNode, to: mixer, format: connectionFormat)
         newEngine.connect(mixer, to: sinkNode, format: connectionFormat)
 
+        let limiter = makeInputLimiter(preset: configuration.preset, inputChannels: inputChannelCount, sampleRate: sampleRate)
+
         // Store stream ID and configuration.
         let streamID = withStateLock {
             let stored = AdvancedMicrophoneAudioConfiguration(
@@ -256,11 +272,13 @@ final class AdvancedMicrophoneAudioEngine {
                 ),
                 preset: configuration.preset,
                 inputGainDB: configuration.inputGainDB,
+                limiterEnabled: configuration.limiterEnabled,
                 targetFormat: effectiveTargetFormat,
                 echoCancellationEnabled: configuration.echoCancellationEnabled,
                 noiseSuppressionEnabled: configuration.noiseSuppressionEnabled
             )
             currentConfiguration = stored
+            inputLimiter = limiter
             engine = newEngine
             mixerNode = mixer
             activeStreamID = nextStreamID
@@ -456,6 +474,8 @@ final class AdvancedMicrophoneAudioEngine {
             outputRate: Int(encoderFormat.sampleRate.rounded())
         )
 
+        let limiter = makeInputLimiter(preset: configuration.preset, inputChannels: channelCount, sampleRate: sampleRate)
+
         // Store state before setting callback.
         let streamID = withStateLock {
             let stored = AdvancedMicrophoneAudioConfiguration(
@@ -467,11 +487,13 @@ final class AdvancedMicrophoneAudioEngine {
                 ),
                 preset: configuration.preset,
                 inputGainDB: configuration.inputGainDB,
+                limiterEnabled: configuration.limiterEnabled,
                 targetFormat: effectiveTargetFormat,
                 echoCancellationEnabled: configuration.echoCancellationEnabled,
                 noiseSuppressionEnabled: configuration.noiseSuppressionEnabled
             )
             currentConfiguration = stored
+            inputLimiter = limiter
             encoderOutputFormat = encoderFormat
             consecutiveAECDropCount = 0
             standaloneAUHAL = au
@@ -734,7 +756,7 @@ final class AdvancedMicrophoneAudioEngine {
                   activeStreamID > 0 else {
                 return nil
             }
-            return StateSnapshot(configuration: configuration, streamID: activeStreamID, encoderFormat: encoderFormat)
+            return StateSnapshot(configuration: configuration, streamID: activeStreamID, encoderFormat: encoderFormat, limiter: inputLimiter)
         }) else {
             return
         }
@@ -759,6 +781,12 @@ final class AdvancedMicrophoneAudioEngine {
 
         // Apply input gain (simple multiply, no DSP state needed).
         applyInputGainInPlace(to: &selectedBuffer, count: selectedCount, gainDB: configuration.inputGainDB)
+        if configuration.limiterEnabled, let limiter = snapshot.limiter {
+            // Turned on mid-capture: its look-ahead still holds sound from when it last ran.
+            if limiterWasOn == false { limiter.reset() }
+            limitInPlace(&selectedBuffer, frames: frameCount, channels: selection.outputChannels, limiter: limiter)
+        }
+        limiterWasOn = configuration.limiterEnabled
 
         // Adapt channel count.
         let targetChannels = max(configuration.targetFormat.channels, 1)
@@ -950,6 +978,34 @@ final class AdvancedMicrophoneAudioEngine {
     }
 
     // MARK: - Gain
+
+    /// A gain above 0 dB, the user's own or a channel's (the Qt client's default of 9600 is
+    /// +15 dB), pushes a loud voice past full scale, where the conversion to Int16 used to
+    /// clip it hard. The Qt client runs its fixed gain inside WebRTC's GainController2, whose
+    /// limiter follows it; this is the same idea with the app's own look-ahead limiter. Below
+    /// the ceiling (-0.1 dBFS) it changes nothing but a fixed 2 ms delay. It runs
+    /// when the user asks for it or a channel sets the gain; otherwise the microphone goes
+    /// through untouched. It doesn't depend on the gain itself, so the delay never jumps when
+    /// the slider crosses 0 dB.
+    ///
+    /// The limiter comes from `makeInputLimiter`, at the start of the capture: its arrays are
+    /// allocated there and not here, on the real-time thread.
+    private func limitInPlace(_ samples: inout [Float], frames: Int, channels: Int, limiter: PeakLimiter) {
+        guard frames > 0, channels == limiter.channels else { return }
+        // PeakLimiter works on the Int16 scale.
+        let count = frames * channels
+        let up = Float(32_767), down = 1 / Float(32_767)
+        for i in 0 ..< count { samples[i] *= up }
+        limiter.process(&samples, frames: frames)
+        for i in 0 ..< count { samples[i] *= down }
+    }
+
+    /// The channels the capture sends on follow from the preset and the device, both fixed
+    /// until the next start, so one limiter lasts the whole capture.
+    private func makeInputLimiter(preset: InputChannelPreset, inputChannels: Int, sampleRate: Double) -> PeakLimiter {
+        let selection = resolvedSelection(for: preset, availableChannels: inputChannels, physicalChannels: inputChannels)
+        return PeakLimiter(channels: selection.outputChannels, sampleRate: sampleRate)
+    }
 
     private func applyInputGainInPlace(to samples: inout [Float], count: Int, gainDB: Double) {
         guard count > 0, gainDB != 0 else { return }

@@ -73,6 +73,7 @@ cliquez sur **Se connecter**. Consultez
 | **Périphérique de sortie** — Par défaut du système, un périphérique précis, ou Aucune sortie audio | Par défaut du système |
 | **Périphérique d'entrée** | Par défaut du système |
 | **Traitement du micro** — Aucun, Réduction de bruit, ou Annulation d'écho + réduction de bruit | Aucun |
+| **Limiter les pics du micro** | désactivé |
 | **Canaux d'entrée** — Auto, une entrée mono, une paire stéréo ou une somme mono | Auto |
 | **Mode du microphone** — Toujours actif, Push-to-talk, ou Les deux | Toujours actif |
 | **Touche de push-to-talk** | non définie |

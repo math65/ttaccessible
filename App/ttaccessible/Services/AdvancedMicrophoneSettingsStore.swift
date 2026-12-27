@@ -139,6 +139,10 @@ final class AdvancedMicrophoneSettingsStore: ObservableObject {
         apply(preferences)
     }
 
+    func applyMicrophoneLimiterToPreview(_ enabled: Bool) {
+        previewController.updateLimiterEnabled(enabled)
+    }
+
     func updatePreset(_ preset: InputChannelPreset) {
         var preferences = advancedPreferences
         preferences.preset = preset
@@ -288,6 +292,7 @@ final class AdvancedMicrophoneSettingsStore: ObservableObject {
             device: deviceInfo,
             preset: normalized.preset,
             inputGainDB: preferencesStore.preferences.inputGainDB,
+            limiterEnabled: preferencesStore.preferences.microphoneLimiterEnabled,
             targetFormat: targetFormat,
             // Echo cancellation needs a speaker reference that the local preview can't
             // provide, so it stays off here; noise suppression works standalone.

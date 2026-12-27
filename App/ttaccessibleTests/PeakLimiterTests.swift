@@ -63,4 +63,15 @@ final class PeakLimiterTests: XCTestCase {
         XCTAssertGreaterThan(limiter.takeDiagnostics().framesReduced, 0)
         XCTAssertEqual(limiter.takeDiagnostics().framesReduced, 0, "reset once read")
     }
+
+    /// The microphone's limiter can be turned back on during a capture: nothing of what it
+    /// last heard may come out.
+    func testResetMakesItAsGoodAsNew() {
+        let used = PeakLimiter(channels: channels, sampleRate: rate)
+        _ = limit(used, frames: 777) { _ in 60_000 }
+        used.reset()
+        let input: (Int) -> Float = { Float(40_000 * sin(Double($0) * 0.03)) }
+        let fresh = PeakLimiter(channels: channels, sampleRate: rate)
+        XCTAssertEqual(limit(used, frames: 4_800, input), limit(fresh, frames: 4_800, input))
+    }
 }
