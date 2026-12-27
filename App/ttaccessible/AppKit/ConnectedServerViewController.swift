@@ -905,10 +905,10 @@ final class ConnectedServerViewController: NSViewController {
         // read the title at all. The status stays where it belongs, in that line and on F9;
         // every route, the button included, announces "Microphone enabled/muted" itself
         // (toggleMicrophone(_:)).
-        inputGainControl.lockedReason = session.inputGainSetByChannel
-            ? L10n.text("connectedServer.audio.inputGain.setByChannel")
-            : nil
-        inputGainControl.setValue(session.inputGainDB)
+        inputGainControl.setValue(
+            session.inputGainDB,
+            lockedReason: session.inputGainSetByChannel ? L10n.text("connectedServer.audio.inputGain.setByChannel") : nil
+        )
         outputGainControl.setValue(session.outputGainDB)
         soundEffectsGainControl.setValue(preferencesStore.preferences.soundEffectsGainDB)
         mediaGainControl.setValue(preferencesStore.preferences.mediaGainDB)

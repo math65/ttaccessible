@@ -92,8 +92,7 @@ final class AudioGainControlViewTests: XCTestCase {
     func testALockedLevelDoesNotMoveAndSaysWhy() {
         var changes = 0
         let view = AudioGainControlView(title: "Input", accessibilityLabel: "Input") { _ in changes += 1 }
-        view.setValue(6)
-        view.lockedReason = "Set by the channel"
+        view.setValue(6, lockedReason: "Set by the channel")
 
         let spoken = view.apply(.step(up: true))
 
@@ -103,5 +102,13 @@ final class AudioGainControlViewTests: XCTestCase {
         XCTAssertTrue(view.acceptsFirstResponder)
         XCTAssertFalse(view.resetToZeroAccessibilityAction())
         XCTAssertEqual(view.valueDB, 6)
+        XCTAssertEqual(view.accessibilityValueDescription(), spoken)
+        XCTAssertTrue(view.accessibilityCustomActions()?.isEmpty ?? true)
+        XCTAssertFalse(view.slider.isEnabled)
+        view.setValue(3)
+        XCTAssertTrue(view.slider.isEnabled)
+        XCTAssertEqual(view.accessibilityCustomActions()?.count, 1)
+        XCTAssertTrue(view.accessibilityPerformPress())
+        XCTAssertEqual(changes, 1)
     }
 }

@@ -15,12 +15,7 @@ final class AudioGainControlView: NSView {
     var onChange: ((Double) -> Void)?
     /// Why this level can't be changed, read with its value. The view stays a keyboard
     /// stop, so VoiceOver can still reach it and say so.
-    var lockedReason: String? {
-        didSet {
-            slider.isEnabled = lockedReason == nil
-            setValue(valueDB)
-        }
-    }
+    private(set) var lockedReason: String?
 
     init(title: String, accessibilityLabel: String, onChange: @escaping (Double) -> Void) {
         self.onChange = onChange
@@ -58,13 +53,7 @@ final class AudioGainControlView: NSView {
         setAccessibilityLabel(accessibilityLabel)
         setAccessibilityMinValue(0)
         setAccessibilityMaxValue(100)
-        setAccessibilityCustomActions([
-            NSAccessibilityCustomAction(
-                name: L10n.text("connectedServer.audio.gain.resetAccessibilityAction"),
-                target: self,
-                selector: #selector(resetToZeroAccessibilityAction)
-            )
-        ])
+        updateResetAction()
 
         NSLayoutConstraint.activate([
             stack.topAnchor.constraint(equalTo: topAnchor),
@@ -81,7 +70,22 @@ final class AudioGainControlView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { nil }
 
-    func setValue(_ value: Double) {
+    private func updateResetAction() {
+        setAccessibilityCustomActions(lockedReason == nil ? [
+            NSAccessibilityCustomAction(
+                name: L10n.text("connectedServer.audio.gain.resetAccessibilityAction"),
+                target: self,
+                selector: #selector(resetToZeroAccessibilityAction)
+            )
+        ] : [])
+    }
+
+    func setValue(_ value: Double, lockedReason: String? = nil) {
+        if self.lockedReason != lockedReason {
+            self.lockedReason = lockedReason
+            slider.isEnabled = lockedReason == nil
+            updateResetAction()
+        }
         valueDB = AppPreferences.clampGainDB(value)
         slider.doubleValue = Self.percent(forGainDB: valueDB)
         let text = Self.format(percent: slider.doubleValue)
@@ -154,6 +158,7 @@ final class AudioGainControlView: NSView {
 
     @objc
     func handleSliderChanged(_ sender: NSSlider) {
+        guard lockedReason == nil else { return }
         let gainDB = Self.gainDB(forPercent: sender.doubleValue)
         setValue(gainDB)
         onChange?(valueDB)
@@ -174,7 +179,7 @@ final class AudioGainControlView: NSView {
     func adjustAndDescribe(move: MixerLevelMove) -> String { apply(move) }
 
     func setAndNotify(_ value: Double) {
-        guard value != valueDB else {
+        guard lockedReason == nil, value != valueDB else {
             return
         }
         setValue(value)
