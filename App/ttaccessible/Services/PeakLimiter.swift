@@ -48,6 +48,17 @@ final class PeakLimiter {
         envelopeSum = Double(Self.lookaheadFrames)
     }
 
+    /// Back to the state of a new limiter, without allocating: safe on the capture thread.
+    func reset() {
+        for index in delayLine.indices { delayLine[index] = 0 }
+        for index in requiredGains.indices { requiredGains[index] = 1 }
+        for index in envelopes.indices { envelopes[index] = 1 }
+        envelopeSum = Double(Self.lookaheadFrames)
+        envelope = 1
+        delayIndex = 0
+        requiredIndex = 0
+    }
+
     static func lookaheadSeconds(sampleRate: Double) -> Double {
         Double(lookaheadFrames) / sampleRate
     }

@@ -655,6 +655,21 @@ extension TeamTalkConnectionController {
         }
     }
 
+    func applyMicrophoneLimiter(_ enabled: Bool) {
+        queue.async { [weak self] in
+            guard let self else { return }
+            self.advancedMicrophoneEngine.updateLimiterEnabled(
+                Self.microphoneLimiterIsOn(channelGainDB: self.channelInputGainDB, preference: enabled)
+            )
+        }
+    }
+
+    /// A channel's level isn't the user's choice and can't be turned down, so its limiter
+    /// doesn't wait for them to find the checkbox. Everywhere else, the checkbox decides.
+    static func microphoneLimiterIsOn(channelGainDB: Double?, preference: Bool) -> Bool {
+        channelGainDB != nil || preference
+    }
+
     /// The channel's level (`AudioConfig.nGainLevel`, 0–32000) as a gain, on the
     /// official clients' scale: `WEBRTC_GAINCONTROLLER2_FIXEDGAIN_MAX` dB at the top.
     /// Held to the slider's range, the most the user's own slider can set; the limiter
@@ -677,7 +692,11 @@ extension TeamTalkConnectionController {
         guard gain != channelInputGainDB else { return }
         channelInputGainDB = gain
         AudioLogger.log("Channel gain: %@", gain.map { String(format: "%.1f dB", $0) } ?? "none")
-        advancedMicrophoneEngine.updateInputGainDB(gain ?? preferencesStore.preferences.inputGainDB)
+        advancedMicrophoneEngine.updateInputGainDB(
+            gain ?? preferencesStore.preferences.inputGainDB,
+            limiterEnabled: Self.microphoneLimiterIsOn(
+                channelGainDB: gain, preference: preferencesStore.preferences.microphoneLimiterEnabled)
+        )
     }
 
     /// Gain of the media bus (every media-file stream, remote or our own monitored
@@ -863,6 +882,8 @@ extension TeamTalkConnectionController {
                 device: deviceInfo,
                 preset: effectivePreferences.preset,
                 inputGainDB: channelInputGainDB ?? preferencesStore.preferences.inputGainDB,
+                limiterEnabled: Self.microphoneLimiterIsOn(
+                    channelGainDB: channelInputGainDB, preference: preferencesStore.preferences.microphoneLimiterEnabled),
                 targetFormat: targetFormat,
                 echoCancellationEnabled: aecEnabled,
                 noiseSuppressionEnabled: effectivePreferences.noiseSuppressionEnabled

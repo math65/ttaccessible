@@ -467,6 +467,8 @@
 "preferences.audio.advanced.processing.noiseSuppression" = "Gürültü azaltma";
 "preferences.audio.advanced.processing.echoAndNoise" = "Yankı giderme ve gürültü azaltma";
 "preferences.audio.advanced.processing.help" = "Gürültü azaltma, mikrofonunuza karışan arka plan gürültüsünü giderir. Yankı giderme, WebRTC AEC3 kullanarak hoparlörlerinizden gelen yankıyı giderir ve her zaman gürültü azaltmayı da içerir. Kulaklık yerine hoparlör kullanıyorsanız önerilir.";
+"preferences.audio.advanced.limiter" = "Mikrofondaki yüksek ses tepelerini sınırla";
+"preferences.audio.advanced.limiter.help" = "Giriş düzeyi yüksekken güçlü bir sesin bozulmasını önler. 2 ms gecikme ekler. Mikrofon düzeyini kendisi belirleyen bir kanalda sınırlayıcı her zaman açıktır.";
 "preferences.audio.advanced.preset.label" = "Giriş kanalları";
 "preferences.audio.advanced.preset.auto" = "Otomatik";
 "preferences.audio.advanced.preset.mono" = "Giriş %d mono";

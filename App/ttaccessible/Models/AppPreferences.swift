@@ -214,6 +214,7 @@ struct AppPreferences: Codable, Equatable {
         case autoCheckForUpdates
         case includeBetaUpdates
         case microphoneMode
+        case microphoneLimiterEnabled
         case pushToTalkBeepEnabled
         case pushToTalkKey
         case pushToTalkGlobal
@@ -311,6 +312,9 @@ struct AppPreferences: Codable, Equatable {
     var autoCheckForUpdates: Bool
     var includeBetaUpdates: Bool
     var microphoneMode: MicrophoneMode
+    /// Limits the peaks a high input level pushes past full scale, instead of clipping them.
+    /// The user's choice only: a channel that sets the level turns it on whatever this says.
+    var microphoneLimiterEnabled: Bool
     var pushToTalkBeepEnabled: Bool
     /// The push-to-talk key/chord. `nil` means unset.
     var pushToTalkKey: HotkeyBinding?
@@ -418,6 +422,7 @@ struct AppPreferences: Codable, Equatable {
         autoCheckForUpdates: Bool = true,
         includeBetaUpdates: Bool = false,
         microphoneMode: MicrophoneMode = .alwaysOn,
+        microphoneLimiterEnabled: Bool = false,
         pushToTalkBeepEnabled: Bool = true,
         pushToTalkKey: HotkeyBinding? = nil,
         pushToTalkGlobal: Bool = true,
@@ -493,6 +498,7 @@ struct AppPreferences: Codable, Equatable {
         self.autoCheckForUpdates = autoCheckForUpdates
         self.includeBetaUpdates = includeBetaUpdates
         self.microphoneMode = microphoneMode
+        self.microphoneLimiterEnabled = microphoneLimiterEnabled
         self.pushToTalkBeepEnabled = pushToTalkBeepEnabled
         self.pushToTalkKey = pushToTalkKey
         self.pushToTalkGlobal = pushToTalkGlobal
@@ -658,6 +664,7 @@ struct AppPreferences: Codable, Equatable {
         autoCheckForUpdates = try container.decodeIfPresent(Bool.self, forKey: .autoCheckForUpdates) ?? true
         includeBetaUpdates = try container.decodeIfPresent(Bool.self, forKey: .includeBetaUpdates) ?? false
         microphoneMode = try container.decodeIfPresent(MicrophoneMode.self, forKey: .microphoneMode) ?? .alwaysOn
+        microphoneLimiterEnabled = try container.decodeIfPresent(Bool.self, forKey: .microphoneLimiterEnabled) ?? false
         pushToTalkBeepEnabled = try container.decodeIfPresent(Bool.self, forKey: .pushToTalkBeepEnabled) ?? true
         pushToTalkKey = try container.decodeIfPresent(HotkeyBinding.self, forKey: .pushToTalkKey)
         pushToTalkGlobal = try container.decodeIfPresent(Bool.self, forKey: .pushToTalkGlobal) ?? true
@@ -738,6 +745,7 @@ struct AppPreferences: Codable, Equatable {
         try container.encode(autoCheckForUpdates, forKey: .autoCheckForUpdates)
         try container.encode(includeBetaUpdates, forKey: .includeBetaUpdates)
         try container.encode(microphoneMode, forKey: .microphoneMode)
+        try container.encode(microphoneLimiterEnabled, forKey: .microphoneLimiterEnabled)
         try container.encode(pushToTalkBeepEnabled, forKey: .pushToTalkBeepEnabled)
         try container.encodeIfPresent(pushToTalkKey, forKey: .pushToTalkKey)
         try container.encode(pushToTalkGlobal, forKey: .pushToTalkGlobal)

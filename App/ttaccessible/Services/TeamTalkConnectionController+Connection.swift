@@ -1311,7 +1311,10 @@ extension TeamTalkConnectionController {
         // it now keeps the two from disagreeing in between.
         if channelInputGainDB != nil {
             channelInputGainDB = nil
-            advancedMicrophoneEngine.updateInputGainDB(preferencesStore.preferences.inputGainDB)
+            advancedMicrophoneEngine.updateInputGainDB(
+                preferencesStore.preferences.inputGainDB,
+                limiterEnabled: preferencesStore.preferences.microphoneLimiterEnabled
+            )
         }
         // The instance is going away with its input session; the next turn on a
         // fresh connection must not reuse an ID the old server may have retired.

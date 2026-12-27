@@ -467,6 +467,8 @@
 "preferences.audio.advanced.processing.noiseSuppression" = "Шумоподавление";
 "preferences.audio.advanced.processing.echoAndNoise" = "Эхо-подавление + шумоподавление";
 "preferences.audio.advanced.processing.help" = "Шумоподавление убирает фоновый шум с микрофона. Эхо-подавление убирает эхо от динамиков с помощью WebRTC AEC3 и всегда включает шумоподавление — рекомендуется, если вы пользуетесь динамиками вместо наушников.";
+"preferences.audio.advanced.limiter" = "Ограничивать громкие пики микрофона";
+"preferences.audio.advanced.limiter.help" = "Не даёт громкому голосу искажаться при высоком уровне ввода. Добавляет задержку 2 мс. В канале, который сам задаёт уровень микрофона, ограничитель всегда включён.";
 "preferences.audio.advanced.preset.label" = "Каналы ввода";
 "preferences.audio.advanced.preset.auto" = "Авто";
 "preferences.audio.advanced.preset.mono" = "Вход %d, моно";

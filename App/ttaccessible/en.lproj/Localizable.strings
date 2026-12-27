@@ -467,6 +467,8 @@
 "preferences.audio.advanced.processing.noiseSuppression" = "Noise reduction";
 "preferences.audio.advanced.processing.echoAndNoise" = "Echo cancellation + noise reduction";
 "preferences.audio.advanced.processing.help" = "Noise reduction removes background noise from your microphone. Echo cancellation removes echo from your speakers using WebRTC AEC3 and always includes noise reduction — recommended when you use speakers instead of headphones.";
+"preferences.audio.advanced.limiter" = "Limit loud peaks from the microphone";
+"preferences.audio.advanced.limiter.help" = "Stops a loud voice from distorting when the input level is high. Adds a 2 ms delay. In a channel that sets the microphone level itself, the limiter is always on.";
 "preferences.audio.advanced.preset.label" = "Input channels";
 "preferences.audio.advanced.preset.auto" = "Auto";
 "preferences.audio.advanced.preset.mono" = "Input %d mono";

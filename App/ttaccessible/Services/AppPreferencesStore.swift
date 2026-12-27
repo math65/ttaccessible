@@ -270,6 +270,10 @@ final class AppPreferencesStore: ObservableObject {
         }
     }
 
+    func mutateMicrophoneLimiterEnabled(_ enabled: Bool) {
+        mutate { $0.microphoneLimiterEnabled = enabled }
+    }
+
     func updateInputGainDB(_ value: Double) {
         mutate { $0.inputGainDB = AppPreferences.clampGainDB(value) }
     }
@@ -712,6 +716,7 @@ final class AudioPreferencesStore: ObservableObject {
         var advancedFeedbackMessage: String?
         var advancedErrorMessage: String?
         var microphoneMode: AppPreferences.MicrophoneMode
+        var microphoneLimiterEnabled: Bool
         var pushToTalkBeepEnabled: Bool
         var pushToTalkKey: HotkeyBinding?
         var pushToTalkGlobal: Bool
@@ -849,6 +854,7 @@ final class AudioPreferencesStore: ObservableObject {
             advancedFeedbackMessage: advancedSettingsStore.feedbackMessage,
             advancedErrorMessage: advancedSettingsStore.lastErrorMessage,
             microphoneMode: rootStore.preferences.microphoneMode,
+            microphoneLimiterEnabled: rootStore.preferences.microphoneLimiterEnabled,
             pushToTalkBeepEnabled: rootStore.preferences.pushToTalkBeepEnabled,
             pushToTalkKey: rootStore.preferences.pushToTalkKey,
             pushToTalkGlobal: rootStore.preferences.pushToTalkGlobal,
@@ -862,6 +868,7 @@ final class AudioPreferencesStore: ObservableObject {
                 let input = preferences.preferredInputDevice
                 let output = preferences.preferredOutputDevice
                 let mode = preferences.microphoneMode
+                let limiter = preferences.microphoneLimiterEnabled
                 let beep = preferences.pushToTalkBeepEnabled
                 let pttKey = preferences.pushToTalkKey
                 let pttGlobal = preferences.pushToTalkGlobal
@@ -876,6 +883,7 @@ final class AudioPreferencesStore: ObservableObject {
                     self.refreshOutputChannelState(preferences: preferences)
                 }
                 if self.state.microphoneMode != mode { self.state.microphoneMode = mode }
+                if self.state.microphoneLimiterEnabled != limiter { self.state.microphoneLimiterEnabled = limiter }
                 if self.state.pushToTalkBeepEnabled != beep { self.state.pushToTalkBeepEnabled = beep }
                 if self.state.pushToTalkKey != pttKey { self.state.pushToTalkKey = pttKey }
                 if self.state.pushToTalkGlobal != pttGlobal { self.state.pushToTalkGlobal = pttGlobal }
@@ -995,6 +1003,13 @@ final class AudioPreferencesStore: ObservableObject {
 
     func updateProcessingMode(_ mode: MicrophoneProcessingMode) {
         advancedSettingsStore.updateProcessingMode(mode)
+    }
+
+    func updateMicrophoneLimiterEnabled(_ enabled: Bool) {
+        rootStore.mutateMicrophoneLimiterEnabled(enabled)
+        // Heard at once, on the live microphone and in the preview.
+        connectionController.applyMicrophoneLimiter(enabled)
+        advancedSettingsStore.applyMicrophoneLimiterToPreview(enabled)
     }
 
     func updateMicrophoneMode(_ mode: AppPreferences.MicrophoneMode) {
