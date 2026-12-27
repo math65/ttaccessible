@@ -2,6 +2,29 @@ import XCTest
 @testable import ttaccessible
 
 final class StreamingPCMResamplerTests: XCTestCase {
+    func testChannelGainAndLimitingBeforeConversionToOpusRate() throws {
+        let level = try XCTUnwrap(TeamTalkConnectionController.channelInputGainDB(enabled: true, level: 9600))
+        let gain = pow(10.0, level / 20)
+        let limiter = PeakLimiter(channels: 1, sampleRate: 44_100)
+        let stream = AudioPCMResampler.Stream()
+        var result: [Int16] = []
+        for start in stride(from: 0, to: 44_100, by: 1024) {
+            let count = min(1024, 44_100 - start)
+            var block = (start..<(start + count)).map { frame in
+                Float(16_000 * gain * sin(2 * Double.pi * 997 * Double(frame) / 44_100))
+            }
+            limiter.process(&block, frames: count)
+            let pcm = block.map { Int16(clamping: Int($0.rounded())) }
+            result += stream.process(pcm, frameCount: count, channels: 1,
+                                     inputRate: 44_100, outputRate: 48_000).samples
+        }
+        // The last source frame is held for the next interpolation.
+        XCTAssertEqual(result.count, 47_999)
+        let peak = result.map { abs(Int($0)) }.max() ?? 0
+        XCTAssertGreaterThan(peak, 32_000)
+        XCTAssertLessThanOrEqual(peak, Int(ceil(PeakLimiter.ceiling)))
+    }
+
     func testChangingCallbackSizesPreservesTimeAndWaveform() {
         for (inputRate, outputRate) in [(44_100.0, 48_000.0), (48_000.0, 44_100.0), (48_000.0, 16_000.0)] {
             for channels in [1, 2] {

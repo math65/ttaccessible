@@ -30,7 +30,7 @@ final class ChannelRowActionTests: XCTestCase {
             channelFiles: [], activeTransfers: [], outputAudioReady: false, inputAudioReady: false,
             voiceTransmissionEnabled: false, canSendBroadcast: false, canBanUsers: false,
             canKickUsers: false, isNicknameLocked: false, isStatusLocked: false, audioStatusText: "",
-            inputGainDB: 0, outputGainDB: 0, recordingActive: false, mediaStreamingActive: false,
+            inputGainDB: 0, inputGainSetByChannel: false, outputGainDB: 0, recordingActive: false, mediaStreamingActive: false,
             mediaStreamingFileName: nil, mediaStreamingHasVideo: false)
     }
 
