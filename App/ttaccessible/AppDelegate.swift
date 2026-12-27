@@ -767,7 +767,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard !isUnitTestHost else { return }
         preferencesStore.flushPendingChanges()
         ProfileInstanceLock.release(for: ProfileContext.current)
-        connectionController.disconnectSynchronously()
+        connectionController.shutDownForTermination()
         // The TeamTalk SDK's internal reactor thread sometimes outlives
         // TT_CloseTeamTalk and crashes when exit()'s static destructors race
         // with it. A short sleep lets the SDK threads finish unwinding before
