@@ -79,6 +79,8 @@ The app wraps the TeamTalk 5 C library (`Vendor/TeamTalk/libTeamTalk5.dylib`) vi
 - **Prewarm** (`+Connection`): a new instance is created on a background queue (`TT_InitTeamTalkPoll`) to hide the sound-system probe latency.
 - **`AudioBlockPump`** (PR #26, beta.9): per-user voice/media audio blocks are drained via `TT_AcquireUserAudioBlock` / `TT_ReleaseUserAudioBlock` on the pump's own 10 ms user-interactive timer queue, NOT the message loop. Rationale: acquiring blocks inside the 20 ms message-loop drain shared the serial queue with channel-tree publish/history/state work, so one slow tick in a crowded channel starved every mix source at once (choppy for everyone, zero ring underflows). The muxed AEC-reference stream (pre-14.2 fallback) stays on the message loop. `stop()` is synchronous (`queue.sync`) so no acquire is in flight when the instance is torn down.
 
+**Quitting closes the instance** (`shutDownForTermination`, `+Connection`): a disconnect keeps the instance warm in `reusableInstance`, but at quit it has to go through `TT_CloseTeamTalk`, which joins its reactor thread. Left open, the SDK's static destructors delete it inside `exit()` after ACE's logging is gone and without that join, and the thread can crash.
+
 **Critical**: The app does NOT use `TT_InitSoundInputDevice` / `TT_EnableVoiceTransmission` for microphone capture because the SDK's direct audio path causes audio saturation/crackling. Instead, it uses a dual-path capture engine (`AdvancedMicrophoneAudioEngine`) that captures audio, applies input gain, converts to Int16 PCM, and injects chunks via `TT_InsertAudioBlock` into the TeamTalk virtual sound device (`TT_SOUNDDEVICE_ID_TEAMTALK_VIRTUAL`).
 
 ### Core Components

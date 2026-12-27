@@ -96,6 +96,31 @@ extension TeamTalkConnectionController {
         }
     }
 
+    /// For quit only: disconnect, then close the SDK instances kept for later.
+    ///
+    /// `destroyLocked` keeps the instance warm, so nothing used to close it. The
+    /// SDK's own static destructors then deleted it inside `exit()`, after ACE's
+    /// logging was already gone, and without waiting for the instance's reactor
+    /// thread: that thread could crash on its way out. `TT_CloseTeamTalk` joins it.
+    func shutDownForTermination() {
+        disconnectSynchronously()
+        queue.sync {
+            if let reusable = reusableInstance {
+                reusableInstance = nil
+                TT_CloseTeamTalk(reusable)
+            }
+            // A finished prewarm nobody connected with. One still in flight is left
+            // alone: waiting for it could hold up quitting for seconds.
+            prewarmBoxLock.lock()
+            let prewarmed = prewarmBoxedInstance
+            prewarmBoxedInstance = nil
+            prewarmBoxLock.unlock()
+            if let prewarmed {
+                TT_CloseTeamTalk(prewarmed)
+            }
+        }
+    }
+
     // MARK: - Instance creation
 
     func createInstanceLocked() throws -> UnsafeMutableRawPointer {
@@ -1297,7 +1322,7 @@ extension TeamTalkConnectionController {
             // Keep the instance alive and WARM for reuse instead of closing it.
             // TT_CloseTeamTalk would force the next connect to recreate the instance
             // and re-run the SDK's ~8 s device enumeration; reuse keeps reconnects
-            // ~1 s. (Also avoids the documented TT_CloseTeamTalk-at-exit crash.)
+            // ~1 s. Quitting closes it: see `shutDownForTermination`.
             reusableInstance = instance
         }
 
