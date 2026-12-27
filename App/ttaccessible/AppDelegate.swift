@@ -2101,29 +2101,45 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 errorAlert.runModal()
                 return
             }
-            // A web page (YouTube, or any site yt-dlp knows) becomes its media first; a direct
-            // stream address goes through untouched, as it always did.
-            self.resolveStreamAddress(url) { [weak self] streamURL, title in
-                self?.connectionController.startStreamingMediaURL(streamURL, displayName: title) { [weak self] result in
-                    DispatchQueue.main.async {
-                        switch result {
-                        case .success:
-                            // Only once it has actually started: an address that the
-                            // SDK refuses is not one to offer back next time. Stored
-                            // as typed, not as URL.absoluteString, which would show
-                            // back a percent-encoded version of what was entered —
-                            // and for a web page, the page, not the media link behind
-                            // it, which expires within hours.
-                            self?.preferencesStore.rememberMediaStreamURL(raw)
-                        case .failure(let error):
-                            self?.announceWithVoiceOver(L10n.text("mediaStream.announced.error"))
-                            let alert = NSAlert(error: error)
-                            alert.runModal()
-                        }
+            // Asked first: a channel that won't have our stream says so at once, not after
+            // the seconds a page's lookup takes.
+            self.connectionController.checkMediaStreamingAllowed { [weak self] result in
+                switch result {
+                case .success:
+                    self?.startStreamingAddress(url, typedAs: raw)
+                case .failure(let error):
+                    self?.reportMediaStreamFailure(error)
+                }
+            }
+        }
+    }
+
+    private func startStreamingAddress(_ url: URL, typedAs raw: String) {
+        // A web page (YouTube, or any site yt-dlp knows) becomes its media first; a direct
+        // stream address goes through untouched, as it always did.
+        resolveStreamAddress(url) { [weak self] streamURL, title in
+            self?.connectionController.startStreamingMediaURL(streamURL, displayName: title) { [weak self] result in
+                DispatchQueue.main.async {
+                    switch result {
+                    case .success:
+                        // Only once it has actually started: an address that the
+                        // SDK refuses is not one to offer back next time. Stored
+                        // as typed, not as URL.absoluteString, which would show
+                        // back a percent-encoded version of what was entered —
+                        // and for a web page, the page, not the media link behind
+                        // it, which expires within hours.
+                        self?.preferencesStore.rememberMediaStreamURL(raw)
+                    case .failure(let error):
+                        self?.reportMediaStreamFailure(error)
                     }
                 }
             }
         }
+    }
+
+    private func reportMediaStreamFailure(_ error: Error) {
+        announceWithVoiceOver(L10n.text("mediaStream.announced.error"))
+        NSAlert(error: error).runModal()
     }
 
     /// Turns what was typed into what the media streamer opens. A web page — YouTube, or any
