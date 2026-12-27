@@ -83,8 +83,9 @@ Pour régler le niveau d'une seule personne, consultez
 [Régler ce que vous entendez de chaque personne](users.html) et
 [Équilibrer un canal avec le mixeur](mixer.html).
 
-Certains canaux règlent eux-mêmes le niveau du micro. Le volume d'entrée y affiche *Réglé par le
-canal* et ne peut pas être modifié. Votre réglage revient dans un canal qui n'en impose pas.
+Certains canaux règlent eux-mêmes le niveau du micro. Le curseur du volume d'entrée est alors
+grisé. VoiceOver indique *Réglé par le canal* après le pourcentage. Vous retrouvez votre réglage
+dans un canal qui n’impose aucun niveau.
 
 Si votre voix sature quand le volume d'entrée est élevé, ouvrez les Préférences, cliquez sur Audio,
 puis cochez **Limiter les pics du micro**. Dans un canal qui règle lui-même le niveau, cette

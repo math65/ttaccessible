@@ -45,6 +45,7 @@ s'appliquent à celle qui est sélectionnée dans l'arbre des canaux.
 | F6 | Changer le statut |
 | Commande + J | Rejoindre le canal |
 | Commande + L | Quitter le canal |
+| Maj + F10 | Ouvrir le menu contextuel de la ligne sélectionnée dans l’arbre |
 | F7 | Créer un canal |
 | Maj + F7 | Modifier le canal |
 | F8 | Supprimer le canal |

@@ -1,3 +1,27 @@
+## v1.13.0-beta.8 (build 64) — 27/12/2026
+
+### VoiceOver et annonces
+
+- **Les actions du rotor s’appliquent à la ligne sous le curseur VoiceOver.** Si une autre personne était sélectionnée au clavier, vous risquiez de la mettre en sourdine ou de la déplacer par erreur. Pour ouvrir le menu de la ligne que vous parcourez, appuyez sur VO + Maj + M. Maj + F10 ouvre le menu de la sélection au clavier.
+- **Vous pouvez couper les annonces de canal quand vous utilisez une autre app.** Dans Préférences > Annonces, décochez « Utiliser le même mode pour tous les types d’événements », puis choisissez « Aucune annonce » pour les messages de canal. Vous pouvez continuer à entendre vos messages privés. Vos réglages VoiceOver au premier plan restent inchangés.
+
+### Microphone
+
+- **Le volume d’entrée s’adapte aux canaux qui imposent un niveau.** VoiceOver annonce « Réglé par le canal » après le pourcentage. Vous retrouvez votre réglage dès que vous rejoignez un canal qui vous laisse le choix.
+- **Si votre voix sature quand vous parlez fort**, cochez « Limiter les pics du micro » dans Préférences > Audio. Le limiteur est désactivé par défaut. Il s’active automatiquement dans les canaux qui imposent le volume d’entrée.
+- **La voix ne se décale plus progressivement lors de la conversion du son du micro.** Si votre micro fonctionne à 44,1 kHz et votre canal à 48 kHz, vos retours sur la qualité de la voix nous seront particulièrement utiles.
+
+### Serveurs et diffusion
+
+- **Retrouvez vos serveurs sur une page web.** Dans le menu Serveur, choisissez Exporter la liste de serveurs, puis Page web de liens. Chaque lien s’ouvre dans un client TeamTalk et contient les mots de passe enregistrés. Les liens conservent désormais les caractères spéciaux des mots de passe et des noms de canaux.
+- **Si vous n’avez pas le droit de diffuser dans un canal**, tt-Accessible vous prévient avant de rechercher le contenu de la page web.
+- **Un problème qui pouvait faire planter tt-Accessible à la fermeture a été corrigé.**
+
+Merci à Rocco Fiorentino, Johann Tan et mingviolin1997-ar pour leurs contributions.
+
+### Téléchargement
+[ttaccessible-1.13.0-beta.8-64.zip](https://github.com/math65/ttaccessible/releases/download/v1.13.0-beta.8/ttaccessible-1.13.0-beta.8-64.zip)
+
 ## v1.13.0-beta.7 (build 63) — 14/12/2026
 
 ### Diffusion et audio

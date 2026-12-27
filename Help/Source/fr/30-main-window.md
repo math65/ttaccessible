@@ -34,7 +34,9 @@ saisie. Hors session, Commande + 1 ramène la fenêtre Serveurs TeamTalk.
 L'arbre présente les canaux du serveur et, sous chacun, les personnes qui s'y trouvent. Utilisez les
 flèches pour le parcourir et appuyez sur Retour pour rejoindre le canal sélectionné. Pour connaître
 les actions disponibles sur une ligne, cliquez dessus en maintenant la touche Contrôle enfoncée, ou
-utilisez le rotor d'actions de VoiceOver.
+utilisez le rotor d'actions de VoiceOver. Le rotor agit sur la ligne sous le curseur VoiceOver,
+même si une autre ligne est sélectionnée au clavier. Pour ouvrir le menu contextuel de cette
+ligne, appuyez sur VO + Maj + M. Au clavier, Maj + F10 ouvre le menu de la ligne sélectionnée.
 
 Chaque ligne est annoncée avec ce qui la caractérise :
 

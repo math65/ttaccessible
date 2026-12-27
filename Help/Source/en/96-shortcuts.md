@@ -45,6 +45,7 @@ the one selected in the channel tree.
 | F6 | Change Status |
 | Command-J | Join Channel |
 | Command-L | Leave Channel |
+| Shift-F10 | Open the context menu for the selected row in the channel tree |
 | F7 | Create Channel |
 | Shift-F7 | Edit Channel |
 | F8 | Delete Channel |

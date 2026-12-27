@@ -1,3 +1,27 @@
+## v1.13.0-beta.8 (build 64) — 2026-12-27
+
+### VoiceOver and announcements
+
+- **Rotor actions now apply to the person or channel under the VoiceOver cursor.** If the keyboard selection was on someone else, you could mute or move the wrong person. Press VO-Shift-M to open the current row’s menu, or Shift-F10 for the keyboard selection.
+- **Silence channel messages while you use another app.** In Preferences > Announcements, turn off “Use the same mode for all event types” and choose “No announcement” for Channel messages. You can still hear private messages and keep your foreground VoiceOver settings.
+
+### Microphone
+
+- **Channels can set your microphone level.** VoiceOver reads “Set by the channel” after the percentage. Your own setting returns when you leave for a channel without a fixed level.
+- **Reduce distortion when you speak loudly.** Select “Limit loud peaks from the microphone” in Preferences > Audio. It’s off by default and always on when the channel sets the level.
+- **Microphone audio keeps its timing** when your device and the channel use different sample rates. Please tell us how your voice sounds, especially with a 44.1 kHz microphone in a 48 kHz channel.
+
+### Servers and streaming
+
+- **Export your servers as a web page.** Choose Server > Export Server List > Web page of links. Each link opens in a TeamTalk client and includes any saved passwords. Links now preserve special characters in passwords and channel names.
+- **Find out right away if a channel blocks streaming.** The app checks your permission before looking up a web page.
+- **Fixed a cause of crashes when quitting** after using TeamTalk.
+
+Thanks to Rocco Fiorentino, Johann Tan and mingviolin1997-ar for their contributions.
+
+### Download
+[ttaccessible-1.13.0-beta.8-64.zip](https://github.com/math65/ttaccessible/releases/download/v1.13.0-beta.8/ttaccessible-1.13.0-beta.8-64.zip)
+
 ## v1.13.0-beta.7 (build 63) — 2026-12-14
 
 ### Streaming and audio

@@ -33,7 +33,9 @@ session is open, Command-1 brings back the TeamTalk Servers window.
 
 The tree lists the channels of the server and, under each one, the people in it. Use the arrow keys
 to browse it and press Return to join the selected channel. To see the actions available for a row,
-Control-click it, or use the VoiceOver actions rotor.
+Control-click it, or use the VoiceOver actions rotor. Rotor actions apply to the row under the
+VoiceOver cursor even when the keyboard selection is elsewhere. Press VO-Shift-M to open that
+row’s context menu. Shift-F10 opens the menu for the keyboard selection.
 
 Each row is announced with everything that matters about it:
 
