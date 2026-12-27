@@ -3,6 +3,18 @@
     <channel>
         <title>ttaccessible</title>
         <item>
+            <title>1.13.0-beta.8</title>
+            <pubDate>Sun, 27 Dec 2026 11:54:43 +0100</pubDate>
+            <link>https://github.com/math65/ttaccessible/releases/tag/v1.13.0-beta.8</link>
+            <sparkle:channel>beta</sparkle:channel>
+            <sparkle:version>64</sparkle:version>
+            <sparkle:shortVersionString>1.13.0-beta.8</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <sparkle:releaseNotesLink xml:lang="en">https://math65.github.io/ttaccessible/ttaccessible-1.13.0-beta.8-64.html</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fr">https://math65.github.io/ttaccessible/ttaccessible-1.13.0-beta.8-64.fr.html</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/math65/ttaccessible/releases/download/v1.13.0-beta.8/ttaccessible-1.13.0-beta.8-64.zip" length="70551756" type="application/octet-stream" sparkle:edSignature="YV0NTqed+xjyNDevrwxdLyltmhfNh3Rg0xV3tm9RFDFIzuT6FyxOlJTeNymw6QKuvM/DpY1ajLwAvdJMrFtiDg=="/>
+        </item>
+        <item>
             <title>1.13.0-beta.7</title>
             <pubDate>Mon, 14 Dec 2026 21:24:11 +0100</pubDate>
             <link>https://github.com/math65/ttaccessible/releases/tag/v1.13.0-beta.7</link>
@@ -25,18 +37,6 @@
             <sparkle:releaseNotesLink xml:lang="en">https://math65.github.io/ttaccessible/ttaccessible-1.13.0-beta.6-62.html</sparkle:releaseNotesLink>
             <sparkle:releaseNotesLink xml:lang="fr">https://math65.github.io/ttaccessible/ttaccessible-1.13.0-beta.6-62.fr.html</sparkle:releaseNotesLink>
             <enclosure url="https://github.com/math65/ttaccessible/releases/download/v1.13.0-beta.6/ttaccessible-1.13.0-beta.6-62.zip" length="44400752" type="application/octet-stream" sparkle:edSignature="wCbhP7H85VXsPTlT5P6MYMKs2sIpVVhqFTTl/iW3LWcnvAAvj2Y3EJrZy3hxVHen49kCSSGplwjFYervuwdHCA=="/>
-        </item>
-        <item>
-            <title>1.13.0-beta.5</title>
-            <pubDate>Sun, 11 Oct 2026 23:00:55 +0200</pubDate>
-            <link>https://github.com/math65/ttaccessible/releases/tag/v1.13.0-beta.5</link>
-            <sparkle:channel>beta</sparkle:channel>
-            <sparkle:version>61</sparkle:version>
-            <sparkle:shortVersionString>1.13.0-beta.5</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink xml:lang="en">https://math65.github.io/ttaccessible/ttaccessible-1.13.0-beta.5-61.html</sparkle:releaseNotesLink>
-            <sparkle:releaseNotesLink xml:lang="fr">https://math65.github.io/ttaccessible/ttaccessible-1.13.0-beta.5-61.fr.html</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/math65/ttaccessible/releases/download/v1.13.0-beta.5/ttaccessible-1.13.0-beta.5-61.zip" length="44410097" type="application/octet-stream" sparkle:edSignature="h3MDY3/TKiz8m63P6thMJqTriaxIh19x4MJ9YNL/wO9cWPQMZLpHAz0ogpHngOpZfxT6Yh9GlzlVEJ1IOGwZCw=="/>
         </item>
         <item>
             <title>1.12.0</title>
